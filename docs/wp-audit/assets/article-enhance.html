@@ -1,0 +1,88 @@
+<!-- KITAMEN article enhancement v1 — scoped under .km-enhanced. Prepend the <style>, append the <script id="km-enhance">. Progressive: stored markup (h3/p) is untouched, so FAQ schema parity holds. -->
+<style id="km-enhance-css">
+.km-enhanced{--km-accent:#ff3b46;--km-ink:#1f2937;--km-muted:#6b7280;--km-line:#e7e9ee;--km-soft:#f7f8fa;
+  max-width:760px;margin-left:auto;margin-right:auto;color:var(--km-ink);
+  font-size:1.05rem;line-height:1.75;-webkit-font-smoothing:antialiased;}
+.km-enhanced h1{font-size:2rem;line-height:1.2;margin:0 0 .25em;}
+.km-enhanced .subtitle{color:var(--km-muted);font-size:.95rem;margin:0 0 1.5rem;}
+.km-enhanced section{margin:0;padding:1.9rem 0;border-top:1px solid var(--km-line);}
+.km-enhanced section:first-of-type{border-top:0;padding-top:.5rem;}
+.km-enhanced h2{font-size:1.5rem;line-height:1.3;margin:0 0 .8rem;letter-spacing:-.01em;}
+.km-enhanced h3{font-size:1.15rem;margin:1.25rem 0 .4rem;}
+.km-enhanced p{margin:0 0 1rem;}
+.km-enhanced a{color:var(--km-accent);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;}
+.km-enhanced ul{padding-left:1.2rem;}
+.km-enhanced li{margin:.35rem 0;}
+/* Executive summary -> callout card (first section's list) */
+.km-enhanced section:first-of-type ul{list-style:none;margin:.25rem 0 0;padding:1.2rem 1.3rem;
+  background:var(--km-soft);border:1px solid var(--km-line);border-left:4px solid var(--km-accent);border-radius:12px;}
+.km-enhanced section:first-of-type li{margin:0 0 .6rem;padding:0;}
+.km-enhanced section:first-of-type li:last-child{margin-bottom:0;}
+/* Tables */
+.km-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.1rem 0;}
+.km-enhanced table{width:100%;border-collapse:collapse;font-size:.97rem;
+  border:1px solid var(--km-line);border-radius:12px;overflow:hidden;}
+.km-enhanced thead th{background:var(--km-ink);color:#fff;text-align:left;padding:.7rem .9rem;font-weight:600;white-space:nowrap;}
+.km-enhanced tbody td{padding:.65rem .9rem;border-top:1px solid var(--km-line);vertical-align:top;}
+.km-enhanced tbody tr:nth-child(even){background:var(--km-soft);}
+.km-enhanced tbody tr:hover{background:#fff4f4;}
+/* FAQ accordion (built by JS from h3/p) */
+.km-faq{border:1px solid var(--km-line);border-radius:12px;overflow:hidden;margin-top:.6rem;}
+.km-faq__item{border-top:1px solid var(--km-line);}
+.km-faq__item:first-child{border-top:0;}
+.km-faq__q{list-style:none;cursor:pointer;padding:.95rem 1.05rem;font-weight:600;font-size:1.03rem;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--km-soft);}
+.km-faq__q::-webkit-details-marker{display:none;}
+.km-faq__q::after{content:"+";color:var(--km-accent);font-size:1.35rem;line-height:1;font-weight:700;flex:none;transition:transform .2s;}
+.km-faq__item[open] .km-faq__q::after{content:"\2013";}
+.km-faq__item[open] .km-faq__q{color:var(--km-accent);}
+.km-faq__a{padding:.2rem 1.05rem 1.05rem;}
+.km-faq__a p:last-child{margin-bottom:0;}
+/* Collapsible Bahasa Melayu */
+.km-toggle{border:1px dashed var(--km-line);border-radius:12px;padding:.2rem 1.05rem;margin-top:.5rem;background:var(--km-soft);}
+.km-toggle>summary{list-style:none;cursor:pointer;font-weight:600;padding:.8rem 0;color:var(--km-accent);}
+.km-toggle>summary::-webkit-details-marker{display:none;}
+.km-toggle>summary::before{content:"\25B8 ";}
+.km-toggle[open]>summary::before{content:"\25BE ";}
+@media(max-width:600px){.km-enhanced{font-size:1rem;line-height:1.7;}
+  .km-enhanced h1{font-size:1.6rem;} .km-enhanced h2{font-size:1.3rem;} .km-enhanced section{padding:1.5rem 0;}}
+</style>
+<!--KM-SPLIT-->
+<script id="km-enhance">
+(function(){
+  function txt(el){return (el.textContent||"").trim();}
+  function enhance(root){
+    if(!root||root.getAttribute("data-km-done"))return; root.setAttribute("data-km-done","1");
+    // 1) wrap tables for mobile horizontal scroll
+    Array.prototype.forEach.call(root.querySelectorAll("table"),function(t){
+      var p=t.parentElement; if(p&&p.classList.contains("km-tablewrap"))return;
+      var w=document.createElement("div"); w.className="km-tablewrap";
+      t.parentNode.insertBefore(w,t); w.appendChild(t);
+    });
+    // 2) walk sections for FAQ + Bahasa Melayu
+    Array.prototype.forEach.call(root.querySelectorAll("section"),function(sec){
+      var h2=sec.querySelector("h2"); if(!h2)return; var label=txt(h2).toLowerCase();
+      if(label.indexOf("frequently asked")>-1||label.indexOf("soalan lazim")>-1){
+        var faq=document.createElement("div"); faq.className="km-faq"; var cur=null, ans=null;
+        Array.prototype.slice.call(sec.children).forEach(function(el){
+          if(el===h2)return;
+          if(el.tagName==="H3"){
+            cur=document.createElement("details"); cur.className="km-faq__item";
+            var s=document.createElement("summary"); s.className="km-faq__q"; s.textContent=txt(el);
+            cur.appendChild(s); ans=document.createElement("div"); ans.className="km-faq__a"; cur.appendChild(ans);
+            faq.appendChild(cur); el.parentNode.removeChild(el);
+          } else if(ans){ ans.appendChild(el); }
+        });
+        if(faq.children.length){ if(faq.firstChild) faq.firstChild.setAttribute("open","");  sec.appendChild(faq); }
+      } else if(label.indexOf("bahasa melayu")>-1||label.indexOf("english summary")>-1){
+        var d=document.createElement("details"); d.className="km-toggle";
+        var s2=document.createElement("summary"); s2.textContent=txt(h2); d.appendChild(s2);
+        Array.prototype.slice.call(sec.children).forEach(function(el){ if(el!==h2) d.appendChild(el); });
+        h2.style.display="none"; sec.appendChild(d);
+      }
+    });
+  }
+  function run(){ Array.prototype.forEach.call(document.querySelectorAll(".km-enhanced"), enhance); }
+  if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded",run); } else { run(); }
+})();
+</script>
