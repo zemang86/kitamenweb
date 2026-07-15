@@ -3,8 +3,17 @@
 In-place: keeps slug / permalink / focus keyword so the existing rankings hold.
 """
 import json, re
+from prize import load, dedup
 
 P = json.load(open("charts.json"))
+
+# Prize figures are DERIVED, never hand-typed: this article and chart C4 must move
+# together, and a hardcoded total here would silently revert the published pillar
+# the next time anyone re-runs this script. See prize.py for the dedup rule.
+_PRIZE = sorted(a for _r, a in dedup(load()))
+PRIZE_N = len(_PRIZE)                       # 255 tournaments with a stated RM pool
+PRIZE_TOTAL = f"{int(sum(_PRIZE)):,}"       # RM932,046
+PRIZE_RAW_TOTAL = "1,108,746"               # the naive row-sum, cited as the trap
 
 PID = 89651
 PERMALINK = "https://kitamen.my/2026/06/13/esports-tournaments-malaysia-2026/"
@@ -101,7 +110,7 @@ BODY = f"""<article class="kitamen-article km-enhanced" itemscope itemtype="http
         <tr><td>Median prize</td><td>RM2,000</td><td><strong>RM1,950</strong></td><td>broadly unchanged</td></tr>
         <tr><td>90th-percentile prize</td><td>RM10,000</td><td><strong>RM9,000</strong></td><td>the ceiling drops</td></tr>
         <tr><td>Offline share</td><td>69%</td><td><strong>74%</strong></td><td>pro circuits are disproportionately online</td></tr>
-        <tr><td>Headline prize money</td><td>$3.6M</td><td><strong>RM941,746</strong></td><td>the USD headline was almost entirely pro</td></tr>
+        <tr><td>Headline prize money</td><td>$3.6M</td><td><strong>RM{PRIZE_TOTAL}</strong></td><td>the USD headline was almost entirely pro</td></tr>
       </tbody>
     </table></div>
     <p>Strip the professional tier out and the scene reads as <strong>more physical, more local, and far poorer</strong> than the all-tier numbers suggest. That is the real Malaysian esports scene, and the rest of this page is about it.</p>
@@ -122,8 +131,8 @@ BODY = f"""<article class="kitamen-article km-enhanced" itemscope itemtype="http
     <h2>What is the average esports prize pool in Malaysia?</h2>
     <p>The median open tournament in Malaysia pays <strong>RM1,950</strong>. Not RM100,000. Not five figures. Under two thousand ringgit.</p>
     {P['C4']}
-    <p>Across the entire grassroots year, the total prize money on offer was <strong>RM941,746</strong> — less than a single mid-tier professional circuit pays out in a season. A further <strong>97 events listed no prize at all</strong>, and the range runs from RM80 to RM70,000. The largest open event of the year, MSL Championship Season 6 at RM70,000, is an online MLBB league promoted through a Facebook post. That is the ceiling of the community pyramid.</p>
-    <p>One methodological note, because it is the easiest way to publish a false number here: <strong>each stage of a tournament series carries the full series prize pool, not its slice</strong>. Adding the raw rows gives RM1,108,746 and double-counts every qualifier. Deduplicated by series, the real figure is RM941,746 across 257 distinct events. We use the deduplicated figure throughout.</p>
+    <p>Across the entire grassroots year, the total prize money on offer was <strong>RM{PRIZE_TOTAL}</strong> — less than a single mid-tier professional circuit pays out in a season. A further <strong>97 events listed no prize at all</strong>, and the range runs from RM80 to RM70,000. The largest open event of the year, MSL Championship Season 6 at RM70,000, is an online MLBB league promoted through a Facebook post. That is the ceiling of the community pyramid.</p>
+    <p>One methodological note, because it is the easiest way to publish a false number here: <strong>each stage of a tournament series carries the full series prize pool, not its slice</strong>. Adding the raw rows gives RM{PRIZE_RAW_TOTAL} and double-counts every qualifier. Deduplicated by series, the real figure is RM{PRIZE_TOTAL} across {PRIZE_N} distinct events. We use the deduplicated figure throughout.</p>
     <p>This is the number that should shape expectations. Malaysian esports at community level is not a payday — it is a scene. If you are weighing it as an income, our <a href="https://kitamen.my/2026/06/27/is-esports-a-real-career-malaysia-2026/">honest look at esports as a career in Malaysia</a> covers what the money actually looks like.</p>
   </section>
 
@@ -169,8 +178,8 @@ BODY = f"""<article class="kitamen-article km-enhanced" itemscope itemtype="http
         <tr><td>Distinct game titles</td><td>18</td><td>esportscentral.my</td></tr>
         <tr><td>Physical vs online split</td><td>74% : 26%</td><td>of the 360 events with a known format</td></tr>
         <tr><td>States and FTs with at least one event</td><td>16 of 16</td><td>esportscentral.my</td></tr>
-        <tr><td>Total prize money (deduplicated)</td><td>RM941,746</td><td>257 events with a stated RM prize</td></tr>
-        <tr><td>Median prize pool</td><td><strong>RM1,950</strong></td><td>257 events with a stated RM prize</td></tr>
+        <tr><td>Total prize money (deduplicated)</td><td>RM{PRIZE_TOTAL}</td><td>{PRIZE_N} events with a stated RM prize</td></tr>
+        <tr><td>Median prize pool</td><td><strong>RM1,950</strong></td><td>{PRIZE_N} events with a stated RM prize</td></tr>
         <tr><td>Prize range</td><td>RM80 – RM70,000</td><td>esportscentral.my</td></tr>
         <tr><td>Events listing no prize</td><td>97</td><td>esportscentral.my</td></tr>
         <tr><td>Weekend events (Fri–Sun)</td><td>306 of 372 (82%)</td><td>esportscentral.my</td></tr>
@@ -222,7 +231,7 @@ BODY = f"""<article class="kitamen-article km-enhanced" itemscope itemtype="http
     <h2>Versi Bahasa Melayu</h2>
     <p>Kami mengira setiap kejohanan esukan yang tersenarai di Malaysia untuk tahun 2026, seorang demi seorang, daripada senarai awam di esportscentral.my. Hasilnya: <strong>353 kejohanan terbuka berlangsung antara Januari dan Julai 2026</strong> — kira-kira 50 sebulan, merentasi kesemua 16 negeri dan wilayah persekutuan, menggunakan 18 tajuk permainan.</p>
     <p>Kami mengasingkan 42 acara litar profesional seperti MPL Malaysia dan PMPL daripada kiraan ini, kerana orang awam tidak boleh menyertainya. Penanda yang digunakan mudah dan jelas: penerbit permainan menetapkan hadiah dalam dolar Amerika, manakala penganjur komuniti menggunakan ringgit.</p>
-    <p>Angka yang paling penting: <strong>hadiah pertengahan hanyalah RM1,950</strong>. Sembilan puluh peratus kejohanan terbuka membayar kurang daripada RM9,000, dan 97 acara langsung tidak menyatakan hadiah. Jumlah keseluruhan wang hadiah bagi seluruh tahun akar umbi ialah RM941,746 sahaja. Inilah realiti sebenar esukan Malaysia di peringkat komuniti — bukan MPL, tetapi ratusan kejohanan bernilai RM2,000 di pusat beli-belah dan dewan.</p>
+    <p>Angka yang paling penting: <strong>hadiah pertengahan hanyalah RM1,950</strong>. Sembilan puluh peratus kejohanan terbuka membayar kurang daripada RM9,000, dan 97 acara langsung tidak menyatakan hadiah. Jumlah keseluruhan wang hadiah bagi seluruh tahun akar umbi ialah RM{PRIZE_TOTAL} sahaja. Inilah realiti sebenar esukan Malaysia di peringkat komuniti — bukan MPL, tetapi ratusan kejohanan bernilai RM2,000 di pusat beli-belah dan dewan.</p>
     <p>Mobile Legends: Bang Bang mendahului dengan 162 acara (44%), diikuti PUBG Mobile (75), eFootball (72) dan EA Sports FC (66). Tiga tajuk pula <strong>tiada langsung acara akar umbi</strong>: Call of Duty Mobile, League of Legends dan Pokémon UNITE — di Malaysia ia wujud hanya sebagai litar penerbit. Sebaliknya, eFootball, EA Sports FC, Tekken 8 dan semua acara simulasi perlumbaan pula tiada litar profesional langsung; kesemuanya dianjurkan oleh komuniti.</p>
     <p>Selangor mencatat acara terbanyak (59), diikuti Kuala Lumpur (48) dan Sarawak (29). Sarawak ialah kejutan sebenar: 20 daripada 29 acaranya ialah PUBG Mobile, corak yang tidak ditemui di mana-mana negeri lain. Sebanyak 82% acara berlangsung pada hujung minggu, dan sepertiga daripada semua acara fizikal diadakan di pusat beli-belah atau dewan komuniti.</p>
     <p>Nota kaedah: semua angka ini berdasarkan acara yang <em>tersenarai</em> di esportscentral.my dan diambil pada 15 Julai 2026. Acara kampung dan kampus yang kecil sering tidak disenarai, jadi angka sebenar lebih tinggi. Senarai bagi Ogos dan seterusnya masih belum lengkap kerana penganjur biasanya mengumumkan kejohanan dua hingga enam minggu lebih awal sahaja.</p>
@@ -281,7 +290,7 @@ DATASET = {
         {"@type": "PropertyValue", "name": "Distinct game titles", "value": 18},
         {"@type": "PropertyValue", "name": "States and federal territories with at least one event", "value": 16},
         {"@type": "PropertyValue", "name": "Median prize pool (RM)", "value": 1950},
-        {"@type": "PropertyValue", "name": "Total prize money, deduplicated (RM)", "value": 941746},
+        {"@type": "PropertyValue", "name": "Total prize money, deduplicated (RM)", "value": int(sum(_PRIZE))},
     ],
 }
 

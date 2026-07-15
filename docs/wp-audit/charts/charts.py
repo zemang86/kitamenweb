@@ -3,6 +3,8 @@
 Light surface (#fff) only - the .km-enhanced article CSS is light-only by design.
 Palette validated: #ff3b46 (brand red) + #2a78d6 (blue) pass all six checks on white.
 """
+import re
+
 W = 760
 RED   = "#ff3b46"
 BLUE  = "#2a78d6"
@@ -230,8 +232,23 @@ def chart_proshare():
 
 # ------------------------------------------------------------ C4: prize buckets
 def chart_prize():
-    data = [("Under\nRM1,000", 59, 23.0), ("RM1,000-\n1,999", 71, 27.6), ("RM2,000-\n4,999", 74, 28.8),
-            ("RM5,000-\n9,999", 28, 10.9), ("RM10,000-\n19,999", 18, 7.0), ("RM20,000+", 7, 2.7)]
+    # Derived from the canonical dedup (prize.py), never hand-typed: the bands, the
+    # n and the prose below all move together if the snapshot is ever re-cut.
+    from prize import load, dedup
+    vals = sorted(a for _r, a in dedup(load()))
+    PN = len(vals)
+    BANDS = [("Under\nRM1,000", 0, 1000), ("RM1,000-\n1,999", 1000, 2000),
+             ("RM2,000-\n4,999", 2000, 5000), ("RM5,000-\n9,999", 5000, 10000),
+             ("RM10,000-\n19,999", 10000, 20000), ("RM20,000+", 20000, 10 ** 9)]
+    data = [(lab, sum(1 for v in vals if lo <= v < hi),
+             round(sum(1 for v in vals if lo <= v < hi) / PN * 100, 1))
+            for lab, lo, hi in BANDS]
+    assert sum(d[1] for d in data) == PN, "prize bands must partition the deduped set"
+
+    # labels wrap mid-range ("RM1,000-\n1,999"), so collapse the hyphenated break
+    # rather than turning it into "RM1,000- 1,999"
+    def tip(lab):
+        return lab.replace("-\n", "-").replace("\n", " ")
     H, top, bot, left, right = 396, 104, 78, 40, 18
     plot_h = H - top - bot
     ymax = 80
@@ -250,7 +267,7 @@ def chart_prize():
         bh = v / ymax * plot_h
         y = top + plot_h - bh
         s.append(f'<path d="{vbar_path(x, y, bw, bh)}" fill="{RED}">'
-                 f'<title>{lab.replace(chr(10), "")}: {v} events ({pc}% of the 257 with a stated prize)</title></path>')
+                 f'<title>{tip(lab)}: {v} events ({pc}% of the {PN} with a stated prize)</title></path>')
         s.append(f'<text x="{x+bw/2:.1f}" y="{y-22:.1f}" font-size="13.5" text-anchor="middle" '
                  f'fill="{INK}" font-weight="700" style="font-variant-numeric:tabular-nums">{v}</text>')
         s.append(f'<text x="{x+bw/2:.1f}" y="{y-8:.1f}" font-size="11.5" text-anchor="middle" '
@@ -269,17 +286,22 @@ def chart_prize():
     s.append(f'<text x="{mx+9:.1f}" y="42" font-size="11.5" fill="{MUTED}">'
              f'half of all open tournaments pay less than this</text>')
     s.append(f'<text x="{left}" y="{H-12}" font-size="12" fill="{MUTED}">'
-             f'257 grassroots events with a stated RM prize, deduplicated by series. A further 97 '
+             f'{PN} grassroots events with a stated RM prize, deduplicated by series. A further 97 '
              f'list no prize at all.</text>')
+    # spoken form: line breaks become spaces, ranges read as "to" (screen readers say
+    # "RM1,000-1,999" as a subtraction otherwise)
+    def spoken(lab):
+        t = lab.replace("\n", " ").replace("Under ", "under ")
+        return re.sub(r"RM([\d,]+)- ?([\d,]+)", r"RM\1 to \2", t)
+    desc = (f"Of {PN} grassroots events with a stated prize: "
+            + ", ".join(f"{v} pay {spoken(lab)} ({pc}%)" for lab, v, pc in data)
+            + ". The median is RM1,950 and 90% pay under RM9,000.")
     svg = frame("".join(s), H,
                 "Prize pool distribution of open Malaysian esports tournaments, 2026",
-                "Of 257 grassroots events with a stated prize: 59 pay under RM1,000 (23%), 71 pay "
-                "RM1,000 to 1,999 (27.6%), 74 pay RM2,000 to 4,999 (28.8%), 28 pay RM5,000 to 9,999 "
-                "(10.9%), 18 pay RM10,000 to 19,999 (7%) and only 7 pay RM20,000 or more (2.7%). The "
-                "median is RM1,950 and 90% pay under RM9,000.",
-                "c4")
-    return figure(svg, "<strong>Half of every open tournament in Malaysia pays under RM1,950, and 90% pay under RM9,000.</strong> Only seven events all year paid RM20,000 or more.",
-                  "Source: esportscentral.my, 257 events with a stated RM prize, dedup by series.")
+                desc, "c4")
+    top_band = data[-1][1]
+    return figure(svg, f"<strong>Half of every open tournament in Malaysia pays under RM1,950, and 90% pay under RM9,000.</strong> Only {top_band} events all year paid RM20,000 or more.",
+                  f"Source: esportscentral.my, {PN} events with a stated RM prize, dedup by series.")
 
 
 # ---------------------------------------------------------------- C5: by state

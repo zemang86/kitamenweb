@@ -1,0 +1,462 @@
+{
+  "totals": {
+    "proExcluded": 42,
+    "proCircuits": 20,
+    "grassroots": 372,
+    "janJul": 353,
+    "physical": 265,
+    "online": 95,
+    "knownFormat": 360,
+    "titles": 18,
+    "states": 16,
+    "multiTitle": 83,
+    "noPrize": 97,
+    "zeroPrize": 3,
+    "weekend": 306
+  },
+  "prize": {
+    "rowsN": 272,
+    "rowTotal": 1108746,
+    "dedupN": 257,
+    "dedupTotal": 941746,
+    "median": 1950,
+    "p25": 1000,
+    "p75": 3500,
+    "p90": 9000,
+    "min": 80,
+    "max": 70000
+  },
+  "byState": [
+    [
+      "SELANGOR",
+      59
+    ],
+    [
+      "KUALA LUMPUR",
+      48
+    ],
+    [
+      "SARAWAK",
+      29
+    ],
+    [
+      "JOHOR",
+      20
+    ],
+    [
+      "PAHANG",
+      17
+    ],
+    [
+      "MELAKA",
+      16
+    ],
+    [
+      "NEGERI SEMBILAN",
+      12
+    ],
+    [
+      "PULAU PINANG",
+      12
+    ],
+    [
+      "SABAH",
+      12
+    ],
+    [
+      "PERAK",
+      9
+    ],
+    [
+      "PERLIS",
+      8
+    ],
+    [
+      "KEDAH",
+      8
+    ],
+    [
+      "LABUAN",
+      5
+    ],
+    [
+      "TERENGGANU",
+      5
+    ],
+    [
+      "PUTRAJAYA",
+      4
+    ],
+    [
+      "KELANTAN",
+      1
+    ]
+  ],
+  "byGame": [
+    [
+      "Mobile Legends: Bang Bang",
+      162
+    ],
+    [
+      "PUBG Mobile",
+      75
+    ],
+    [
+      "eFootball",
+      72
+    ],
+    [
+      "EA Sports FC",
+      66
+    ],
+    [
+      "Honor of Kings",
+      30
+    ],
+    [
+      "Tekken 8",
+      25
+    ],
+    [
+      "Street Fighter 6",
+      14
+    ],
+    [
+      "Valorant",
+      11
+    ],
+    [
+      "Gran Turismo 7",
+      9
+    ],
+    [
+      "Assetto Corsa",
+      9
+    ],
+    [
+      "eChess",
+      6
+    ],
+    [
+      "Super Smash Bros. ULTIMATE",
+      6
+    ],
+    [
+      "Magic Chess: Go Go",
+      5
+    ],
+    [
+      "Dota 2",
+      5
+    ],
+    [
+      "Teamfight Tactics",
+      3
+    ],
+    [
+      "Free Fire",
+      2
+    ],
+    [
+      "E-Racing GP",
+      1
+    ],
+    [
+      "Formula One",
+      1
+    ]
+  ],
+  "byMonth": [
+    [
+      "2026-01",
+      24
+    ],
+    [
+      "2026-02",
+      55
+    ],
+    [
+      "2026-03",
+      25
+    ],
+    [
+      "2026-04",
+      47
+    ],
+    [
+      "2026-05",
+      49
+    ],
+    [
+      "2026-06",
+      76
+    ],
+    [
+      "2026-07",
+      77
+    ],
+    [
+      "2026-08",
+      16
+    ],
+    [
+      "2026-09",
+      1
+    ],
+    [
+      "2026-10",
+      2
+    ]
+  ],
+  "arche": [
+    [
+      "Shopping mall",
+      44
+    ],
+    [
+      "Community hall (Dewan)",
+      40
+    ],
+    [
+      "Esports hub / gaming lounge",
+      28
+    ],
+    [
+      "Government / NADI / library / stadium",
+      26
+    ],
+    [
+      "University / campus",
+      24
+    ],
+    [
+      "School",
+      4
+    ]
+  ],
+  "rmByState": {
+    "SELANGOR": {
+      "n": 40,
+      "total": 170500,
+      "median": 2000
+    },
+    "KUALA LUMPUR": {
+      "n": 32,
+      "total": 203565,
+      "median": 3400
+    },
+    "SARAWAK": {
+      "n": 18,
+      "total": 40030,
+      "median": 2000
+    },
+    "JOHOR": {
+      "n": 17,
+      "total": 47300,
+      "median": 1800
+    },
+    "PAHANG": {
+      "n": 15,
+      "total": 44240,
+      "median": 1500
+    },
+    "MELAKA": {
+      "n": 12,
+      "total": 28250,
+      "median": 2500
+    },
+    "NEGERI SEMBILAN": {
+      "n": 10,
+      "total": 25050,
+      "median": 1000
+    },
+    "PULAU PINANG": {
+      "n": 10,
+      "total": 36300,
+      "median": 3500
+    },
+    "SABAH": {
+      "n": 11,
+      "total": 38300,
+      "median": 600
+    },
+    "PERAK": {
+      "n": 8,
+      "total": 15900,
+      "median": 1800
+    },
+    "PERLIS": {
+      "n": 7,
+      "total": 16750,
+      "median": 2000
+    },
+    "KEDAH": {
+      "n": 8,
+      "total": 14000,
+      "median": 1000
+    },
+    "LABUAN": {
+      "n": 4,
+      "total": 10000,
+      "median": 2500
+    },
+    "TERENGGANU": {
+      "n": 5,
+      "total": 52850,
+      "median": 10000
+    },
+    "PUTRAJAYA": {
+      "n": 4,
+      "total": 21850,
+      "median": 4000
+    },
+    "KELANTAN": {
+      "n": 1,
+      "total": 500,
+      "median": 500
+    }
+  },
+  "onlineShare": [
+    {
+      "t": "Mobile Legends: Bang Bang",
+      "total": 162,
+      "online": 32,
+      "offlinePct": 80
+    },
+    {
+      "t": "PUBG Mobile",
+      "total": 75,
+      "online": 12,
+      "offlinePct": 84
+    },
+    {
+      "t": "eFootball",
+      "total": 72,
+      "online": 16,
+      "offlinePct": 78
+    },
+    {
+      "t": "EA Sports FC",
+      "total": 66,
+      "online": 3,
+      "offlinePct": 95
+    },
+    {
+      "t": "Honor of Kings",
+      "total": 30,
+      "online": 14,
+      "offlinePct": 53
+    },
+    {
+      "t": "Tekken 8",
+      "total": 25,
+      "online": 1,
+      "offlinePct": 96
+    },
+    {
+      "t": "Street Fighter 6",
+      "total": 14,
+      "online": 1,
+      "offlinePct": 93
+    },
+    {
+      "t": "Valorant",
+      "total": 11,
+      "online": 5,
+      "offlinePct": 55
+    },
+    {
+      "t": "Gran Turismo 7",
+      "total": 9,
+      "online": 0,
+      "offlinePct": 100
+    },
+    {
+      "t": "Assetto Corsa",
+      "total": 9,
+      "online": 0,
+      "offlinePct": 100
+    }
+  ],
+  "seg": {
+    "women": 8,
+    "malay": 66,
+    "student": 5
+  },
+  "football": 126,
+  "klangValley": 107,
+  "topRM": [
+    {
+      "amt": 70000,
+      "d": "2026-02-26",
+      "v": "Online",
+      "n": "MSL Championship Season 6 - Group Stage"
+    },
+    {
+      "amt": 70000,
+      "d": "2026-02-27",
+      "v": "Online",
+      "n": "MSL Championship Season 6 - Online Playoff"
+    },
+    {
+      "amt": 50000,
+      "d": "2026-02-08",
+      "v": "Arena TAR UMT, KUALA LUMPUR",
+      "n": "Team Rey Esports Festival Season 1 2025 Varsity Championship - Grand Final"
+    },
+    {
+      "amt": 30000,
+      "d": "2026-05-09",
+      "v": "Grand Camelia Ballroom, Tingkat 7,  Paya Bunga Hotel, TERENGGANU",
+      "n": "Terengganu International Esport Showdown 2026"
+    },
+    {
+      "amt": 30000,
+      "d": "2026-10-10",
+      "v": "Cove Circuit Cyberjaya",
+      "n": "Unleashed Youth Simracing Championship powered by Castrol Malaysia - Qualifier 1 & 2"
+    },
+    {
+      "amt": 30000,
+      "d": "2026-10-17",
+      "v": "Cove Circuit Bandar Sunway",
+      "n": "Unleashed Youth Simracing Championship powered by Castrol Malaysia - Qualifier 3 & 4"
+    },
+    {
+      "amt": 25000,
+      "d": "2026-03-26",
+      "v": "Online + Lalaport BBCC, KUALA LUMPUR",
+      "n": "eFootball Malaysia Cup 2026"
+    },
+    {
+      "amt": 20000,
+      "d": "2026-05-16",
+      "v": "Medan Niaga Kampung Melayu, Johor Bahru, JOHOR",
+      "n": "Johor Esports Championship 2026"
+    },
+    {
+      "amt": 20000,
+      "d": "2026-06-06",
+      "v": "Online",
+      "n": "Team Rey PUBGM Championship 2026"
+    },
+    {
+      "amt": 15300,
+      "d": "2026-08-01",
+      "v": "Dewan Masyarakat Ranau, SABAH",
+      "n": "Borneo Esport Tournament 2026"
+    },
+    {
+      "amt": 15000,
+      "d": "2026-03-07",
+      "v": "LG Jumpa, Sungei Wang Plaza, KUALA LUMPUR",
+      "n": "Piala Esukan Kuala Lumpur 2026"
+    },
+    {
+      "amt": 15000,
+      "d": "2026-06-05",
+      "v": "Dataran Putrajaya, PUTRAJAYA",
+      "n": "Kejohanan Esports Hari Negara TVET 2026"
+    }
+  ]
+}

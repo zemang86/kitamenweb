@@ -35,7 +35,22 @@ Three things will make you publish a false claim if you take the data at face va
 
 ### 2.1 Prize pools repeat across stages — never sum the rows
 
-Each stage of a series carries **the full series prize pool**, not its slice. Summing the raw column gives **RM1,108,746**. Deduplicated by series: **RM941,746** across 257 distinct events. Use the dedup figure.
+Each stage of a series carries **the full series prize pool**, not its slice. Summing the raw column gives **RM1,108,746** across 272 rows. Deduplicated by series: **RM932,046** across 255 distinct events. Use the dedup figure.
+
+The dedup rule is defined in code — `docs/wp-audit/charts/prize.py`, run against the committed snapshot
+`docs/wp-audit/charts/events-2026-07-15.csv`. Two rows are the same tournament when they share a series
+root (the name minus its trailing ` - <stage>` segment), advertise the same amount, **and** their game
+sets intersect. A name with no ` - ` is never merged (repeated names are genuinely recurring events);
+disjoint titles under one banner are never merged (a carnival's FC26 and Tekken 8 mini-challenges are two
+RM450 pools, not one).
+
+> ⚠️ **Corrected 2026-07-15.** This previously read "RM941,746 across 257 distinct events", produced by
+> `grassroots.mjs` — a pipeline that was **lost before it was committed**. That figure is not re-derivable
+> from the surviving snapshot, and an unreproducible number should never be load-bearing. `prize.py`
+> states the rule explicitly and reproduces every published percentile **exactly** (median 1,950 · p25
+> 1,000 · p75 3,500 · p90 9,000 · min 80 · max 70,000), differing only on the count and total by 1.1%.
+> No conclusion changes. The live pillar (#89651) was restated to match. **Every published number in this
+> cluster now derives from the committed CSV plus a committed script — keep it that way.**
 
 ### 2.2 The Aug–Nov "collapse" is listing lag, not seasonality
 
@@ -75,7 +90,7 @@ Venues mostly end in an ALL-CAPS state (`Aeon Mall Taman Maluri, KUALA LUMPUR`).
 | Online events | **95** |
 | Offline : online split | **74% : 26%** — of the 360 events whose format is known (other 12 are TBA/nationwide) |
 | States/FTs with at least one event | **16 of 16** |
-| Total RM prize money (dedup) | **RM941,746** |
+| Total RM prize money (dedup) | **RM932,046** across 255 events (see §2.1) |
 | **Median prize pool** | **RM1,950** |
 | Prize range | RM80 → RM70,000 |
 | p25 / p75 / p90 | RM1,000 / RM3,500 / **RM9,000** |
@@ -102,7 +117,7 @@ Worth its own article. The exclusions are small in count but they were bending t
 | p90 prize | RM10,000 | **RM9,000** | ceiling drops |
 | Offline share | 69% | **74%** | pro circuits are disproportionately online |
 | Online events | 122 | **95** | −27 |
-| "Prize money" | $6.9M naive / $3.6M dedup | **RM941,746** | the USD headline was ~entirely pro |
+| "Prize money" | $6.9M naive / $3.6M dedup | **RM932,046** | the USD headline was ~entirely pro |
 
 **The scene is more physical, more local, and far poorer than the all-tier numbers suggest.**
 
@@ -291,7 +306,7 @@ Every article carries: `Event`/`SportsEvent` or `Dataset` schema, an FAQ block w
 
 - **Intent:** myth-buster, highest shareability.
 - **Target queries:** "esports prize money malaysia", "berapa hadiah tournament esports", "can you make money esports malaysia"
-- **Angle:** Everyone quotes MPL's $100,000 — an event 8 franchised teams can enter. Among tournaments *you* can actually enter, the median pays **RM1,950**, 90% pay under RM9,000, and 97 list no prize at all. Total across the whole grassroots year: **RM941,746** — less than a single mid-tier pro circuit.
+- **Angle:** Everyone quotes MPL's $100,000 — an event 8 franchised teams can enter. Among tournaments *you* can actually enter, the median pays **RM1,950**, 90% pay under RM9,000, and 97 list no prize at all. Total across the whole grassroots year: **RM932,046** — less than a single mid-tier pro circuit.
 - **Cite:** §3, §4, §5.8. Show the dedup + tier method openly; it's the credibility flex.
 - **Dafta hook:** RM1,950 events can't absorb platform fees or an ops hire. That's the entire product thesis — free rails.
 
