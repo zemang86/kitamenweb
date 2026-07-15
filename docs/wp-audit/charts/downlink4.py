@@ -23,6 +23,11 @@ SWAPS = [
     # A9 -- on the weekend paragraph
     ("<p>At the weekend, overwhelmingly. <strong>306 of 372 events — 82% — start between Friday and Sunday</strong>, with Saturday taking the single largest share. Roughly half are single-day events.</p>",
      f'<p>At the weekend, overwhelmingly. <strong>306 of 372 events — 82% — start between Friday and Sunday</strong>, with Saturday taking the single largest share — <a href="{A9}">159 tournaments on Saturdays alone</a>. Roughly half are single-day events.</p>'),
+    # A2 -- on the zero-grassroots-titles paragraph (its exact thesis). Anchored in prose:
+    # every other mention of these titles lives inside a chart's <desc>/SVG text.
+    ("Free Fire is the starkest case of all: it looks enormous nationally, but across the whole of 2026 we found just <strong>two community events</strong> against six professional ones.</p>",
+     "Free Fire is the starkest case of all: it looks enormous nationally, but across the whole of 2026 we found "
+     f'just <strong>two community events</strong> against six professional ones — <a href="{A2}">the full sold-versus-played breakdown is here</a>.</p>'),
 ]
 
 REL_OLD = '<h3>Related Knowledgebase Articles</h3>\n    <ul>\n      <li><a href="https://kitamen.my/2026/07/15/esports-by-state-malaysia-2026/">'
@@ -52,11 +57,6 @@ def main():
 
     assert new.count(REL_OLD) == 1, "Related list head not found"
     new = new.replace(REL_OLD, REL_NEW)
-
-    # A2 gets its link inside the existing zero-grassroots prose paragraph
-    m = re.search(r"(<p>[^<]*Call of Duty Mobile[^<]*publisher[^<]*</p>)", new)
-    if m:
-        print("A2 prose anchor:", re.sub(r"\s+", " ", m.group(1))[:150])
 
     for u in (A2, A3, A9):
         assert u in new, f"downlink missing: {u}"
