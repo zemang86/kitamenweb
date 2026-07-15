@@ -1,0 +1,357 @@
+{
+ "titles": [
+  {
+   "t": "Mobile Legends: Bang Bang",
+   "grass": 162,
+   "pro": 8,
+   "pro_share": 5
+  },
+  {
+   "t": "PUBG Mobile",
+   "grass": 75,
+   "pro": 8,
+   "pro_share": 10
+  },
+  {
+   "t": "eFootball",
+   "grass": 72,
+   "pro": 0,
+   "pro_share": 0
+  },
+  {
+   "t": "EA Sports FC",
+   "grass": 66,
+   "pro": 0,
+   "pro_share": 0
+  },
+  {
+   "t": "Honor of Kings",
+   "grass": 30,
+   "pro": 6,
+   "pro_share": 17
+  },
+  {
+   "t": "Tekken 8",
+   "grass": 25,
+   "pro": 0,
+   "pro_share": 0
+  },
+  {
+   "t": "Street Fighter 6",
+   "grass": 14,
+   "pro": 0,
+   "pro_share": 0
+  },
+  {
+   "t": "Valorant",
+   "grass": 11,
+   "pro": 1,
+   "pro_share": 8
+  },
+  {
+   "t": "Gran Turismo 7",
+   "grass": 9,
+   "pro": 0,
+   "pro_share": 0
+  },
+  {
+   "t": "Assetto Corsa",
+   "grass": 9,
+   "pro": 0,
+   "pro_share": 0
+  },
+  {
+   "t": "Free Fire",
+   "grass": 2,
+   "pro": 6,
+   "pro_share": 75
+  },
+  {
+   "t": "Dota 2",
+   "grass": 5,
+   "pro": 2,
+   "pro_share": 29
+  },
+  {
+   "t": "Call of Duty Mobile",
+   "grass": 0,
+   "pro": 7,
+   "pro_share": 100
+  },
+  {
+   "t": "eChess",
+   "grass": 6,
+   "pro": 0,
+   "pro_share": 0
+  },
+  {
+   "t": "Super Smash Bros. ULTIMATE",
+   "grass": 6,
+   "pro": 0,
+   "pro_share": 0
+  },
+  {
+   "t": "Magic Chess: Go Go",
+   "grass": 5,
+   "pro": 0,
+   "pro_share": 0
+  },
+  {
+   "t": "Teamfight Tactics",
+   "grass": 3,
+   "pro": 0,
+   "pro_share": 0
+  },
+  {
+   "t": "Pok\u00e9mon UNITE",
+   "grass": 0,
+   "pro": 2,
+   "pro_share": 100
+  },
+  {
+   "t": "League of Legends",
+   "grass": 0,
+   "pro": 2,
+   "pro_share": 100
+  },
+  {
+   "t": "E-Racing GP",
+   "grass": 1,
+   "pro": 0,
+   "pro_share": 0
+  },
+  {
+   "t": "Formula One",
+   "grass": 1,
+   "pro": 0,
+   "pro_share": 0
+  }
+ ],
+ "pro_only": [
+  "Call of Duty Mobile",
+  "Pok\u00e9mon UNITE",
+  "League of Legends"
+ ],
+ "grass_only": [
+  "eFootball",
+  "EA Sports FC",
+  "Tekken 8",
+  "Street Fighter 6",
+  "Gran Turismo 7",
+  "Assetto Corsa",
+  "eChess",
+  "Super Smash Bros. ULTIMATE",
+  "Magic Chess: Go Go",
+  "Teamfight Tactics",
+  "E-Racing GP",
+  "Formula One"
+ ],
+ "both": [
+  "Mobile Legends: Bang Bang",
+  "PUBG Mobile",
+  "Honor of Kings",
+  "Valorant",
+  "Free Fire",
+  "Dota 2"
+ ],
+ "n_titles_all": 21,
+ "n_titles_grass": 18,
+ "prize_n": 255,
+ "prize_total": 932046,
+ "prize_raw_n": 272,
+ "prize_raw_total": 1108746,
+ "median": 1950.0,
+ "p25": 1000.0,
+ "p75": 3500.0,
+ "p90": 9000.0,
+ "pmin": 80.0,
+ "pmax": 70000.0,
+ "no_prize": 97,
+ "zero_prize": 3,
+ "bands": [
+  [
+   "Under RM1,000",
+   59
+  ],
+  [
+   "RM1,000-1,999",
+   70
+  ],
+  [
+   "RM2,000-4,999",
+   74
+  ],
+  [
+   "RM5,000-9,999",
+   27
+  ],
+  [
+   "RM10,000-19,999",
+   18
+  ],
+  [
+   "RM20,000+",
+   7
+  ]
+ ],
+ "under_9000_pct": 90,
+ "median_by_title": [
+  [
+   "PUBG Mobile",
+   4500.0,
+   59
+  ],
+  [
+   "Honor of Kings",
+   3500.0,
+   11
+  ],
+  [
+   "eFootball",
+   3000.0,
+   58
+  ],
+  [
+   "Street Fighter 6",
+   2000.0,
+   8
+  ],
+  [
+   "Mobile Legends: Bang Bang",
+   2000.0,
+   134
+  ],
+  [
+   "Tekken 8",
+   1500.0,
+   14
+  ],
+  [
+   "eChess",
+   1500.0,
+   5
+  ],
+  [
+   "EA Sports FC",
+   1200.0,
+   53
+  ],
+  [
+   "Valorant",
+   1200.0,
+   6
+  ],
+  [
+   "Magic Chess: Go Go",
+   1000.0,
+   5
+  ]
+ ],
+ "top_prizes": [
+  [
+   70000,
+   "MSL Championship Season 6 - Group Stage",
+   "Online",
+   "2026-02-26"
+  ],
+  [
+   50000,
+   "Team Rey Esports Festival Season 1 2025 Varsity Championship - Grand Final",
+   "Arena TAR UMT, KUALA LUMPUR",
+   "2026-02-08"
+  ],
+  [
+   30000,
+   "Terengganu International Esport Showdown 2026",
+   "Grand Camelia Ballroom, Tingkat 7,  Paya Bunga Hotel, TERENGGANU",
+   "2026-05-09"
+  ],
+  [
+   30000,
+   "Unleashed Youth Simracing Championship powered by Castrol Malaysia - Qualifier 1 & 2",
+   "Cove Circuit Cyberjaya",
+   "2026-10-10"
+  ],
+  [
+   25000,
+   "eFootball Malaysia Cup 2026",
+   "Online + Lalaport BBCC, KUALA LUMPUR",
+   "2026-03-26"
+  ],
+  [
+   20000,
+   "Johor Esports Championship 2026",
+   "Medan Niaga Kampung Melayu, Johor Bahru, JOHOR",
+   "2026-05-16"
+  ],
+  [
+   20000,
+   "Team Rey PUBGM Championship 2026",
+   "Online",
+   "2026-06-06"
+  ],
+  [
+   15300,
+   "Borneo Esport Tournament 2026",
+   "Dewan Masyarakat Ranau, SABAH",
+   "2026-08-01"
+  ]
+ ],
+ "pro_usd_rows": 42,
+ "dow": [
+  [
+   "Monday",
+   11
+  ],
+  [
+   "Tuesday",
+   19
+  ],
+  [
+   "Wednesday",
+   21
+  ],
+  [
+   "Thursday",
+   15
+  ],
+  [
+   "Friday",
+   72
+  ],
+  [
+   "Saturday",
+   159
+  ],
+  [
+   "Sunday",
+   75
+  ]
+ ],
+ "weekend": 306,
+ "weekend_pct": 82,
+ "saturday": 159,
+ "span": [
+  [
+   "1 day",
+   197
+  ],
+  [
+   "2 days",
+   91
+  ],
+  [
+   "3 days",
+   41
+  ],
+  [
+   "4+ days",
+   37
+  ]
+ ],
+ "single_day": 197,
+ "single_day_pct": 53,
+ "weekend_offline_pct": 87,
+ "weekend_online_pct": 69,
+ "grass_n": 372
+}
