@@ -60,8 +60,10 @@ def jsonld(headline, desc, permalink, faq, img="__IMG__"):
          "publisher": {"@type": "Organization", "name": "Kitamen Malaysia",
                        "logo": {"@type": "ImageObject", "url": LOGO}},
          "mainEntityOfPage": permalink, "datePublished": DATE, "dateModified": DATE,
-         "isBasedOn": {"@type": "Dataset", "name": "Malaysian grassroots esports tournaments 2026",
-                       "url": PILLAR},
+         # A plain URL, NOT an inline {"@type":"Dataset"} node. A typed stub here makes Google
+         # validate a second Dataset item on the page, which then fails on the required
+         # `description` field -- schema.org isBasedOn accepts a URL, so give it one.
+         "isBasedOn": PILLAR,
          "mainEntity": faq_ld(faq)}
     return json.dumps(o, ensure_ascii=False, indent=2)
 
