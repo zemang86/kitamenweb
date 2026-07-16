@@ -359,13 +359,25 @@ def chart_state():
 
 # ---------------------------------------------------------------- C6: venues
 def chart_venue():
-    data = [("Shopping mall", 44), ("Community hall (dewan)", 40), ("Esports hub / gaming lounge", 28),
-            ("Government / NADI / stadium", 26), ("University / campus", 24), ("School", 4)]
+    """Venue mix, DERIVED from venues.py -- never hardcode these.
+
+    The previous version had the numbers typed in (44 malls / 40 dewan, "categories
+    overlap so they do not sum to 265"). Those came from the lost grassroots.mjs and no
+    rule reproduced them. venues.py replaces the guesswork with a curated 243-venue map
+    classified by the host that lent the room, so the categories now PARTITION the 265
+    physical events and the overlap caveat is gone. A number typed twice will drift.
+    """
+    from venues import counts, LABELS
+    c = counts()
+    AX = dict(LABELS, govt="Government / civic", esports="Esports hub / lounge",
+              campus="University / college")     # long labels overrun the gutter
+    data = [(AX[k], n) for k, n in c.most_common()]
+    n_phys = sum(c.values())
     gut, right, top, bot = 208, 60, 40, 34
-    rowh = 34
+    rowh = 26
     H = top + rowh * len(data) + bot
     bw_area = W - gut - right
-    xmax = 50
+    xmax = 60
     s = []
     for gv in range(0, xmax + 1, 10):
         gx = gut + gv / xmax * bw_area
@@ -374,29 +386,35 @@ def chart_venue():
         s.append(f'<text x="{gx:.1f}" y="{top-14}" font-size="12" fill="{MUTED}" '
                  f'text-anchor="middle" style="font-variant-numeric:tabular-nums">{gv}</text>')
     for i, (t, v) in enumerate(data):
-        y = top + rowh * i + 8
-        bh = 17
+        y = top + rowh * i + 4
+        bh = 15
         bwid = v / xmax * bw_area
-        s.append(f'<text x="{gut-10}" y="{y+13}" font-size="12.5" fill="{INK}" '
+        s.append(f'<text x="{gut-10}" y="{y+12}" font-size="12.5" fill="{INK}" '
                  f'text-anchor="end">{esc(t)}</text>')
         s.append(f'<path d="{hbar_path(gut, y, bwid, bh)}" fill="{RED}">'
-                 f'<title>{esc(t)}: {v} events</title></path>')
-        s.append(f'<text x="{gut+bwid+8:.1f}" y="{y+13}" font-size="13" fill="{INK}" '
+                 f'<title>{esc(t)}: {v} events, {v/n_phys*100:.0f}% of physical grassroots events</title></path>')
+        s.append(f'<text x="{gut+bwid+8:.1f}" y="{y+12}" font-size="12.5" fill="{INK}" '
                  f'font-weight="600" style="font-variant-numeric:tabular-nums">{v}</text>')
     s.append(f'<line x1="{gut}" y1="{top-8}" x2="{gut}" y2="{top+rowh*len(data)}" '
              f'stroke="#c3c2b7" stroke-width="1"/>')
     s.append(f'<text x="{gut}" y="{H-12}" font-size="12" fill="{MUTED}">'
-             f'265 physical events. Categories overlap, so these do not sum to 265.</text>')
+             f'{n_phys} physical events. One category each: the host that lent the room.</text>')
+    built = c["esports"]
+    md = c["mall"] + c["dewan"]
     svg = frame("".join(s), H,
                 "Where grassroots esports events happen in Malaysia by venue type, 2026",
-                "Of 265 physical grassroots events: 44 are in shopping malls, 40 in community halls "
-                "(dewan), 28 in esports hubs or gaming lounges, 26 in government venues including "
-                "NADI centres and stadiums, 24 on university campuses and 4 in schools. Categories "
-                "overlap so they do not sum to 265. Malls and dewan together account for 84 events, "
-                "a third of all physical grassroots esports.",
+                f"Of {n_phys} physical grassroots events: "
+                + ", ".join(f"{n} in {AX[k].lower()}" for k, n in c.most_common())
+                + f". Each venue counts once, under the host that lent the room, so the categories sum to "
+                  f"{n_phys}. Malls and dewan together account for {md} events, a third of all physical "
+                  f"grassroots esports, while only {built} take place in a venue built for esports.",
                 "c6")
-    return figure(svg, "<strong>Malls and dewan host a third of all physical grassroots esports.</strong> Purpose-built esports venues host about 10%. The scene runs on borrowed rooms.",
-                  "Source: esportscentral.my, 265 physical grassroots events, Jan-Jul 2026.")
+    return figure(svg,
+                  f"<strong>Malls and dewan host a third of all physical grassroots esports.</strong> "
+                  f"Only {built} events ({built/n_phys*100:.0f}%) happen in a venue built for esports — the "
+                  f"other {n_phys-built} borrow a room from a mall, a hall, a campus, a shop or a cafe. "
+                  "The scene runs on borrowed rooms.",
+                  f"Source: esportscentral.my, {n_phys} physical grassroots events, Jan-Jul 2026.")
 
 
 def stat_tiles():

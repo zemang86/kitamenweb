@@ -1,0 +1,655 @@
+{
+ "grass_n": 372,
+ "pro_n": 42,
+ "labels": {
+  "mall": "Shopping mall",
+  "dewan": "Community hall (dewan)",
+  "esports": "Esports hub / gaming lounge",
+  "govt": "Government / civic / sports complex",
+  "campus": "University / college",
+  "retail": "Shop / showroom",
+  "fnb": "Cafe / restaurant",
+  "hotel": "Hotel / convention centre",
+  "school": "School",
+  "mosque": "Mosque",
+  "other": "Other borrowed space"
+ },
+ "phys_n": 265,
+ "online_n": 95,
+ "venues_distinct": 243,
+ "venue_counts": [
+  [
+   "mall",
+   56,
+   21.1
+  ],
+  [
+   "esports",
+   37,
+   14.0
+  ],
+  [
+   "govt",
+   35,
+   13.2
+  ],
+  [
+   "campus",
+   31,
+   11.7
+  ],
+  [
+   "dewan",
+   28,
+   10.6
+  ],
+  [
+   "other",
+   25,
+   9.4
+  ],
+  [
+   "retail",
+   20,
+   7.5
+  ],
+  [
+   "fnb",
+   12,
+   4.5
+  ],
+  [
+   "hotel",
+   10,
+   3.8
+  ],
+  [
+   "school",
+   8,
+   3.0
+  ],
+  [
+   "mosque",
+   3,
+   1.1
+  ]
+ ],
+ "built_n": 37,
+ "built_pct": 14,
+ "borrowed_n": 228,
+ "borrowed_pct": 86,
+ "mall_dewan": 84,
+ "mall_dewan_pct": 32,
+ "median_by_venue": [
+  [
+   "hotel",
+   5000.0,
+   7
+  ],
+  [
+   "mall",
+   3000.0,
+   40
+  ],
+  [
+   "govt",
+   2500.0,
+   33
+  ],
+  [
+   "school",
+   2000.0,
+   6
+  ],
+  [
+   "fnb",
+   2000.0,
+   8
+  ],
+  [
+   "other",
+   2000.0,
+   18
+  ],
+  [
+   "campus",
+   1600.0,
+   21
+  ],
+  [
+   "dewan",
+   1575.0,
+   24
+  ],
+  [
+   "esports",
+   1000.0,
+   20
+  ],
+  [
+   "retail",
+   700.0,
+   9
+  ]
+ ],
+ "weekend_by_venue": {
+  "mall": 91,
+  "esports": 95,
+  "dewan": 82,
+  "school": 88,
+  "other": 80,
+  "fnb": 83,
+  "hotel": 60,
+  "govt": 97,
+  "campus": 68,
+  "retail": 100,
+  "mosque": 100
+ },
+ "geo": {
+  "kv": {
+   "n": 111,
+   "mix": [
+    [
+     "mall",
+     36,
+     32.4
+    ],
+    [
+     "esports",
+     15,
+     13.5
+    ],
+    [
+     "retail",
+     12,
+     10.8
+    ],
+    [
+     "campus",
+     11,
+     9.9
+    ],
+    [
+     "other",
+     8,
+     7.2
+    ],
+    [
+     "fnb",
+     8,
+     7.2
+    ],
+    [
+     "govt",
+     8,
+     7.2
+    ],
+    [
+     "dewan",
+     6,
+     5.4
+    ],
+    [
+     "hotel",
+     4,
+     3.6
+    ],
+    [
+     "school",
+     3,
+     2.7
+    ]
+   ]
+  },
+  "rest": {
+   "n": 154,
+   "mix": [
+    [
+     "govt",
+     27,
+     17.5
+    ],
+    [
+     "esports",
+     22,
+     14.3
+    ],
+    [
+     "dewan",
+     22,
+     14.3
+    ],
+    [
+     "mall",
+     20,
+     13.0
+    ],
+    [
+     "campus",
+     20,
+     13.0
+    ],
+    [
+     "other",
+     17,
+     11.0
+    ],
+    [
+     "retail",
+     8,
+     5.2
+    ],
+    [
+     "hotel",
+     6,
+     3.9
+    ],
+    [
+     "school",
+     5,
+     3.2
+    ],
+    [
+     "fnb",
+     4,
+     2.6
+    ],
+    [
+     "mosque",
+     3,
+     1.9
+    ]
+   ]
+  }
+ },
+ "repeat_venues": [
+  [
+   "Atlas Gamers, Damansara Uptown, SELANGOR",
+   4
+  ],
+  [
+   "Ancient Galaxy Esports Hub, MELAKA",
+   4
+  ],
+  [
+   "LG Jumpa, Sungei Wang Plaza, KUALA LUMPUR",
+   3
+  ],
+  [
+   "Revo Gaming JB, JOHOR",
+   3
+  ],
+  [
+   "Dewan Serbaguna SS7/28 MBPJ, SELANGOR",
+   2
+  ],
+  [
+   "MNA Gaming Lounge, Kuantan, PAHANG",
+   2
+  ]
+ ],
+ "malay_n": 77,
+ "malay_pct": 21,
+ "english_n": 295,
+ "malay_pro_n": 0,
+ "malay_alltier_pct": 19,
+ "head_nouns": [
+  [
+   "Kejohanan",
+   24
+  ],
+  [
+   "Pertandingan",
+   16
+  ],
+  [
+   "Piala",
+   8
+  ],
+  [
+   "Liga",
+   6
+  ],
+  [
+   "e-Sukan",
+   6
+  ],
+  [
+   "Pemilihan",
+   5
+  ],
+  [
+   "Karnival",
+   5
+  ],
+  [
+   "Himpunan",
+   2
+  ],
+  [
+   "Terbuka",
+   2
+  ],
+  [
+   "Jelajah",
+   1
+  ],
+  [
+   "Klinik",
+   1
+  ],
+  [
+   "Pesta",
+   1
+  ]
+ ],
+ "malay_median": 2500.0,
+ "malay_paying_n": 63,
+ "malay_total": 232520,
+ "malay_online_pct": 6,
+ "malay_venue_mix": [
+  [
+   "govt",
+   17,
+   25.0
+  ],
+  [
+   "dewan",
+   12,
+   17.6
+  ],
+  [
+   "mall",
+   9,
+   13.2
+  ],
+  [
+   "other",
+   8,
+   11.8
+  ],
+  [
+   "esports",
+   7,
+   10.3
+  ],
+  [
+   "school",
+   6,
+   8.8
+  ],
+  [
+   "campus",
+   4,
+   5.9
+  ],
+  [
+   "fnb",
+   3,
+   4.4
+  ],
+  [
+   "hotel",
+   1,
+   1.5
+  ],
+  [
+   "mosque",
+   1,
+   1.5
+  ]
+ ],
+ "malay_phys_n": 68,
+ "english_median": 1575.0,
+ "english_paying_n": 192,
+ "english_total": 699526,
+ "english_online_pct": 31,
+ "english_venue_mix": [
+  [
+   "mall",
+   47,
+   23.9
+  ],
+  [
+   "esports",
+   30,
+   15.2
+  ],
+  [
+   "campus",
+   27,
+   13.7
+  ],
+  [
+   "retail",
+   20,
+   10.2
+  ],
+  [
+   "govt",
+   18,
+   9.1
+  ],
+  [
+   "other",
+   17,
+   8.6
+  ],
+  [
+   "dewan",
+   16,
+   8.1
+  ],
+  [
+   "fnb",
+   9,
+   4.6
+  ],
+  [
+   "hotel",
+   9,
+   4.6
+  ],
+  [
+   "school",
+   2,
+   1.0
+  ],
+  [
+   "mosque",
+   2,
+   1.0
+  ]
+ ],
+ "english_phys_n": 197,
+ "malay_by_state": [
+  [
+   "NEGERI SEMBILAN",
+   7,
+   12,
+   58
+  ],
+  [
+   "PERLIS",
+   4,
+   8,
+   50
+  ],
+  [
+   "MELAKA",
+   7,
+   16,
+   44
+  ],
+  [
+   "JOHOR",
+   7,
+   20,
+   35
+  ],
+  [
+   "PERAK",
+   3,
+   9,
+   33
+  ],
+  [
+   "PAHANG",
+   5,
+   17,
+   29
+  ],
+  [
+   "KEDAH",
+   2,
+   8,
+   25
+  ],
+  [
+   "SARAWAK",
+   7,
+   29,
+   24
+  ],
+  [
+   "TBA",
+   2,
+   9,
+   22
+  ],
+  [
+   "SELANGOR",
+   11,
+   59,
+   19
+  ],
+  [
+   "PULAU PINANG",
+   2,
+   12,
+   17
+  ],
+  [
+   "KUALA LUMPUR",
+   8,
+   48,
+   17
+  ],
+  [
+   "SABAH",
+   1,
+   12,
+   8
+  ],
+  [
+   "Online",
+   5,
+   95,
+   5
+  ]
+ ],
+ "women_n": 8,
+ "women_pct": 2.2,
+ "women_events": [
+  [
+   "Women Esports Championship",
+   12000,
+   "KUALA LUMPUR",
+   [
+    "PUBG Mobile",
+    "Street Fighter 6",
+    "eChess",
+    "eFootball"
+   ]
+  ],
+  [
+   "REDONE MLBB Invitational Women Championship",
+   10000,
+   "Online",
+   [
+    "Mobile Legends: Bang Bang"
+   ]
+  ],
+  [
+   "NADI E-sukan Madani Legend Women's Championship 2026",
+   7500,
+   "Nationwide",
+   [
+    "Mobile Legends: Bang Bang"
+   ]
+  ],
+  [
+   "Ayam Goreng Cup (AGC): Ladies Edition",
+   2000,
+   "Online",
+   [
+    "PUBG Mobile"
+   ]
+  ],
+  [
+   "Women's Series MKL Spring 2026",
+   2000,
+   "KUALA LUMPUR",
+   [
+    "Honor of Kings"
+   ]
+  ]
+ ],
+ "women_distinct": 5,
+ "women_total": 33500,
+ "women_median": 7500.0,
+ "women_money_pct": 3.6,
+ "nat_median": 1950.0,
+ "women_games": [
+  [
+   "Honor of Kings",
+   3
+  ],
+  [
+   "Mobile Legends: Bang Bang",
+   3
+  ],
+  [
+   "PUBG Mobile",
+   2
+  ],
+  [
+   "eFootball",
+   1
+  ],
+  [
+   "Street Fighter 6",
+   1
+  ],
+  [
+   "eChess",
+   1
+  ]
+ ],
+ "women_places": [
+  [
+   "Online",
+   4
+  ],
+  [
+   "KUALA LUMPUR",
+   2
+  ],
+  [
+   "Nationwide",
+   1
+  ],
+  [
+   "TBA",
+   1
+  ]
+ ],
+ "women_offline_states": [
+  "KUALA LUMPUR"
+ ],
+ "women_pro_n": 4,
+ "women_pro_pct": 9.5,
+ "women_pro_series": [
+  "Honor of Kings Women’s Series 3 (KWS3)"
+ ]
+}

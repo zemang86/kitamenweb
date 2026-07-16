@@ -229,20 +229,47 @@ Worth its own article. The exclusions are small in count but they were bending t
 
 ### 5.5 Where events actually happen
 
-Of 265 physical grassroots events (categories overlap):
+> **⚠️ Restated 2026-07-16.** The table below is the **reproducible** one. The figures first published
+> here (44 mall / 40 *dewan* / 28 hub / 26 govt / 24 campus / 4 school, "categories overlap") came from
+> the lost `grassroots.mjs` and **no rule reproduces them** — keyword candidates land anywhere between
+> 36 and 59 malls purely on which venue names are in the list. `docs/wp-audit/charts/venues.py` replaces
+> the guesswork with a **curated 243-venue map**, auditable line by line, each venue assigned **one**
+> category: the **host that lent the room**. Categories therefore **partition** the 265 events and *can*
+> be summed — the old overlapping table could not. Live pillar restated; **no conclusion changed**.
 
-| Venue type | Events |
-|---|---:|
-| Shopping mall | 44 |
-| Community hall (*dewan*) | 40 |
-| Esports hub / gaming lounge | 28 |
-| Government / NADI / library / *dataran* / stadium | 26 |
-| University / campus | 24 |
-| School | 4 |
+Of 265 physical grassroots events (`tier=grassroots`, `kind=state`), one category each:
+
+| Venue type | Events | Share |
+|---|---:|---:|
+| Shopping mall | 56 | 21% |
+| Esports hub / gaming lounge | 37 | 14% |
+| Government / civic / sports complex | 35 | 13% |
+| University / college | 31 | 12% |
+| Community hall (*dewan*) | 28 | 11% |
+| Other borrowed space | 25 | 9% |
+| Shop / showroom | 20 | 8% |
+| Cafe / restaurant | 12 | 5% |
+| Hotel / convention centre | 10 | 4% |
+| School | 8 | 3% |
+| Mosque | 3 | 1% |
 
 **Repeat venues:** Atlas Gamers Damansara Uptown (4), Ancient Galaxy Esports Hub Melaka (4), LG Jumpa Sungei Wang Plaza KL (3), Revo Gaming JB (3).
 
-> Malls + *dewan* = **84 events, a third of all physical grassroots esports**. Purpose-built esports venues host ~10%. **The scene runs on borrowed rooms.**
+> Malls + *dewan* = **84 events, a third of all physical grassroots esports** — unchanged from the first
+> pass. Only **37 (14%)** happen in a venue built for esports; the other **228 (86%) borrow a room**.
+> **The scene runs on borrowed rooms.**
+
+**Why `dewan` moved 40 → 28.** 40 venues have "dewan" in the name, but 12 of those are halls *inside*
+another institution — "Dewan Wawasan, **Politeknik Port Dickson**" is a campus lending a hall, "Dewan SK
+Santan" is a school. Under the host rule `dewan` means a **standalone** community hall (*dewan serbaguna*
+/ *orang ramai* / *balai raya* / *dewan suarah*), which is what the "borrowed rooms" claim is actually
+about. Both statements are true of different things; the doc now states the one it means.
+
+**The tail is the story.** 2026 saw tournaments in four Porsche Centres, a Proton gallery, a Family Mart
+in Kanowit, a burger joint in Bintulu, a bakery in Kapit, three mosques, and on a beach in Port Dickson.
+**Median prize by venue inverts the intuition:** mall RM3,000 · government RM2,500 · *dewan* RM1,575 ·
+**esports hub RM1,000** · shop/showroom RM700. The venues built for esports host the cheapest events —
+a mall tournament is a marketing spend, a hub tournament is a community night.
 
 ### 5.6 Timing
 
@@ -252,11 +279,35 @@ Of 265 physical grassroots events (categories overlap):
 
 | Signal | Events | Share |
 |---|---:|---:|
-| Malay-named (*Kejohanan / Piala / Liga / e-Sukan / Terbuka*) | **66** | **18%** |
+| Malay-named (Malay tournament-type noun) | **77** | **21%** |
 | Women's events | **8** | **2.2%** |
 | Student / varsity / TVET / *remaja* | 5 | 1.3% |
 
-> **18% of grassroots events are named in Malay** — higher than the all-tier figure, because pro circuits are English-branded. English-only content is invisible to that intent. This is the argument for the `/ms` mirror.
+> **⚠️ Malay-named restated 2026-07-16: 66 (18%) is DEAD, use 77 (21%).** Also unreproducible — the five
+> markers this doc itself lists (*Kejohanan / Piala / Liga / e-Sukan / Terbuka*) give **51**, not 66, and a
+> broad "any Malay word" glossary gives **98**. `docs/wp-audit/charts/language.py` is canonical. **The rule:**
+> an event is Malay-named when its **tournament-type noun** is Malay (Kejohanan, Piala, Liga, Pertandingan,
+> Karnival, Pemilihan…) — that *is* what "named in Bahasa Malaysia" means, and it is immune to the place-name
+> trap (`negeri` matches **Negeri Sembilan**; `daerah` matches the English-branded "Selangor Future Cup Daerah
+> Hulu Langat"). Text after `sempena` / `anjuran` names the **host event**, not the tournament, so it is
+> stripped before matching. One head noun per event → the breakdown **partitions** and sums to 77:
+> Kejohanan 24 · Pertandingan 16 · Piala 8 · Liga 6 · e-Sukan 6 · Pemilihan 5 · Karnival 5 · others 7.
+
+> **21% of grassroots events are named in Malay**, and **0 of the 42 professional events are** — not one.
+> That is why the share *rises* once pro circuits are removed. English-only content is invisible to that
+> intent. This is the argument for the `/ms` mirror.
+
+**They are a different scene, not a smaller one.** Malay-named events pay a **higher** median
+(**RM2,500** vs RM1,575 English-named), are **94% offline** (vs 69%), and run in government complexes
+(25%) and *dewan* (18%) rather than malls (13%) — English-named events run in malls (24%) and esports
+hubs (15%). Most Malay-named events are state/*belia*/TVET/NADI-funded, which is where the money comes
+from. By state: Negeri Sembilan 58% · Perlis 50% · Melaka 44% · Johor 35%.
+
+**Women's events: `puteri` is NOT a marker.** It matches the place name **Iskandar Puteri** and pulls in a
+non-women's event — the semantic twin of the `USA`-inside-`PUSAT` trap in §2. The 8 rows are only **5
+distinct tournaments**, they pay a **RM7,500 median** (~4× national) and **not one ran outside Kuala
+Lumpur** (4 online, 2 KL, 1 nationwide, 1 TBA). The pro tier is **9.5%** women's (HoK Women's Series) vs
+grassroots **2.2%** — the gap is *wider* at the level anyone can enter.
 
 ### 5.8 Biggest grassroots prize pools
 
@@ -278,6 +329,12 @@ Of 265 physical grassroots events (categories overlap):
 ## 6. Article briefs
 
 Ten briefs, each with a real finding behind it. Ordered by what I'd ship first.
+
+> **All ten are SHIPPED as of 2026-07-16.** A1 pillar #89651 · A2 #94057 · A3 #94058 · A4 #94031 ·
+> A5 #94032 · A7 #94033 · A9 #94059 · **A6 #94088** (`esports-venue-malaysia-2026`) ·
+> **A8 #94089** (`kejohanan-esukan-bahasa-malaysia-2026`, written in BM) ·
+> **A10 #94090** (`women-esports-malaysia-2026`). The pillar links down to all nine spokes.
+> Note A6/A8/A10 shipped on the **restated** §5.5/§5.7 figures — read the ⚠️ blocks there first.
 
 Every article carries: `Event`/`SportsEvent` or `Dataset` schema, an FAQ block with the AEO questions, a "Method & source" footer (source + pull date + the §1/§2 caveats), and a link to the CSV. **State the pro-tier exclusion openly** — "we removed the publisher circuits because the public can't enter them" is a credibility signal, and it's the reason your numbers differ from everyone else's.
 
