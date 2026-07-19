@@ -1,0 +1,1480 @@
+{
+ "scraped_at": "2026-07-19T08:16:03+08:00",
+ "n": 50,
+ "rows": [
+  {
+   "tid": 20743,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "5 vs 5",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 State League - MLBB Johor",
+   "league": "state",
+   "state": "Johor",
+   "game": "Mobile Legends: Bang Bang"
+  },
+  {
+   "tid": 20728,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "4 vs 4",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "1",
+   "title": "MEL26 State League - PUBGM Johor",
+   "league": "state",
+   "state": "Johor",
+   "game": "PUBG MOBILE"
+  },
+  {
+   "tid": 20713,
+   "fee": "Free",
+   "pool": 1000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 500
+    },
+    {
+     "place": "2nd",
+     "amount": 300
+    },
+    {
+     "place": "3rd",
+     "amount": 150
+    }
+   ],
+   "mode": "1 vs 1",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "32",
+   "title": "MEL26 State League - eFootball Mobile Johor",
+   "league": "state",
+   "state": "Johor",
+   "game": "eFootball (Mobile)"
+  },
+  {
+   "tid": 20744,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "5 vs 5",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 State League - MLBB Kedah",
+   "league": "state",
+   "state": "Kedah",
+   "game": "Mobile Legends: Bang Bang"
+  },
+  {
+   "tid": 20729,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "4 vs 4",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 State League - PUBGM Kedah",
+   "league": "state",
+   "state": "Kedah",
+   "game": "PUBG MOBILE"
+  },
+  {
+   "tid": 20714,
+   "fee": "Free",
+   "pool": 1000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 500
+    },
+    {
+     "place": "2nd",
+     "amount": 300
+    },
+    {
+     "place": "3rd",
+     "amount": 150
+    }
+   ],
+   "mode": "1 vs 1",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "34",
+   "title": "MEL26 State League - eFootball Mobile Kedah",
+   "league": "state",
+   "state": "Kedah",
+   "game": "eFootball (Mobile)"
+  },
+  {
+   "tid": 20745,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "5 vs 5",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 State League - MLBB Kelantan",
+   "league": "state",
+   "state": "Kelantan",
+   "game": "Mobile Legends: Bang Bang"
+  },
+  {
+   "tid": 20730,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "4 vs 4",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 State League - PUBGM Kelantan",
+   "league": "state",
+   "state": "Kelantan",
+   "game": "PUBG MOBILE"
+  },
+  {
+   "tid": 20715,
+   "fee": "Free",
+   "pool": 1000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 500
+    },
+    {
+     "place": "2nd",
+     "amount": 300
+    },
+    {
+     "place": "3rd",
+     "amount": 150
+    }
+   ],
+   "mode": "1 vs 1",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "31",
+   "title": "MEL26 State League - eFootball Mobile Kelantan",
+   "league": "state",
+   "state": "Kelantan",
+   "game": "eFootball (Mobile)"
+  },
+  {
+   "tid": 20746,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "5 vs 5",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 State League - MLBB Kuala Lumpur",
+   "league": "state",
+   "state": "Kuala Lumpur",
+   "game": "Mobile Legends: Bang Bang"
+  },
+  {
+   "tid": 20731,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "4 vs 4",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 State League - PUBGM Kuala Lumpur",
+   "league": "state",
+   "state": "Kuala Lumpur",
+   "game": "PUBG MOBILE"
+  },
+  {
+   "tid": 20716,
+   "fee": "Free",
+   "pool": 1000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 500
+    },
+    {
+     "place": "2nd",
+     "amount": 300
+    },
+    {
+     "place": "3rd",
+     "amount": 150
+    }
+   ],
+   "mode": "1 vs 1",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "39",
+   "title": "MEL26 State League - eFootball Mobile Kuala Lumpur",
+   "league": "state",
+   "state": "Kuala Lumpur",
+   "game": "eFootball (Mobile)"
+  },
+  {
+   "tid": 20747,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "5 vs 5",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 State League - MLBB Labuan",
+   "league": "state",
+   "state": "Labuan",
+   "game": "Mobile Legends: Bang Bang"
+  },
+  {
+   "tid": 20732,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "4 vs 4",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 State League - PUBGM Labuan",
+   "league": "state",
+   "state": "Labuan",
+   "game": "PUBG MOBILE"
+  },
+  {
+   "tid": 20717,
+   "fee": "Free",
+   "pool": 1000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 500
+    },
+    {
+     "place": "2nd",
+     "amount": 300
+    },
+    {
+     "place": "3rd",
+     "amount": 150
+    }
+   ],
+   "mode": "1 vs 1",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "4",
+   "title": "MEL26 State League - eFootball Mobile Labuan",
+   "league": "state",
+   "state": "Labuan",
+   "game": "eFootball (Mobile)"
+  },
+  {
+   "tid": 20748,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "5 vs 5",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 State League - MLBB Melaka",
+   "league": "state",
+   "state": "Melaka",
+   "game": "Mobile Legends: Bang Bang"
+  },
+  {
+   "tid": 20733,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "4 vs 4",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 State League - PUBGM Melaka",
+   "league": "state",
+   "state": "Melaka",
+   "game": "PUBG MOBILE"
+  },
+  {
+   "tid": 20718,
+   "fee": "Free",
+   "pool": 1000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 500
+    },
+    {
+     "place": "2nd",
+     "amount": 300
+    },
+    {
+     "place": "3rd",
+     "amount": 150
+    }
+   ],
+   "mode": "1 vs 1",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "13",
+   "title": "MEL26 State League - eFootball Mobile Melaka",
+   "league": "state",
+   "state": "Melaka",
+   "game": "eFootball (Mobile)"
+  },
+  {
+   "tid": 20749,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "5 vs 5",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "1",
+   "title": "MEL26 State League - MLBB Negeri Sembilan",
+   "league": "state",
+   "state": "Negeri Sembilan",
+   "game": "Mobile Legends: Bang Bang"
+  },
+  {
+   "tid": 20734,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "4 vs 4",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 State League - PUBGM Negeri Sembilan",
+   "league": "state",
+   "state": "Negeri Sembilan",
+   "game": "PUBG MOBILE"
+  },
+  {
+   "tid": 20719,
+   "fee": "Free",
+   "pool": 1000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 500
+    },
+    {
+     "place": "2nd",
+     "amount": 300
+    },
+    {
+     "place": "3rd",
+     "amount": 150
+    }
+   ],
+   "mode": "1 vs 1",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "15",
+   "title": "MEL26 State League - eFootball Mobile Negeri Sembilan",
+   "league": "state",
+   "state": "Negeri Sembilan",
+   "game": "eFootball (Mobile)"
+  },
+  {
+   "tid": 20750,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "5 vs 5",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "1",
+   "title": "MEL26 State League - MLBB Pahang",
+   "league": "state",
+   "state": "Pahang",
+   "game": "Mobile Legends: Bang Bang"
+  },
+  {
+   "tid": 20735,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "4 vs 4",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 State League - PUBGM Pahang",
+   "league": "state",
+   "state": "Pahang",
+   "game": "PUBG MOBILE"
+  },
+  {
+   "tid": 20720,
+   "fee": "Free",
+   "pool": 1000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 500
+    },
+    {
+     "place": "2nd",
+     "amount": 300
+    },
+    {
+     "place": "3rd",
+     "amount": 150
+    }
+   ],
+   "mode": "1 vs 1",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "18",
+   "title": "MEL26 State League - eFootball Mobile Pahang",
+   "league": "state",
+   "state": "Pahang",
+   "game": "eFootball (Mobile)"
+  },
+  {
+   "tid": 20751,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "5 vs 5",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 State League - MLBB Perak",
+   "league": "state",
+   "state": "Perak",
+   "game": "Mobile Legends: Bang Bang"
+  },
+  {
+   "tid": 20736,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "4 vs 4",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 State League - PUBGM Perak",
+   "league": "state",
+   "state": "Perak",
+   "game": "PUBG MOBILE"
+  },
+  {
+   "tid": 20721,
+   "fee": "Free",
+   "pool": 1000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 500
+    },
+    {
+     "place": "2nd",
+     "amount": 300
+    },
+    {
+     "place": "3rd",
+     "amount": 150
+    }
+   ],
+   "mode": "1 vs 1",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "27",
+   "title": "MEL26 State League - eFootball Mobile Perak",
+   "league": "state",
+   "state": "Perak",
+   "game": "eFootball (Mobile)"
+  },
+  {
+   "tid": 20752,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "5 vs 5",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 State League - MLBB Perlis",
+   "league": "state",
+   "state": "Perlis",
+   "game": "Mobile Legends: Bang Bang"
+  },
+  {
+   "tid": 20737,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "4 vs 4",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 State League - PUBGM Perlis",
+   "league": "state",
+   "state": "Perlis",
+   "game": "PUBG MOBILE"
+  },
+  {
+   "tid": 20722,
+   "fee": "Free",
+   "pool": 1000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 500
+    },
+    {
+     "place": "2nd",
+     "amount": 300
+    },
+    {
+     "place": "3rd",
+     "amount": 150
+    }
+   ],
+   "mode": "1 vs 1",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "11",
+   "title": "MEL26 State League - eFootball Mobile Perlis",
+   "league": "state",
+   "state": "Perlis",
+   "game": "eFootball (Mobile)"
+  },
+  {
+   "tid": 20753,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "5 vs 5",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 State League - MLBB Pulau Pinang",
+   "league": "state",
+   "state": "Pulau Pinang",
+   "game": "Mobile Legends: Bang Bang"
+  },
+  {
+   "tid": 20738,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "4 vs 4",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 State League - PUBGM Pulau Pinang",
+   "league": "state",
+   "state": "Pulau Pinang",
+   "game": "PUBG MOBILE"
+  },
+  {
+   "tid": 20723,
+   "fee": "Free",
+   "pool": 1000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 500
+    },
+    {
+     "place": "2nd",
+     "amount": 300
+    },
+    {
+     "place": "3rd",
+     "amount": 150
+    }
+   ],
+   "mode": "1 vs 1",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "22",
+   "title": "MEL26 State League - eFootball Mobile Pulau Pinang",
+   "league": "state",
+   "state": "Pulau Pinang",
+   "game": "eFootball (Mobile)"
+  },
+  {
+   "tid": 20754,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "5 vs 5",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "1",
+   "title": "MEL26 State League - MLBB Putrajaya",
+   "league": "state",
+   "state": "Putrajaya",
+   "game": "Mobile Legends: Bang Bang"
+  },
+  {
+   "tid": 20739,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "4 vs 4",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 State League - PUBGM Putrajaya",
+   "league": "state",
+   "state": "Putrajaya",
+   "game": "PUBG MOBILE"
+  },
+  {
+   "tid": 20724,
+   "fee": "Free",
+   "pool": 1000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 500
+    },
+    {
+     "place": "2nd",
+     "amount": 300
+    },
+    {
+     "place": "3rd",
+     "amount": 150
+    }
+   ],
+   "mode": "1 vs 1",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "22",
+   "title": "MEL26 State League - eFootball Mobile Putrajaya",
+   "league": "state",
+   "state": "Putrajaya",
+   "game": "eFootball (Mobile)"
+  },
+  {
+   "tid": 20755,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "5 vs 5",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 State League - MLBB Sabah",
+   "league": "state",
+   "state": "Sabah",
+   "game": "Mobile Legends: Bang Bang"
+  },
+  {
+   "tid": 20740,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "4 vs 4",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 State League - PUBGM Sabah",
+   "league": "state",
+   "state": "Sabah",
+   "game": "PUBG MOBILE"
+  },
+  {
+   "tid": 20725,
+   "fee": "Free",
+   "pool": 1000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 500
+    },
+    {
+     "place": "2nd",
+     "amount": 300
+    },
+    {
+     "place": "3rd",
+     "amount": 150
+    }
+   ],
+   "mode": "1 vs 1",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "31",
+   "title": "MEL26 State League - eFootball Mobile Sabah",
+   "league": "state",
+   "state": "Sabah",
+   "game": "eFootball (Mobile)"
+  },
+  {
+   "tid": 20756,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "5 vs 5",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 State League - MLBB Sarawak",
+   "league": "state",
+   "state": "Sarawak",
+   "game": "Mobile Legends: Bang Bang"
+  },
+  {
+   "tid": 20741,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "4 vs 4",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "2",
+   "title": "MEL26 State League - PUBGM Sarawak",
+   "league": "state",
+   "state": "Sarawak",
+   "game": "PUBG MOBILE"
+  },
+  {
+   "tid": 20726,
+   "fee": "Free",
+   "pool": 1000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 500
+    },
+    {
+     "place": "2nd",
+     "amount": 300
+    },
+    {
+     "place": "3rd",
+     "amount": 150
+    }
+   ],
+   "mode": "1 vs 1",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "40",
+   "title": "MEL26 State League - eFootball Mobile Sarawak",
+   "league": "state",
+   "state": "Sarawak",
+   "game": "eFootball (Mobile)"
+  },
+  {
+   "tid": 20618,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "5 vs 5",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 State League - MLBB Selangor",
+   "league": "state",
+   "state": "Selangor",
+   "game": "Mobile Legends: Bang Bang"
+  },
+  {
+   "tid": 20619,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "4 vs 4",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 State League - PUBGM Selangor",
+   "league": "state",
+   "state": "Selangor",
+   "game": "PUBG MOBILE"
+  },
+  {
+   "tid": 20620,
+   "fee": "Free",
+   "pool": 1000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 500
+    },
+    {
+     "place": "2nd",
+     "amount": 300
+    },
+    {
+     "place": "3rd",
+     "amount": 150
+    }
+   ],
+   "mode": "1 vs 1",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "74",
+   "title": "MEL26 State League - eFootball Mobile Selangor",
+   "league": "state",
+   "state": "Selangor",
+   "game": "eFootball (Mobile)"
+  },
+  {
+   "tid": 20757,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "5 vs 5",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 State League - MLBB Terengganu",
+   "league": "state",
+   "state": "Terengganu",
+   "game": "Mobile Legends: Bang Bang"
+  },
+  {
+   "tid": 20742,
+   "fee": "Free",
+   "pool": 3000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 1500
+    },
+    {
+     "place": "2nd",
+     "amount": 600
+    },
+    {
+     "place": "3rd",
+     "amount": 300
+    }
+   ],
+   "mode": "4 vs 4",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 State League - PUBGM Terengganu",
+   "league": "state",
+   "state": "Terengganu",
+   "game": "PUBG MOBILE"
+  },
+  {
+   "tid": 20727,
+   "fee": "Free",
+   "pool": 1000,
+   "placings": [
+    {
+     "place": "1st",
+     "amount": 500
+    },
+    {
+     "place": "2nd",
+     "amount": 300
+    },
+    {
+     "place": "3rd",
+     "amount": 150
+    }
+   ],
+   "mode": "1 vs 1",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "13",
+   "title": "MEL26 State League - eFootball Mobile Terengganu",
+   "league": "state",
+   "state": "Terengganu",
+   "game": "eFootball (Mobile)"
+  },
+  {
+   "tid": 20621,
+   "fee": "Free",
+   "pool": null,
+   "placings": [],
+   "mode": "5 vs 5",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "0",
+   "title": "MEL26 Women's Open Series - MLBB",
+   "league": "women",
+   "state": null,
+   "game": "Mobile Legends: Bang Bang"
+  },
+  {
+   "tid": 20622,
+   "fee": "Free",
+   "pool": null,
+   "placings": [],
+   "mode": "4 vs 4",
+   "slots": "128",
+   "reg_open": "18 July 2026 00:00",
+   "reg_close": "18 August 2026 00:00",
+   "comp_start": "21 August 2026 00:00",
+   "comp_end": "13 September 2026 00:00",
+   "registered": "4",
+   "title": "MEL26 Women's Open Series - PUBGM",
+   "league": "women",
+   "state": null,
+   "game": "PUBG MOBILE"
+  }
+ ]
+}

@@ -14,8 +14,21 @@ B = "https://wordpress.hazman-3ba.workers.dev/wp-json/wp/v2"
 D = os.path.dirname(os.path.abspath(__file__))
 
 asset = open(f"{D}/assets/article-enhance.html").read()
-STYLE = re.search(r"(<style id=\"km-enhance-css\">.*?</style>)", asset, re.S).group(1)
-SCRIPT = re.search(r"(<script id=\"km-enhance\">.*?</script>)", asset, re.S).group(1)
+
+# Strip HTML comments BEFORE extracting. The asset's own header comment quotes the string
+# `<script id="km-enhance">` while describing itself, so a naive search matched inside the
+# comment and captured [comment tail + the whole <style> block + the real script] as the
+# "script". Result: a <script> whose body starts with CSS, so the JS never parsed -- no FAQ
+# accordions, no mobile table wrapping, no BM toggle -- on every post ever enhanced. The
+# CSS still worked only because STYLE is extracted and prepended separately.
+_clean = re.sub(r"<!--.*?-->", "", asset, flags=re.S)
+STYLE = re.search(r"(<style id=\"km-enhance-css\">.*?</style>)", _clean, re.S).group(1)
+SCRIPT = re.search(r"(<script id=\"km-enhance\">.*?</script>)", _clean, re.S).group(1)
+
+# Cheap guards against that whole class of mis-capture ever returning.
+assert "<style" not in SCRIPT, "SCRIPT captured a <style> block - extraction is mis-anchored"
+assert "<script" not in STYLE, "STYLE captured a <script> block - extraction is mis-anchored"
+assert SCRIPT.count("<script") == 1 and SCRIPT.rstrip().endswith("</script>"), "SCRIPT malformed"
 
 def get_raw(pid):
     r = urllib.request.Request(f"{B}/posts/{pid}?context=edit&_fields=content", headers=H)
