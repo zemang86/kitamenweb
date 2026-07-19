@@ -961,11 +961,12 @@ if __name__ == "__main__":
 
         # Proximity gate: a certification term is fine as operator advice, but never within
         # a window of the brand name, where it would read as a claim about OATING itself.
-        for term in PROXIMITY["terms"]:
-            for m in re.finditer(re.escape(term), low):
-                ctx = low[max(0, m.start() - PROXIMITY["window"]):m.end() + PROXIMITY["window"]]
-                assert PROXIMITY["near"] not in ctx, \
-                    f"{k}: {term!r} appears within {PROXIMITY['window']} chars of the brand name"
+        for rule in PROXIMITY:
+            for term in rule["terms"]:
+                for m in re.finditer(re.escape(term), low):
+                    ctx = low[max(0, m.start() - rule["window"]):m.end() + rule["window"]]
+                    assert rule["near"] not in ctx, \
+                        f"{k}: {term!r} appears within {rule['window']} chars of the brand name"
 
         # The what-if posts must carry the disclosure; it is the thing that makes them honest.
         if a.get("disc"):

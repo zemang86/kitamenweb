@@ -69,8 +69,11 @@ def check(k, pid):
             lst = json.loads(blocks[1])
             if lst.get("@type") != "ItemList":
                 bad.append(f"{k}: second block is {lst.get('@type')!r}, not ItemList")
-            elif len(lst.get("itemListElement", [])) != 10:
-                bad.append(f"{k}: ItemList has {len(lst.get('itemListElement', []))} items")
+            else:
+                want = len(a["itemlist"][1])
+                got = len(lst.get("itemListElement", []))
+                if got != want:
+                    bad.append(f"{k}: ItemList has {got} items, expected {want}")
 
     md = p["meta"].get("_yoast_wpseo_metadesc", "")
     if not 140 <= len(md) <= 160:
@@ -84,11 +87,16 @@ def check(k, pid):
         for m in markers:
             if m.lower() in low:
                 bad.append(f"{k}: QUARANTINED {cat} claim live -> {m!r}")
-    for term in PROXIMITY["terms"]:
-        for m in re.finditer(re.escape(term), low):
-            ctx = low[max(0, m.start() - PROXIMITY["window"]):m.end() + PROXIMITY["window"]]
-            if PROXIMITY["near"] in ctx:
-                bad.append(f"{k}: {term!r} within {PROXIMITY['window']} chars of the brand name")
+    for rule in PROXIMITY:
+        for term in rule["terms"]:
+            hit = False
+            for m in re.finditer(re.escape(term), low):
+                ctx = low[max(0, m.start() - rule["window"]):m.end() + rule["window"]]
+                if rule["near"] in ctx:
+                    bad.append(f"{k}: {term!r} within {rule['window']} chars of the brand name")
+                    hit = True
+                    break
+            if hit:
                 break
 
     # --- the disclosure must survive on the speculative posts

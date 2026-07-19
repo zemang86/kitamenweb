@@ -79,10 +79,15 @@ FACTS = {
 # in build_oating.py that greps the rendered article for every marker below.
 # ---------------------------------------------------------------------------
 QUARANTINE = {
+    # Named physical businesses stay UNCONDITIONALLY banned. Attaching any of them to OATING
+    # is the claim that could actually harm a third party, and nothing in this cluster has a
+    # legitimate reason to name them -- so the cheap, blunt gate is the right one.
+    # Generic marketplaces (Shopee/Lazada/TikTok Shop) are NOT here: other brands legitimately
+    # sell through them and saying so is verifiable. They are proximity-scoped below instead.
     "stockists": [
         "Jaya Grocer", "Village Grocer", "Ben's Independent Grocer", "Cold Storage",
         "Mercato", "Hock Choon", "Common Man Coffee", "VCR", "Feeka", "Mukha",
-        "Bluebottle", "Blue Bottle", "Hayaku", "Shopee Mall", "TikTok Shop",
+        "Bluebottle", "Blue Bottle", "Hayaku", "Shopee Mall",
     ],
     "founding_story": ["Bangsar", "Malmo", "Malmö", "200 cartons", "flat white", "two friends"],
     "unverified_numbers": ["42+", "42 cafes", "42 cafés", "3 years from idea"],
@@ -99,11 +104,15 @@ QUARANTINE = {
 # F&B context that reads as a certification claim, and OATING claims none anywhere. The
 # absence of a halal claim is itself meaningful; asserting or implying one would be inventing
 # the single most consequential claim on the pack. Enforced by proximity, not by keyword.
-PROXIMITY = {
-    "terms": ["halal", "jakim", "ms1500", "ms 1500"],
-    "near": "oating",
-    "window": 400,
-}
+#
+# A second rule covers online marketplaces. Saying "OatLife sells on Shopee, Lazada and TikTok
+# Shop" is verifiable and useful; the only failure mode is a reader attaching those channels to
+# OATING, which needs the two to sit close together. Hence a much tighter window than halal --
+# certification implies a claim from across a paragraph, a marketplace only from the same breath.
+PROXIMITY = [
+    {"terms": ["halal", "jakim", "ms1500", "ms 1500"], "near": "oating", "window": 400},
+    {"terms": ["shopee", "lazada", "tiktok shop"], "near": "oating", "window": 150},
+]
 
 # ---------------------------------------------------------------------------
 # EXTERNAL FACTS -- verified reachable 2026-07-19 (curl, following redirects).
