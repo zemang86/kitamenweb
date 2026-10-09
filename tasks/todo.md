@@ -45,3 +45,27 @@ Every post: EN + BM pair, FAQ parity, JSON-LD, `bm_lint.py`, no emoji, metadesc 
 - Sprint A shipped 2026-10-09; Sprint B drafts built same day. Rewriting the pre-event posts uncovered 3 claims that were false even when written (first-time medal sport, bronze-medal match, Riyadh for EWC 2026) — the pre-event research handoff did not flag them; reading the posts end-to-end did.
 
 - Sprint B shipped same day: 4 new posts + 6 refreshed; stored-state gates, public 200s, 59 internal links, jsdom runtime and BM lint all pass. Not committed yet.
+
+---
+# Rentals SEO (opened 2026-10-09) — goal: top 10 Google MY for PS5 / console / game rental queries
+KIV (parked by user 2026-10-09): BM mirrors #41-44. Nothing on the live site has been changed for rentals yet.
+- [x] Technical/on-page audit done: `docs/wp-audit/rentals-oct2026/research-rental-audit.md` (27 rental URLs: all indexable, in sitemap, self-canonical).
+- [x] SERP/keyword map + competitor teardown DONE (reports were in the session scratchpad)
+      (`research-rental-serp.md`, `research-rental-competitors.md`); copy into `docs/wp-audit/rentals-oct2026/` if present, else re-run.
+- [ ] DECISIONS NEEDED FROM USER before any rewrite (do not guess): (1) real PS5 price list — own service page says RM800/day (RM1500 with TV) but 7 posts
+      say "RM150-250/day" (a competitor range); (2) which products/cities KITAMEN truly rents + delivers (Penang/JB? VR? Switch? PC?);
+      (3) Google Business Profile exists? address / hours / phone for LocalBusiness schema; (4) who owns WhatsApp 60164446716 and why wa.me/60122847011 shows "DOJO Shah Alam".
+- Audit P0s: price contradiction; head-term cannibalisation (ps5 rental malaysia split over 88057/88492/88498/91206 + /services/ page; sewa ps5 over 91532/88082);
+  zero LocalBusiness/Service/Offer schema; no photos/reviews/address. P1: orphaned stale /services/ landing pages, wrong 301 behind Services hub,
+  near-duplicates (88492/95/501), titles >60 chars ending in tagline, CTA buried, unverifiable claims (88495/88498/88501/88057).
+- Recommended winners: 88057 = EN head term; 88492 = compare; 91532 = BM head; 91283 = racing sim head; merge Penang+JB; 301 the rest.
+
+## Rentals — progress (2026-10-10)
+Decisions received 2026-10-09: WhatsApp = DOJO Shah Alam number (60122847011); price "from RM800" for PS5; coverage "across Malaysia, through our network"; GBP link given = HQ listing.
+- [x] Phase 1 (one truth): RM150-250 removed from 7 posts, unsourced claims removed, deposit claims -> "in your quote", prefilled WhatsApp, Yoast titles <=60, schema author/dateModified. 24 posts, backups in rentals-oct2026/backups.
+- [x] Phase 2 (head pages, rewritten in place): #88057 EN head, #91206 price page, #91532 BM head + Service/Offer schema; 6 legacy /services/ pages fixed.
+- [x] SECURITY: hidden pharma-link injection removed from /services/carsimulator-rental/ (#87457) and /services/ps4-rental/ (#37608). Recommend malware scan + admin/plugin audit.
+- [ ] Phase 3 LocalBusiness schema: needs DOJO Shah Alam address + hours + its own Maps link.
+- [ ] Phase 4: area pages (real areas only), dedicated VR page, Xbox/Switch, BM Switch/Xbox/VR; merge Penang+JB (needs 301 -> install Redirection plugin).
+- [ ] Manual (user): meta descriptions for /services pages (Yoast not REST-writable on pages); Yoast site name tagline; GSC export + re-index requests; photos + named clients; GBP posts/products/reviews on DOJO listing.
+- [ ] Question: is "free delivery" true? (still stated in #91533/#91534 body + metas, and BM #91532's old title) — left untouched pending answer.
