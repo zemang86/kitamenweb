@@ -38,7 +38,10 @@ The five criteria:
 - **Dragonfly:** facts are as its own case pages state them.
   - 6.45M launch livestream views for the PROTON All-New Saga.
   - A five-day TikTok live broadcast for KFC Raya Meowriah.
-  - No public source links it to Naga. `REL_EN` / `REL_BM` would be the first, so confirm with the client before publishing.
+  - The Naga link: confirmed by Hazman, 2026-11-20. Dragonfly is Dragonfly Designworks Sdn Bhd, a Naga
+    subsidiary (Naga finance's invoice email). `REL_EN` / `REL_BM` names the company, matching
+    dragonflystudio.io's Organization schema. No other public source links the two yet, so this post is the first.
+    Patched into both drafts with `patch_agencies.py`.
 
 ## Excluded
 

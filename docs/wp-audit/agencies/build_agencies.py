@@ -16,9 +16,10 @@ less"). Both earned real awards from independent juries, so they get a section w
 facts, after the ten. Dragonfly gets ONE contextual link (gated below).
 
 REL_EN / REL_BM is the only sentence that states Dragonfly is Naga DDB Tribal's studio. No
-public source links the two yet (checked 2026-11-20): this post would be the first. Set both
-to "" and rebuild if Dragonfly doesn't want that said publicly; the paragraph reads fine
-without it, and the disclosure never depends on it.
+public source linked the two (checked 2026-11-20), so this post is the first. Confirmed for
+print by Hazman, 2026-11-20: Dragonfly is Dragonfly Designworks Sdn Bhd, a Naga subsidiary
+(Naga finance's invoice email), and the aim is both ranking. Naming the company matches
+dragonflystudio.io's Organization schema (legalName, parentOrganization).
 
 Also left out of the ranking: anything tied to KITAMEN (Media Prima Digital / MyGameOn signed
 an esports MoU with Kitamen in 2018), and non-Malaysian agencies (Ampverse, Redd+E, EMERGE:
@@ -52,9 +53,9 @@ BASE = f"https://kitamen.my/{Y}/{M}/{D}/"
 LOGO = "https://kitamen.my/wp-content/uploads/2019/02/Kitamen-Logo_2018_01_Black-Final.png"
 OG = f"https://kitamen.my/wp-content/uploads/{Y}/{M}/" + "{}-og.png"
 
-# The one sentence to drop if Dragonfly doesn't want the Naga link stated (see docstring).
-REL_EN = "It is the content studio of Naga DDB Tribal."
-REL_BM = "Ia ialah studio kandungan Naga DDB Tribal."
+# The Naga link and the company's legal name (see docstring).
+REL_EN = "It is the content studio of Naga DDB Tribal, incorporated as Dragonfly Designworks Sdn Bhd."
+REL_BM = "Ia ialah studio kandungan Naga DDB Tribal, yang diperbadankan sebagai Dragonfly Designworks Sdn Bhd."
 
 DRAGONFLY = "https://dragonflystudio.io/"
 
