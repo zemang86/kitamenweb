@@ -25,17 +25,16 @@ paultan.org, Malay Mail, Marketing Magazine, Esports Charts) are cited as text, 
 per house rule; their URLs sit in comments. Esports Charts figures come from its pages'
 own excerpts and its methodology PDF.
 
-DATE: WordPress takes the permalink date from the publish day. The plan is to publish about
-four weeks after the agencies list, so the default is 2026-12-16. Rebuild with
-PUBLISH_DATE=YYYY-MM-DD (and patch the stored drafts) if it goes out another day:
-publish_livestream.py asserts the match.
+DATE: WordPress takes the permalink date from the publish day. Planned for 2026-12-16, then
+published 2026-11-20 on Hazman's go (drafts moved with redate_livestream.py), so the default is
+the real publish date and a rebuild matches what's live.
 """
 import html as H
 import json
 import os
 import re
 
-DATE = os.environ.get("PUBLISH_DATE", "2026-12-16")
+DATE = os.environ.get("PUBLISH_DATE", "2026-11-20")
 Y, M, D = DATE.split("-")
 MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August",
              "September", "October", "November", "December"]

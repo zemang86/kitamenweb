@@ -1,12 +1,10 @@
 # Ledger: How to Run a Brand Launch Livestream in Malaysia (2026)
 
-Drafts, created 2026-11-20:
-- #95461 (EN): `brand-launch-livestream-malaysia-2026`, keyword "brand launch livestream"
-- #95462 (BM): `siaran-langsung-pelancaran-jenama-malaysia-2026`, keyword "siaran langsung pelancaran jenama"
+Published 2026-11-20 on Hazman's go (planned for 2026-12-16; the drafts were moved with `redate_livestream.py`):
+- #95461 (EN): https://kitamen.my/2026/11/20/brand-launch-livestream-malaysia-2026/, keyword "brand launch livestream"
+- #95462 (BM): https://kitamen.my/2026/11/20/siaran-langsung-pelancaran-jenama-malaysia-2026/, keyword "siaran langsung pelancaran jenama"
 
 Both are in category 545 (Brands & Sponsors). Banners are media 95463 and 95465.
-
-**Publishing:** planned for about 2026-12-16, four weeks after the agencies list. The date is baked in. Publishing on another day needs a rebuild with `PUBLISH_DATE`, then the stored drafts patched to match. `publish_livestream.py` asserts the date.
 
 **Why this post:** it is KITAMEN's broadcast trade, applied to brand launches. It links to the tournament guide (#91264) rather than competing with it. Dragonfly and Naga DDB Tribal are two examples among many. Both are disclosed, with one link to dragonflystudio.io (the Saga case page).
 
