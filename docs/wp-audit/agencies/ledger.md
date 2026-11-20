@@ -2,7 +2,8 @@
 
 Research: 2026-11-20. Two agents ran the research, one on esports-native companies and one on mainstream agencies. Claude then re-checked every award claim against the official lists, and the LALIGA partner claim against LALIGA's own article.
 
-Drafts: #95449 (EN) and #95450 (BM). They are built by `build_agencies.py`, which holds every sentence and source.
+Published 2026-11-20 (Hazman's go): #95449 (EN) https://kitamen.my/2026/11/20/top-10-esports-marketing-agencies-malaysia-2026/
+and #95450 (BM) https://kitamen.my/2026/11/20/10-agensi-pemasaran-esukan-terbaik-malaysia-2026/. They are built by `build_agencies.py`, which holds every sentence and source.
 
 ## Ranked (KITAMEN criteria)
 
