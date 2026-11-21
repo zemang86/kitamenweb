@@ -1,8 +1,10 @@
 # Ledger: How to Pitch an Esports Sponsorship Proposal to a Malaysian Brand (2026)
 
-Drafts created 2026-11-21, not published:
-- #95473 (EN): slug `esports-sponsorship-proposal-malaysia-2026`, keyword "esports sponsorship proposal"
-- #95474 (BM): slug `cadangan-penajaan-esukan-malaysia-2026`, keyword "cadangan penajaan esukan"
+Published 2026-11-21 on Hazman's go, the same day the drafts were created; the review points below went out unchanged:
+- #95473 (EN): https://kitamen.my/2026/11/21/esports-sponsorship-proposal-malaysia-2026/, keyword "esports sponsorship proposal"
+- #95474 (BM): https://kitamen.my/2026/11/21/cadangan-penajaan-esukan-malaysia-2026/, keyword "cadangan penajaan esukan"
+
+Live check 2026-11-21: both 200, index/follow, own canonical, one followed niles.biz link each, both in post-sitemap.xml; `verify_niles.py` passes on the published state.
 
 Both are in category 545 (Brands & Sponsors). Banners are media 95477 (EN) and 95478 (BM). JSON-LD dates and permalinks are baked for 2026-11-21.
 
