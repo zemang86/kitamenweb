@@ -7,7 +7,6 @@ import { ClientTicker, ScoreBugs } from "@/components/proof/BroadcastProof";
 import { SelectedWork } from "@/components/proof/MatchCards";
 import { Eyebrow } from "@/components/Eyebrow";
 import { StingerBand } from "@/components/stinger/StingerBand";
-import { Stingers } from "@/components/stinger/Stingers";
 import { Button } from "@/components/Button";
 import { EnquiryCTA } from "@/components/EnquiryCTA";
 import { servicesHub } from "@/lib/services";
@@ -87,9 +86,9 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <Stingers />
 
       <EnquiryCTA
+        chapter="05"
         service="home"
         page="/"
         whatsappText="Hi KITAMEN! We're planning an event. Type: ___ Date: ___ Location: ___ Budget range: ___"

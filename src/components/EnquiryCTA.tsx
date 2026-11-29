@@ -14,6 +14,9 @@ type EnquiryCTAProps = {
   whatsappText: string;
   /** Sticky WhatsApp bar on mobile (service pages only). */
   sticky?: boolean;
+  /** Chapter number shown in the NEXT / ON AIR bar ("05" on the homepage). Pages without numbered
+   *  chapters leave it out. */
+  chapter?: string;
 };
 
 function track(
@@ -30,6 +33,7 @@ export function EnquiryCTA({
   page,
   whatsappText,
   sticky = false,
+  chapter,
 }: EnquiryCTAProps) {
   // Hide the sticky bar once the footer is on screen so it never covers the address row.
   const [footerVisible, setFooterVisible] = useState(false);
@@ -47,7 +51,7 @@ export function EnquiryCTA({
 
   return (
     <>
-      <section data-stinger="05 Start a project" className="border-t border-zinc-800 px-6 py-16 md:px-10 md:py-32">
+      <section data-stinger={chapter ? `${chapter} Start a project` : "Start a project"} className="border-t border-zinc-800 px-6 py-16 md:px-10 md:py-32">
         <StingerBand />
         <div className="mx-auto max-w-[900px] text-center">
           <h2 className="text-h2 text-zinc-100">
@@ -86,7 +90,10 @@ export function EnquiryCTA({
       {/* Sticky mobile bar — service pages only */}
       {sticky ? (
         <div
-          className={`fixed inset-x-0 bottom-0 z-40 border-t border-zinc-800 bg-[#0a0a0b]/95 p-3 backdrop-blur transition-transform md:hidden ${
+          // data-shown lifts the stinger's NEXT / ON AIR bar above this one (globals.css), or it
+          // would sit on the WhatsApp button
+          data-shown={footerVisible ? undefined : ""}
+          className={`enquiry-sticky fixed inset-x-0 bottom-0 z-40 border-t border-zinc-800 bg-[#0a0a0b]/95 p-3 backdrop-blur transition-transform md:hidden ${
             footerVisible ? "translate-y-full" : ""
           }`}
         >

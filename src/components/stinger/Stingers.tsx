@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { useExperience } from "@/components/experience/ExperienceProvider";
 
 // Section handovers (owner rounds 2 and 6). FULL mode only; LITE, reduced motion and crawlers get
@@ -29,6 +30,8 @@ type State = { parallax: boolean; armed: boolean; enter: number };
 
 export function Stingers() {
   const { mode } = useExperience();
+  // mounted once in the site layout: the sections are found again on every navigation
+  const pathname = usePathname();
   const hudRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -53,7 +56,8 @@ export function Stingers() {
       if (!s) return;
       kicker.textContent = kind === "live" ? "On air" : "Next";
       label.textContent = s.dataset.stinger ?? "";
-      count.textContent = `${sections.indexOf(s) + 1}/${sections.length}`;
+      // a page with a single chapter break has nothing to count
+      count.textContent = sections.length > 1 ? `${sections.indexOf(s) + 1}/${sections.length}` : "";
       fill.style.transform = `scaleX(${kind === "live" ? 1 : p.toFixed(3)})`;
     };
 
@@ -145,7 +149,7 @@ export function Stingers() {
       });
       hud.dataset.state = "off";
     };
-  }, [mode]);
+  }, [mode, pathname]);
 
   if (mode !== "full") return null;
   return (

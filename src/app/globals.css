@@ -764,6 +764,10 @@ html[data-mode="full"] .stinger-play > :not(.stinger) {
   transform: translate(-50%, 0);
 }
 .stinger-hud[data-state="next"] .live-dot { display: none; }
+/* Service pages on phones have a sticky WhatsApp bar at the bottom (EnquiryCTA): sit above it */
+@media (max-width: 767px) {
+  body:has(.enquiry-sticky[data-shown]) .stinger-hud { bottom: 5.5rem; }
+}
 /* A segmented broadcast bar: 3px of fill behind a tick mask */
 .stinger-hud-bar {
   height: 4px;
