@@ -50,7 +50,22 @@ All local commits on `redesign-2027`. Each was verified headless (desktop 1440×
 
 **Dev server note:** this session restarted the dev server (stale `globals.css` again, see Gotchas). It runs from the Claude session. If it's gone, use `npm run dev -- -p 3000`.
 
-## Round 3 (2026-11-29, session 3 cont.): START HERE
+## Round 4 (2026-11-29, session 3 cont.): START HERE
+
+**Owner's decision: the third colour is volt lime `#C6FF00`** ("a bit out of norm; turquoise is too common"). Inner pages are still on hold; the owner keeps fine-tuning the landing page.
+
+| Commit | What | Look at |
+|---|---|---|
+| `827db99` | **Volt tokens + first uses:** `bg-volt` / `text-volt`, and ground-aware `text-volt-ink` (`#556e00` on fog). "Done" statuses, the Delivered dot and the footer status dot are volt (were emerald); a volt stripe in the stinger; the NEXT bar fills magenta → volt. | Ops log, a section handover, the NEXT bar |
+| `dafb133` | **Controller section:** mist behind the controller, steam vents while scrolling the deconstruct (a burst as each part group lets go), volt rim light + circuit traces, and the sticks / d-pad / buttons now finish above the lifted top shell. | Scroll slowly through the controller section; drag to orbit at full deconstruct |
+
+**Volt rules (also in `globals.css` next to the token):** magenta = brand, live, every CTA. Volt = data, done/ok, and light (gradients, glows, the controller). Keep it under about 10% of a screen. On fog it is a fill behind black text, or `text-volt-ink` for text. Gradients between the two use `in oklch`.
+
+**Next, in the owner's words:** "we deal with the controller design afterwards", so the controller's own redesign (shape, materials, where volt lives on the object) is the next likely ask. `/lab/colour` still shows all three candidates; it can be deleted or turned into a volt-only style sheet once the owner is done comparing.
+
+**Mist notes:** `components/controller/controller-mist.ts`; strength is the `ma` line in the shader, steam decay is `STEAM_HALF_LIFE_S`, and `ControllerStage.tsx` decides when to vent (`mist.vent`).
+
+## Round 3 (2026-11-29, session 3 cont.)
 
 **Owner's answers to round 2:** corner pair OK as built (top-left + bottom-right) · TGV was delivered, back in the ticker · logo use OK · ticker greyscale until hover, and find more logos. **Inner pages are on hold** ("don't do inner pages yet"); the owner wants to keep fine-tuning the landing page until satisfied.
 
@@ -134,7 +149,7 @@ Owner verdict on 1–5: "looks cool". **Mission for the next session: make the U
 
 ## Next
 
-1. Owner picks the third colour and reviews round 3 (above); keep fine-tuning the landing page until the owner is satisfied.
+1. Owner reviews round 4 (above); controller redesign is the likely next ask. Keep fine-tuning the landing page until the owner is satisfied.
 2. **Step 4: inner pages. ON HOLD until the owner says go.** The plan is in `tasks/todo.md` ("Step 4 plan"); check in with the owner before building.
 3. **Step 5: QA**, then merge and deploy.
 
