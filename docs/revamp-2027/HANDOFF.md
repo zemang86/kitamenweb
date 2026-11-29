@@ -63,6 +63,8 @@ All local commits on `redesign-2027`. Each was verified headless (desktop 1440×
 
 **Next, in the owner's words:** "we deal with the controller design afterwards", so the controller's own redesign (shape, materials, where volt lives on the object) is the next likely ask. `/lab/colour` still shows all three candidates; it can be deleted or turned into a volt-only style sheet once the owner is done comparing.
 
+**Controller canvas overscan (`7507f07`):** the canvas is wider and taller than its column so an orbited, fully deconstructed controller is not cut at the column edge (owner saw it "clipped by the 4 pillars"). `controller-scene.ts` `resize()` frames from the stage (the canvas's parent) and uses `camera.setViewOffset`, so resizing the canvas in `ControllerStage.tsx` never changes the controller's size or position.
+
 **Mist notes:** `components/controller/controller-mist.ts`; strength is the `ma` line in the shader, steam decay is `STEAM_HALF_LIFE_S`, and `ControllerStage.tsx` decides when to vent (`mist.vent`).
 
 ## Round 3 (2026-11-29, session 3 cont.)
