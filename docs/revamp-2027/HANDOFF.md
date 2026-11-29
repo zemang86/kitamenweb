@@ -50,7 +50,41 @@ All local commits on `redesign-2027`. Each was verified headless (desktop 1440×
 
 **Dev server note:** this session restarted the dev server (stale `globals.css` again, see Gotchas). It runs from the Claude session. If it's gone, use `npm run dev -- -p 3000`.
 
-## Round 6 (2026-11-29, session 3 cont.): START HERE
+## Landing-page audit DONE (2026-11-29, session 3 cont.): START HERE
+
+Owner asked for a full audit of the homepage plus a mobile pass ("see where some parts can be compacted"). Commits `f14708d` (performance, accessibility, one black) and `bd85e26` (mobile compaction). Also since round 6: the footer wordmark is a white outline, no fill, no magenta (`75f21fb`, `becaa22`).
+
+**Measured on a production build (`next build` + `next start`), Lighthouse mobile emulation:**
+
+| | Before | After |
+|---|---|---|
+| Accessibility (FX and lite) | 89 | **100** |
+| SEO / Best practices | 100 / 100 | 100 / 100 |
+| Performance, lite | 96 (one run) | 82–99 over four runs |
+| Performance, FX | 66 (one run) | 76–97 over four runs |
+| Total blocking time, FX | 2,380 ms | 100–400 ms |
+| CLS | 0 | 0 |
+| LCP element / observed | H1 / ~0.2 s | H1 / 0.13–0.38 s |
+| Page weight, FX / lite | 1,077 / 909 KiB | 935 / 784 KiB |
+
+The performance score swings between runs because the test machine was busy (load average 6) and Lighthouse's *simulated* LCP flips between 1.1 s and 3.8 s while the *observed* LCP stays under 0.4 s. **Re-measure on a deployed preview and a real mid-range Android before quoting a score.**
+
+**What changed:**
+- Controller scene + mist are built when the section is about two screens away (`ControllerStage.tsx`), not at load. The hero particle logo starts after `load` + idle (`HeroParticles.tsx`).
+- Nav wordmark is the inline vector logo (was a 5443 px PNG fetched at 3840w). Client marks request their painted size.
+- `--color-zinc-500` is overridden to `#85858f` in `@theme` (5.4:1 on the ground). Tailwind's default was 4.1:1 and was every lite contrast failure. `--ink-faint` (dark) matches it.
+- Score bugs are a valid `<dl>`; parallax layers start at opacity 0; inactive service rows dim to 50%.
+- Footer, mobile menu and the sticky WhatsApp bar use `#0a0a0b`, not `#000`. (The OG image is still `#000`; `CTASection.tsx` is unused.)
+- Phones: 10.1 screens at 390 wide (was 11.9), 11.9 at 360 (was 14.0). Section padding 64 px; selected-work compact cards are thumbnail rows; anatomy order is heading → diagram → legend with a larger diagram; lite ticker is one swipeable row; no text under 12 px; footer links are 32 px+ targets.
+
+**Still open after the audit (not done, owner to decide):**
+- JS: ~580 KiB transferred in FX, of which Google Analytics is 179 KiB and three.js 145 KiB; DIRECTION §7's 120 KiB critical-JS budget has not been checked chunk by chunk.
+- Fonts 151 KiB (Archivo variable is 88 KiB).
+- Tallest phone sections are still selected work (2.1 screens), ops log (1.4), anatomy (1.4), footer (1.2).
+- `/lab/colour`, `/home2`, `CTASection.tsx` are leftovers; nothing has been profiled on a real phone; inner pages are on hold.
+- Measurement scripts (Lighthouse summary, mobile pass) were in the session scratchpad and are gone with it; the method is: prod build on a spare port, `npx lighthouse` with `CHROME_PATH` set to Chrome, and a Playwright script measuring section heights, text under 12 px and tap targets under 40 px at 390 and 360 wide.
+
+## Round 6 (2026-11-29, session 3 cont.)
 
 **Section entrances are now two kinds (`08a6f71`)**, on the owner's note that not every section needs a stinger:
 - **Stinger** (default, needs `<StingerBand />`): 00 Ops log, 03 Selected work, 05 Start a project.
@@ -180,7 +214,7 @@ Owner verdict on 1–5: "looks cool". **Mission for the next session: make the U
 
 ## Next
 
-1. **Full audit of the landing page** when the owner says go (see Round 6). The controller's own redesign is still open ("we deal with the controller design afterwards").
+1. Owner reviews the audit results (top section). Then the open items there, or The controller's own redesign is still open ("we deal with the controller design afterwards").
 2. **Step 4: inner pages. ON HOLD until the owner says go.** The plan is in `tasks/todo.md` ("Step 4 plan"); check in with the owner before building.
 3. **Step 5: QA**, then merge and deploy.
 
