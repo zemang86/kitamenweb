@@ -1,7 +1,7 @@
 // Controller v2 (lab): the same "one controller, four services" object as controller-scene.ts,
 // rebuilt as a moulded case. The two shells are hollow, with real wall thickness and a cut-out for
 // everything that passes through them (see sheet.ts + form.ts). Same contract as v1: PHASES,
-// setProgress, drag to orbit, { second, zoom }. New: finishes, a wireframe / x-ray wipe, stats.
+// setProgress, drag to orbit, { second, zoom }. New: finishes, a solid-to-wireframe view, stats.
 //
 //   0.00–0.12  assembled controller turns in
 //   0.12–0.32  1 triggers + bumpers lift        → Broadcast
@@ -28,7 +28,6 @@ export const FINISHES = {
   pink: { label: "Pink", body: MAGENTA, rough: 0.62, metal: 0, key: "#f1f1f4", rubber: "#141418", accent: "#f1f1f4" },
 } as const;
 export type FinishId = keyof typeof FINISHES;
-export type WipeMode = "wire" | "xray";
 
 export type ControllerV2Options = {
   /** Second light colour opposite the magenta (rim light, glow, traces, one button). */
@@ -47,8 +46,9 @@ export type ControllerV2Options = {
 export type ControllerV2Handle = {
   setProgress: (p: number) => void;
   setFinish: (id: FinishId) => void;
-  /** amount 0 = all solid, 1 = all wireframe / x-ray. The split runs left to right. */
-  setWipe: (amount: number, mode?: WipeMode) => void;
+  /** 0 = solid, 1 = wireframe you can see through (x-ray). The whole object eases between the two;
+   *  `instant` skips the ease. */
+  setWire: (amount: number, instant?: boolean) => void;
   setOrbit: (yaw: number, pitch: number) => void;
   stats: () => { triangles: number; parts: number; frameMs: number };
   dispose: () => void;
@@ -220,20 +220,28 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
     control: new THREE.LineBasicMaterial({ color: second ?? "#e6e8ea", transparent: true, opacity: 0.85 }),
     core: new THREE.LineBasicMaterial({ color: MAGENTA, transparent: true, opacity: 0.85 }),
   };
-  // wireframe view: solids become a dark fill so lines behind them are hidden
-  const fillMat = new THREE.MeshBasicMaterial({ color: "#0c0c0f", polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
-  // x-ray view: the case turns to glass
-  const ghostMat = new THREE.MeshPhysicalMaterial({
-    color: "#ffffff",
-    roughness: 0.15,
+  // wireframe view: one full-screen quad that scales what is already drawn by (1 - opacity), colour
+  // and alpha alike. Fading the finished picture of the solid, rather than every material, keeps
+  // the materials opaque and the fade even.
+  const fadeMat = new THREE.MeshBasicMaterial({
+    color: 0x000000,
     transparent: true,
-    opacity: 0.13,
+    opacity: 0,
+    depthTest: false,
     depthWrite: false,
-    side: THREE.DoubleSide,
+    blending: THREE.CustomBlending,
+    blendSrc: THREE.ZeroFactor,
+    blendDst: THREE.OneMinusSrcAlphaFactor,
+    blendSrcAlpha: THREE.ZeroFactor,
+    blendDstAlpha: THREE.OneMinusSrcAlphaFactor,
   });
+  const fadeScene = new THREE.Scene();
+  const fadeQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), fadeMat);
+  fadeScene.add(fadeQuad);
+  const fadeCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const materials: THREE.Material[] = [
     bodyMat, keyMat, padMat, capMat, accentMat, triggerMat, bumperMat, seamMat, plateMat, pcbMat, metalMat, goldMat, traceMat,
-    edgeMat, fillMat, ghostMat, glowMat, ...Object.values(wireMats),
+    edgeMat, fadeMat, glowMat, ...Object.values(wireMats),
   ];
   if (second) materials.push(secondMat);
 
@@ -265,7 +273,6 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
   root.rotation.set(-0.95, -0.35, 0);
   scene.add(root);
   const parts: Part[] = [];
-  const shellMeshes: THREE.Mesh[] = []; // what turns to glass in the x-ray view
   let triangles = 0;
 
   /** Give a mesh its blueprint edges and its wireframe. Sheets bring their own line sets; a dense
@@ -309,9 +316,7 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
     const botStart = Math.max(...around(x, y, F.backZ)) + 0.015;
     const bottomPost = mesh(P.post(F.BOARD_Z - F.BOARD_T - 0.005 - botStart), bodyMat, "body", [x, y, botStart]);
     bottom.add(bottomPost);
-    shellMeshes.push(topPost, bottomPost);
   }
-  shellMeshes.push(top, bottom);
   add(top, 4, [0, 0, 2.6]);
   add(bottom, 4, [0, 0, -1.4]);
 
@@ -375,7 +380,6 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
     for (const side of [1, -1] as const) {
       const sheet = F.gripPanel(sx, side, cell);
       const panel = dress(new THREE.Mesh(sheet.geometry, padMat), "control", sheet);
-      shellMeshes.push(panel);
       // When the shells part, the panels travel with their own side: the front pair ends just behind
       // the buttons (clear of the lifted top shell), the back pair ends beyond the dropped bottom shell.
       add(panel, 2, [sx * 1.0, -0.75, side > 0 ? 0.95 : -0.7], side > 0 ? CONTROLS_LIFT : -BACK_LIFT);
@@ -468,6 +472,9 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
   const host = canvas.parentElement ?? canvas;
   const onDown = (e: PointerEvent) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
+    // controls laid over the stage (finish, wireframe) are not a drag: capturing the pointer here
+    // would also swallow their click
+    if (e.target instanceof Element && e.target.closest("button, a, input, [data-no-orbit]")) return;
     dragging = true;
     lastX = e.clientX;
     lastY = e.clientY;
@@ -526,6 +533,7 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
   let shown = 0;
   let dirty = true;
   let edgeOpacity = 0;
+  let glowOpacity = 0.5;
   const pose = (p: number) => {
     root.rotation.y = -0.6 + window01(p, 0, PHASES[0]) * 0.35 + p * 0.25 + tiltNow.x * 0.12 + orbitNow.x;
     root.rotation.x = -0.95 + tiltNow.y * 0.08 + window01(p, PHASES[3], PHASES[4]) * 0.15 + orbitNow.y;
@@ -540,52 +548,39 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
     accentMat.emissiveIntensity = 0.35 + coreK * 0.5;
     rim.intensity = 40 + coreK * 60;
     if (rim2) rim2.intensity = 55 + coreK * 60;
-    glowMat.opacity = 0.45 + coreK * 0.45;
+    glowOpacity = 0.45 + coreK * 0.45;
     edgeOpacity = window01(p, PHASES[0], PHASES[4]) * 0.55;
     const z0 = opts.zoom ?? 1;
     camera.position.z = baseZ / ((z0 + ((opts.zoomOpen ?? z0) - z0) * window01(p, PHASES[0], PHASES[4])) * wheelZoom);
   };
 
-  // --- drawing: one pass normally; with the wipe, the left part is drawn as wireframe or x-ray ---
-  let wipe = 0;
-  let wipeMode: WipeMode = "wire";
+  // --- drawing ---
+  // Solid: one pass. On the way to wireframe: draw the solid, fade that picture most of the way
+  // out (what is left of it is the x-ray ghost), then draw every part's wireframe over it with the
+  // depth buffer cleared, so the lines inside the case show through it.
+  const GHOST = 0.14;
+  const WIRE_OPACITY: Record<LineKind, number> = { body: 0.5, control: 0.85, core: 0.85 };
+  let wireTarget = 0;
+  let wireNow = 0;
   const layers = (...ids: number[]) => {
     camera.layers.disableAll();
     for (const id of ids) camera.layers.enable(id);
   };
   const draw = () => {
-    const w = canvas.clientWidth;
-    const h = canvas.clientHeight;
-    const split = Math.round(w * wipe);
-    renderer.setScissorTest(false);
+    const t = wireNow;
     renderer.clear();
-    renderer.setScissorTest(true);
-    if (split < w) {
-      renderer.setScissor(split, 0, w - split, h);
-      edgeMat.opacity = edgeOpacity;
-      layers(BACKDROP, SOLID, EDGES);
-      renderer.render(scene, camera);
-    }
-    if (split > 0) {
-      renderer.setScissor(0, 0, split, h);
-      if (wipeMode === "wire") {
-        layers(BACKDROP);
-        renderer.render(scene, camera);
-        layers(SOLID);
-        scene.overrideMaterial = fillMat;
-        renderer.render(scene, camera);
-        scene.overrideMaterial = null;
-        layers(WIRE);
-        renderer.render(scene, camera);
-      } else {
-        const kept = shellMeshes.map((m) => m.material);
-        for (const m of shellMeshes) m.material = ghostMat;
-        edgeMat.opacity = 0.9;
-        layers(BACKDROP, SOLID, EDGES);
-        renderer.render(scene, camera);
-        shellMeshes.forEach((m, i) => (m.material = kept[i]));
-      }
-    }
+    edgeMat.opacity = edgeOpacity;
+    glowMat.opacity = glowOpacity;
+    layers(BACKDROP, SOLID, EDGES);
+    renderer.render(scene, camera);
+    if (t < 0.002) return;
+    fadeMat.opacity = t * (1 - GHOST);
+    renderer.render(fadeScene, fadeCamera);
+    renderer.clearDepth();
+    glowMat.opacity = glowOpacity * t; // the glow the solid was hiding
+    for (const kind of Object.keys(wireMats) as LineKind[]) wireMats[kind].opacity = WIRE_OPACITY[kind] * t;
+    layers(BACKDROP, WIRE);
+    renderer.render(scene, camera);
   };
 
   // --- loop: only on screen, only while settling ---
@@ -605,12 +600,15 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
       if (orbit.lengthSq() < 1e-6) orbit.set(0, 0);
     }
     orbitNow.lerp(orbit, dragging ? 0.35 : 0.14);
+    wireNow += (wireTarget - wireNow) * 0.12;
+    if (Math.abs(wireTarget - wireNow) < 0.002) wireNow = wireTarget;
     pose(shown);
     draw();
     const moving =
       Math.abs(progress - shown) > 0.0005 ||
       tiltNow.distanceTo(tilt) > 0.001 ||
       dragging ||
+      wireNow !== wireTarget ||
       orbitNow.distanceTo(orbit) > 1e-3 ||
       (!opts.freeOrbit && orbit.lengthSq() > 0);
     if (moving || dirty) {
@@ -645,9 +643,9 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
       applyFinish();
       redraw();
     },
-    setWipe: (amount, mode) => {
-      wipe = Math.min(1, Math.max(0, amount));
-      if (mode) wipeMode = mode;
+    setWire: (amount, instant) => {
+      wireTarget = Math.min(1, Math.max(0, amount));
+      if (instant) wireNow = wireTarget;
       redraw();
     },
     setOrbit: (yaw, pitch) => {
@@ -672,6 +670,7 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
       scene.traverse((o) => {
         if (o instanceof THREE.Mesh || o instanceof THREE.LineSegments) o.geometry.dispose();
       });
+      fadeQuad.geometry.dispose();
       materials.forEach((m) => m.dispose());
       glowTex.dispose();
       bumpTex.dispose();

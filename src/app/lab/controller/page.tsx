@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 const FINISHES = ["black", "white", "silver", "pink"] as const;
 
-/** Every control can be preset from the URL (?finish=white&p=1&wipe=0.5&mode=xray&yaw=0.6&pitch=0.3&zoom=2),
+/** Every control can be preset from the URL (?finish=white&p=1&wire=1&yaw=0.6&pitch=0.3&zoom=2),
  *  so a state can be linked to and screenshotted. */
 export default async function Page({ searchParams }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) {
   const q = await searchParams;
@@ -20,8 +20,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ [
   const initial: LabState = {
     finish,
     progress: num("p", 0),
-    wipe: num("wipe", 0),
-    mode: q.mode === "xray" ? "xray" : "wire",
+    wire: num("wire", 0),
     yaw: num("yaw", 0),
     pitch: num("pitch", 0),
     zoom: num("zoom", 1),

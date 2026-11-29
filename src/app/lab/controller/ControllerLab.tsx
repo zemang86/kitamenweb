@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { ControllerV2Handle, FinishId, WipeMode } from "@/components/controller/v2/controller-scene-v2";
+import type { ControllerV2Handle, FinishId } from "@/components/controller/v2/controller-scene-v2";
 
 // Lab for the v2 controller model (owner round, 2026-11-29): a hollow moulded case with cut-outs,
 // four finishes, a wireframe / x-ray wipe. Nothing here is wired into the homepage: that still
 // runs controller-scene.ts until this is approved. Local review page, noindex.
 
-export type LabState = { finish: FinishId; progress: number; wipe: number; mode: WipeMode; yaw: number; pitch: number; zoom: number };
+export type LabState = { finish: FinishId; progress: number; wire: number; yaw: number; pitch: number; zoom: number };
 
 const FINISHES: { id: FinishId; label: string; hex: string }[] = [
   { id: "white", label: "White", hex: "#e9e9ed" },
@@ -37,8 +37,7 @@ export function ControllerLab({ initial }: { initial: LabState }) {
   const api = useRef<ControllerV2Handle | null>(null);
   const [finish, setFinish] = useState(initial.finish);
   const [progress, setProgress] = useState(initial.progress);
-  const [wipe, setWipe] = useState(initial.wipe);
-  const [mode, setMode] = useState(initial.mode);
+  const [wire, setWire] = useState(initial.wire);
   const [stats, setStats] = useState<{ triangles: number; parts: number; frameMs: number } | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -53,7 +52,7 @@ export function ControllerLab({ initial }: { initial: LabState }) {
         const scene = createControllerV2(canvas, { second: "#c6ff00", zoom: 1.35 * initial.zoom, zoomOpen: 0.86 * initial.zoom, finish: initial.finish, freeOrbit: true });
         api.current = scene;
         scene.setProgress(initial.progress);
-        scene.setWipe(initial.wipe, initial.mode);
+        scene.setWire(initial.wire, true);
         scene.setOrbit(initial.yaw, initial.pitch);
         setStats(scene.stats());
         const timer = window.setInterval(() => setStats(scene.stats()), 500);
@@ -83,12 +82,6 @@ export function ControllerLab({ initial }: { initial: LabState }) {
         <div className="mt-5 grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
           <div className="shape-lg relative h-[58svh] min-h-[360px] lab-stage cursor-grab touch-pan-y select-none overflow-hidden border border-zinc-800 bg-[#0a0a0b] data-[dragging]:cursor-grabbing lg:h-[calc(100svh-190px)]">
             <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
-            {wipe > 0.005 && wipe < 0.995 && (
-              <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 w-px bg-white/50" style={{ left: `${wipe * 100}%` }}>
-                <span className="text-label-xs absolute right-2 top-3 whitespace-nowrap text-zinc-400">{mode === "wire" ? "Wireframe" : "X-ray"}</span>
-                <span className="text-label-xs absolute left-2 top-3 whitespace-nowrap text-zinc-400">Solid</span>
-              </div>
-            )}
             {failed && <p className="text-label-sm absolute inset-0 grid place-items-center text-zinc-500">3D preview needs WebGL</p>}
             {stats && (
               <p className="text-data-sm pointer-events-none absolute bottom-3 left-4 text-zinc-500">
@@ -156,41 +149,40 @@ export function ControllerLab({ initial }: { initial: LabState }) {
             </div>
 
             <div>
-              <span className={label}>Show the build · drag the split across</span>
-              <div className="seg mb-3 w-full">
-                {(["wire", "xray"] as const).map((m) => (
-                  <button
-                    key={m}
-                    type="button"
-                    aria-pressed={mode === m}
-                    onClick={() => {
-                      setMode(m);
-                      const amount = wipe < 0.01 ? 0.5 : wipe;
-                      setWipe(amount);
-                      api.current?.setWipe(amount, m);
-                    }}
-                  >
-                    {m === "wire" ? "Wireframe" : "X-ray"}
-                  </button>
-                ))}
-              </div>
+              <label htmlFor="lab-wire" className={label}>
+                Solid to wireframe · {Math.round(wire * 100)}%
+              </label>
               <input
-                aria-label="How much of the controller is shown as wireframe or x-ray"
+                id="lab-wire"
                 type="range"
                 min={0}
                 max={1}
                 step={0.005}
-                value={wipe}
+                value={wire}
                 onChange={(e) => {
                   const v = Number(e.target.value);
-                  setWipe(v);
-                  api.current?.setWipe(v, mode);
+                  setWire(v);
+                  api.current?.setWire(v, true);
                 }}
                 className={range}
               />
-              <div className="text-label-xs mt-1 flex justify-between text-zinc-600">
-                <span>Solid</span>
-                <span>{mode === "wire" ? "All wireframe" : "All x-ray"}</span>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {[
+                  { at: 0, label: "Solid" },
+                  { at: 1, label: "Wireframe" },
+                ].map((s) => (
+                  <button
+                    key={s.label}
+                    type="button"
+                    onClick={() => {
+                      setWire(s.at);
+                      api.current?.setWire(s.at);
+                    }}
+                    className="chip hover:text-white"
+                  >
+                    {s.label}
+                  </button>
+                ))}
               </div>
             </div>
 
