@@ -2,7 +2,7 @@
 
 Updated 2026-11-30, end of session 4. **The landing page is done and approved by the owner**, including the rebuilt controller and the mobile menu, and has been audited twice. One track is open:
 
-- **Track A, inner pages** (owner will run this with another model): re-skin `/services`, `/projects`, `/about`, `/contact`, `/wiki` in the system the homepage established. **Started 2026-11-30:** shared pieces partly done; `/projects`, the six case pages, `/services` and the four service pages done (`SYSTEM.md` §8 has the state). Next: `/about`, then `/contact`, then `/wiki`.
+- **Track A, inner pages** (owner will run this with another model): re-skin `/services`, `/projects`, `/about`, `/contact`, `/wiki` in the system the homepage established. **Started 2026-11-30:** shared pieces partly done; `/projects`, the six case pages, `/services` and the four service pages, and `/about` done (`SYSTEM.md` §8 has the state). Next: `/contact`, then `/wiki`.
 - Track B, the controller's 3D model: **done and live on the homepage** (session 4). Details under "Track B" below; nothing there is required reading for the inner pages.
 
 **Read, in this order:**
