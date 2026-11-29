@@ -70,6 +70,7 @@ Owner's brief: ergonomic form; a hollow body "like an actual case in a mould"; h
 - **Lab (`/lab/controller`):** free orbit, scroll to zoom, every control, state in the URL: `?finish=white&p=1&wire=1&yaw=0.6&pitch=0.95&zoom=2`. `/lab/colour` now uses v2 as well.
 - Size: 216,400 triangles at desktop detail, 98,812 at phone detail. Frame time on real hardware not measured (headless is software rendering): the lab shows ms/frame live.
 - **Open:** real-phone check of frame rate; the core/board is only lightly designed.
+- **More devices** (owner wants a sim wheel, mouse, keyboard, monitors for inner pages): use the project skill `.claude/skills/device-3d/` (method, technique reference, per-device starting plans, a contact-sheet script). Its first instruction for a second device is to extract the generic scene runtime out of `controller-scene-v2.ts` before building.
 
 Weak points of v1 (what v2 set out to fix): the silhouette is a flat extrusion (no sculpted grips or shoulder curvature); the sticks, d-pad and buttons are primitives; the core is a plate with random lines rather than a designed board; there is no surface detail (panel lines, texture, screws, ports, LEDs); the bottom shell is the same outline as the top.
 

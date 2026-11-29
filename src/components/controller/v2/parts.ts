@@ -5,16 +5,16 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
-type RZ = [r: number, z: number];
+export type RZ = [r: number, z: number];
 
 /** Spin a profile (radius, height) around the z axis. Profile runs bottom to top. */
-const turn = (pts: RZ[], segments: number) =>
+export const turn = (pts: RZ[], segments: number) =>
   new THREE.LatheGeometry(
     pts.map(([r, z]) => new THREE.Vector2(Math.max(0, r), z)),
     segments,
   ).rotateX(Math.PI / 2);
 
-const spline = (pts: RZ[], n: number): RZ[] =>
+export const spline = (pts: RZ[], n: number): RZ[] =>
   new THREE.SplineCurve(pts.map(([r, z]) => new THREE.Vector2(r, z))).getPoints(n).map((p) => [p.x, p.y]);
 
 /** Thumbstick cap: concave top, raised lip, undercut. Top of the lip is at z = 0.33. */
@@ -74,7 +74,7 @@ const resmooth = (geo: THREE.BufferGeometry) => {
   g.computeVertexNormals();
   return g;
 };
-const reshape = (geo: THREE.BufferGeometry, fn: (p: THREE.Vector3) => void) => {
+export const reshape = (geo: THREE.BufferGeometry, fn: (p: THREE.Vector3) => void) => {
   const pos = geo.getAttribute("position");
   const p = new THREE.Vector3();
   for (let i = 0; i < pos.count; i++) {
@@ -86,7 +86,7 @@ const reshape = (geo: THREE.BufferGeometry, fn: (p: THREE.Vector3) => void) => {
 
 /** UVs for a shoulder part: u = x, v = z - y. A texture then wraps from the top, over the finger
  *  face, to the lower lip without a seam (these parts are welded, so they have no UVs of their own). */
-const wrapUV = (geo: THREE.BufferGeometry) => {
+export const wrapUV = (geo: THREE.BufferGeometry) => {
   const pos = geo.getAttribute("position");
   const uv = new Float32Array(pos.count * 2);
   for (let i = 0; i < pos.count; i++) {
