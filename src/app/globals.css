@@ -595,11 +595,25 @@ html[data-mode="full"] .deconstruct[data-active="2"] li[data-step="2"],
 html[data-mode="full"] .deconstruct[data-active="3"] li[data-step="3"],
 html[data-mode="full"] .deconstruct[data-active="4"] li[data-step="4"] { opacity: 1; }
 
-/* Lower-third client ticker: static by default (LITE, no JS); scrolls in FULL mode */
-.ticker .ticker-dup { display: none; }
-html[data-mode="full"] .ticker .ticker-dup { display: flex; }
-html[data-mode="full"] .ticker .ticker-track { animation: marquee 45s linear infinite; }
-html[data-mode="full"] .ticker:hover .ticker-track { animation-play-state: paused; }
-.ticker .ticker-track { flex-wrap: nowrap; }
-html:not([data-mode="full"]) .ticker .ticker-track { width: auto; flex-wrap: wrap; row-gap: 0.5rem; }
-html:not([data-mode="full"]) .ticker .ticker-track > ul { flex-wrap: wrap; row-gap: 0.5rem; }
+/* Lower-third client ticker (BroadcastProof.tsx). LITE / no JS: one copy of the roster, wrapping.
+   FULL: four copies in one track travelling -50%. The trailing gap sits INSIDE each row so every
+   copy is exactly the same width and the seam lands cleanly. */
+.ticker { --ticker-gap: 1.75rem; --ticker-scale: 0.78; }
+@media (min-width: 768px) {
+  .ticker { --ticker-gap: 2.5rem; --ticker-scale: 1; }
+}
+.ticker-mark { height: calc(var(--mark-h, 32px) * var(--ticker-scale)); }
+.ticker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.875rem var(--ticker-gap);
+}
+.ticker-row[data-clone] { display: none; }
+html[data-mode="full"] .ticker-track { width: max-content; animation: marquee var(--ticker-duration, 80s) linear infinite; }
+html[data-mode="full"] .ticker-row { flex: none; flex-wrap: nowrap; padding-right: var(--ticker-gap); }
+html[data-mode="full"] .ticker-row[data-clone] { display: flex; }
+html[data-mode="full"] .ticker:hover .ticker-track,
+html[data-mode="full"] .ticker:focus-within .ticker-track { animation-play-state: paused; }
+/* LITE: the last separator has nothing after it */
+html:not([data-mode="full"]) .ticker-row > li:last-child > span[aria-hidden] { display: none; }
