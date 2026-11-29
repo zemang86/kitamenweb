@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getService, servicesHub } from "@/lib/services";
 import { ControllerStage } from "@/components/controller/ControllerStage";
 import { Eyebrow } from "@/components/Eyebrow";
+import { StingerBand } from "@/components/stinger/StingerBand";
 
 // "One controller, four services" (DIRECTION.md §3 row 3).
 // The list is the content (server-rendered, links to each service page) and is the whole
@@ -34,8 +35,10 @@ export function ControllerSection() {
   return (
     <section
       aria-labelledby="what-we-do"
+      data-stinger="01 What we do"
       className="deconstruct relative border-b border-zinc-800"
     >
+      <StingerBand />
       <div className="deconstruct-stage mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-8 px-6 py-24 md:px-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="relative z-10">
           <Eyebrow n="01">What we do</Eyebrow>

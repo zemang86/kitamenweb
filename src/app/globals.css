@@ -617,3 +617,88 @@ html[data-mode="full"] .ticker:hover .ticker-track,
 html[data-mode="full"] .ticker:focus-within .ticker-track { animation-play-state: paused; }
 /* LITE: the last separator has nothing after it */
 html:not([data-mode="full"]) .ticker-row > li:last-child > span[aria-hidden] { display: none; }
+
+/* ---------------------------------------------------------------------------
+   Section stingers + the NEXT / ON AIR bar (components/stinger). FULL mode only.
+--------------------------------------------------------------------------- */
+.stinger { display: none; }
+html[data-mode="full"] [data-stinger] { position: relative; }
+html[data-mode="full"] .stinger {
+  display: block;
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: min(100%, 100vh);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 20;
+}
+/* Two bars leaning 15° (the logo's slant), parked off the left edge */
+.stinger i {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 62%;
+  /* 20vh covers the overhang the 15° lean adds at the top and bottom of a full-height bar */
+  transform: translateX(calc(-100% - 20vh)) skewX(-15deg);
+}
+.stinger i:nth-child(1) { background: var(--color-accent-strong); }
+.stinger i:nth-child(2) { background: #17171a; box-shadow: -1px 0 0 #3f3f46; }
+[data-ground="light"] > .stinger i:nth-child(2) { background: #0a0a0b; box-shadow: none; }
+.stinger-play > .stinger i { animation: stinger-sweep 1s cubic-bezier(0.76, 0, 0.24, 1) both; }
+.stinger-play > .stinger i:nth-child(2) { animation-delay: 0.11s; }
+@keyframes stinger-sweep {
+  from { transform: translateX(calc(-100% - 20vh)) skewX(-15deg); }
+  to { transform: translateX(calc(100vw + 20vh)) skewX(-15deg); }
+}
+/* The incoming section's content: held back while armed, eased in behind the bars */
+html[data-mode="full"] [data-stinger][data-armed] > :not(.stinger) {
+  opacity: 0;
+  transform: translateY(36px);
+}
+html[data-mode="full"] .stinger-play > :not(.stinger) {
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.3s,
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+}
+
+.stinger-hud {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  z-index: 45;
+  width: min(23rem, calc(100vw - 2rem));
+  padding: 0.625rem 0.875rem 0.75rem;
+  border: 1px solid #3f3f46;
+  border-radius: calc(var(--shape-r) * var(--shape-a)) calc(var(--shape-r) * var(--shape-b));
+  background: rgb(10 10 11 / 0.94);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 140%);
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.3s;
+}
+.stinger-hud[data-state="next"],
+.stinger-hud[data-state="live"] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.stinger-hud[data-state="next"] .live-dot { display: none; }
+/* A segmented broadcast bar: 3px of fill behind a tick mask */
+.stinger-hud-bar {
+  height: 4px;
+  margin-top: 0.5rem;
+  background: #27272a;
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 12px);
+  mask-image: repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 12px);
+}
+.stinger-hud-bar i {
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.stinger-hud[data-state="live"] .stinger-hud-bar i { transition: transform 0.35s cubic-bezier(0.76, 0, 0.24, 1); }

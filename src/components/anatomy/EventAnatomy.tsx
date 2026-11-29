@@ -1,5 +1,6 @@
 import { AnatomyStage } from "@/components/anatomy/AnatomyStage";
 import { Eyebrow } from "@/components/Eyebrow";
+import { StingerBand } from "@/components/stinger/StingerBand";
 
 // "Anatomy of an event" (DIRECTION.md §3 row 4). A generated isometric SVG of a typical
 // KITAMEN esports event, one <g data-layer> per job, plus a server-rendered legend that says
@@ -103,7 +104,8 @@ export function EventAnatomy() {
   for (let x = 12.5; x <= 18.5; x += 1.2) for (let y = 3; y <= 11.5; y += 1.1) crowd.push([x + ((y * 7) % 0.5), y, 0]);
 
   return (
-    <section aria-labelledby="anatomy" className="anatomy border-b border-zinc-800 px-6 py-24 md:px-10 md:py-32">
+    <section aria-labelledby="anatomy" data-stinger="02 Anatomy of an event" className="anatomy border-b border-zinc-800 px-6 py-24 md:px-10 md:py-32">
+      <StingerBand />
       <div className="mx-auto grid max-w-[1600px] grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
         <div>
           <Eyebrow n="02">Anatomy of an event</Eyebrow>

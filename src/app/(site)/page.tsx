@@ -5,7 +5,9 @@ import { OpsLog } from "@/components/ops/OpsLog";
 import { EventAnatomy } from "@/components/anatomy/EventAnatomy";
 import { ClientTicker, ScoreBugs } from "@/components/proof/BroadcastProof";
 import { SelectedWork } from "@/components/proof/MatchCards";
-import { HeadingTitle } from "@/components/HeadingTitle";
+import { Eyebrow } from "@/components/Eyebrow";
+import { StingerBand } from "@/components/stinger/StingerBand";
+import { Stingers } from "@/components/stinger/Stingers";
 import { Button } from "@/components/Button";
 import { EnquiryCTA } from "@/components/EnquiryCTA";
 import { servicesHub } from "@/lib/services";
@@ -40,23 +42,31 @@ export default function Home() {
 
       <ControllerSection />
       <EventAnatomy />
-      <ScoreBugs />
-      <SelectedWork />
+      {/* One light band, one stinger: the numbers, then the work behind them */}
+      <div data-ground="light" data-stinger="03 Selected work">
+        <StingerBand />
+        <ScoreBugs />
+        <SelectedWork />
+      </div>
 
-      <div className="mx-auto w-full max-w-[1600px]">
-        {/* From the Knowledge Hub */}
-        <section className="px-6 py-24 md:px-10 md:py-32">
-          <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-12 md:grid-cols-2">
-            <div>
-              <HeadingTitle title="From the Knowledge Hub" index="04" />
-              <p className="text-body mt-8 text-zinc-300">
-                Guides for brands and organisers, plus a Malaysia esports wiki
-                covering games, teams, players and tournaments.
-              </p>
-              <div className="mt-8">
-                <Button label="Esports Wiki" href="/wiki" />
-              </div>
+      {/* From the Knowledge Hub */}
+      <section aria-labelledby="knowledge-hub" data-stinger="04 Knowledge Hub" className="px-6 py-24 md:px-10 md:py-32">
+        <StingerBand />
+        <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+          <div>
+            <Eyebrow n="04">Knowledge Hub</Eyebrow>
+            <h2 id="knowledge-hub" className="display mt-4 text-[clamp(26px,2.7vw,42px)] leading-[1.02] text-white">
+              Guides &amp; the wiki.
+            </h2>
+            <p className="text-body mt-4 max-w-[440px] text-zinc-300">
+              Guides for brands and organisers, plus a Malaysia esports wiki
+              covering games, teams, players and tournaments.
+            </p>
+            <div className="mt-8">
+              <Button label="Esports Wiki" href="/wiki" />
             </div>
+          </div>
+          <div>
             <ul className="divide-y divide-zinc-800 border-y border-zinc-800">
               {reading.map((r) => (
                 <li key={r.href}>
@@ -73,8 +83,9 @@ export default function Home() {
               ))}
             </ul>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
+      <Stingers />
 
       <EnquiryCTA
         service="home"
