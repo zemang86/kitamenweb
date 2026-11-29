@@ -46,7 +46,7 @@ export const pinned: OpsLine[] = [
     spec: [
       ["Includes", "Tournaments, campus stops, zone qualifiers, activations"],
       ["Logged", "219 named events in the 2017–2024 event log"],
-      ["Since then", "PTPTN 2024–26, Rhinoshield 2024, Toyota GR 2026"],
+      ["Since then", "PTPTN 2024–26, Rhinoshield 2024, Toyota GR 2025"],
     ],
     source: "KITAMEN master event log + event reports",
     mobile: true,
