@@ -54,7 +54,20 @@ Constraints for any redesign:
 - Lite mode shows no controller at all, so nothing readers need may live only in the 3D.
 - Where volt lives on the object is undecided. Today it is light only (rim, softbox, glow, traces). Magenta is the seam, triggers, stick rings and one button.
 
-Known weak points worth raising with the owner: the silhouette is a flat extrusion (no sculpted grips or shoulder curvature); the sticks, d-pad and buttons are primitives; the core is a plate with random lines rather than a designed board; there is no surface detail (panel lines, texture, screws, ports, LEDs); the bottom shell is the same outline as the top.
+#### Track B progress: controller v2 in the lab (2026-11-30)
+
+Owner's brief: ergonomic form; a hollow body "like an actual case in a mould"; holes where the buttons go; finishes (white, silver, black, pink) with a matte body and shiny buttons; a slider to show the wireframe; more polygons. Built as a **separate v2 scene on `/lab/controller`**. The homepage still runs v1 until the owner approves the form.
+
+- `src/components/controller/v2/sheet.ts`: the shell mesher. A part's plan view is a 2D distance field; marching squares meshes it; each vertex is lifted by an outer and an inner height field and every boundary edge gets a wall. Result: a hollow moulding with real wall thickness and exact cut-outs. Also returns a quad-style wireframe and the edge loops.
+- `v2/form.ts`: the controller's form in one place: outline (blended distance shapes), thickness (handles swell at the back), `bend` (handles sweep backwards), and every cut-out (sticks, d-pad, buttons, pills, logo window, shoulder notches, grip windows, screw holes, vents). Layout constants are shared by the holes and the parts that sit in them.
+- `v2/parts.ts`: lathe-turned sticks and buttons, sculpted triggers, screw posts, `quadWire()`.
+- `v2/controller-scene-v2.ts`: same contract as v1 (`PHASES`, `setProgress`, orbit, `{ second, zoom }`) plus `finish`, `detail`, `zoomOpen`, `freeOrbit`, and `setFinish()`, `setWipe(amount, "wire" | "xray")`, `setOrbit()`, `stats()`.
+- The grips (v1's two capsules, which the owner could not read) are now rubber grip panels set into windows in both shells of each handle.
+- Size: 216,400 triangles at desktop detail, 98,812 at phone detail. Frame time on real hardware not measured yet (the lab shows it live).
+- Lab state is in the URL: `?finish=white&p=1&wipe=0.5&mode=xray&yaw=0.6&pitch=0.95&zoom=2`.
+- **Next:** owner feedback on the form; then swap v2 into `ControllerStage.tsx` (camera y differs: v2 looks lower) and retire v1 + `/lab/colour`'s use of it; the core/board is still only lightly designed.
+
+Weak points of v1 (what v2 set out to fix): the silhouette is a flat extrusion (no sculpted grips or shoulder curvature); the sticks, d-pad and buttons are primitives; the core is a plate with random lines rather than a designed board; there is no surface detail (panel lines, texture, screws, ports, LEDs); the bottom shell is the same outline as the top.
 
 ## History
 
