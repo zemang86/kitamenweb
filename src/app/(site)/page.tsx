@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { HomeHero } from "@/components/home/HomeHero";
+import { ControlRoomHero } from "@/components/hero/ControlRoomHero";
 import { HeadingTitle } from "@/components/HeadingTitle";
 import { Button } from "@/components/Button";
 import { ProjectCard } from "@/components/ProjectCard";
@@ -88,7 +88,7 @@ const reading = [
 export default function Home() {
   return (
     <>
-      <HomeHero rentalsHref={servicesHub.rentalsHref} />
+      <ControlRoomHero rentalsHref={servicesHub.rentalsHref} />
 
       {/* Clients */}
       <section

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Poppins, Kanit } from "next/font/google";
+import { JetBrains_Mono, Poppins, Archivo } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -18,10 +18,12 @@ const poppins = Poppins({
   weight: ["300", "400", "500", "600"],
 });
 
-const kanit = Kanit({
-  variable: "--font-kanit",
+// Display face: Archivo variable with the width axis (expanded, 125%) — matches the wide wordmark.
+const archivo = Archivo({
+  variable: "--font-display",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  weight: "variable",
+  axes: ["wdth"],
 });
 
 export const metadata: Metadata = {
@@ -50,6 +52,14 @@ export const metadata: Metadata = {
     apple: "/logo/android-chrome-192x192.png",
   },
 };
+
+// Decides BEFORE first paint whether to play the boot sequence (first page of the session,
+// full-capable devices only). Mirrors the LITE rules in src/lib/experience.ts. 2.5 s failsafe.
+const bootScript = `try{var d=document.documentElement,q=location.search,c=navigator.connection;
+if(!sessionStorage.getItem('km-boot')&&!/[?&]lite=1/.test(q)&&localStorage.getItem('km-mode')!=='lite'
+&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(c&&(c.saveData||/2g|^3g/.test(c.effectiveType||'')))
+&&!(navigator.deviceMemory&&navigator.deviceMemory<4)){d.setAttribute('data-boot','');sessionStorage.setItem('km-boot','1');
+setTimeout(function(){d.removeAttribute('data-boot')},2500)}}catch(e){}`;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -102,9 +112,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jetbrainsMono.variable} ${poppins.variable} ${kanit.variable} antialiased`}
+      className={`${jetbrainsMono.variable} ${poppins.variable} ${archivo.variable} antialiased`}
+      suppressHydrationWarning
     >
-      <body className="bg-black text-white">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+      </head>
+      <body className="bg-[#0a0a0b] text-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

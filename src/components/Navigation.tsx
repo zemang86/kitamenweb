@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
+import { LiteToggle } from "@/components/experience/LiteToggle";
 
 export function Navigation() {
   const [scrolled, setScrolled] = useState(false);
@@ -71,6 +72,7 @@ export function Navigation() {
               </Link>
             ),
           )}
+          <LiteToggle />
           <a
             href={site.talkToUs}
             target="_blank"
@@ -87,7 +89,7 @@ export function Navigation() {
             href={site.talkToUs}
             target="_blank"
             rel="noreferrer"
-            className="text-h6sm rounded-full bg-accent-strong px-4 py-2 text-white"
+            className="text-h6sm whitespace-nowrap rounded-full bg-accent-strong px-4 py-2 text-white"
           >
             Talk To Us
           </a>
@@ -151,6 +153,7 @@ export function Navigation() {
             >
               Talk To Us
             </a>
+            <LiteToggle className="w-fit" />
             <div className="mt-2 flex gap-5">
               {site.social.map((s) => (
                 <a

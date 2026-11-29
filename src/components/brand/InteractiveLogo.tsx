@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { animate, createScope, createTimeline, spring, stagger, utils, type FunctionValue, type Scope } from "animejs";
+import { animate, createScope, createTimeline, spring, stagger, steps, utils, type FunctionValue, type Scope } from "animejs";
 import { createDrawable } from "animejs/svg";
 import { LOGO_PARTS, LOGO_VIEWBOX } from "@/components/brand/logo-paths";
 
@@ -66,7 +66,7 @@ export function InteractiveLogo({ className, explodeOnHover = true, intro = true
             {
               x: perPart((i) => [i % 2 ? 14 : -14, 0]),
               duration: 360,
-              ease: "steps(5)",
+              ease: steps(5),
             },
             700,
           );
@@ -99,9 +99,9 @@ export function InteractiveLogo({ className, explodeOnHover = true, intro = true
       const glitch = () => {
         if (exploded) return;
         createTimeline()
-          .add(parts, { x: () => utils.random(-9, 9), duration: 70, ease: "steps(2)", delay: stagger(6) })
-          .add(parts, { x: () => utils.random(-4, 4), skewX: () => utils.random(-12, 12), duration: 60, ease: "steps(2)" })
-          .add(parts, { x: 0, skewX: 0, duration: 120, ease: "steps(3)" });
+          .add(parts, { x: () => utils.random(-9, 9), duration: 70, ease: steps(2), delay: stagger(6) })
+          .add(parts, { x: () => utils.random(-4, 4), skewX: () => utils.random(-12, 12), duration: 60, ease: steps(2) })
+          .add(parts, { x: 0, skewX: 0, duration: 120, ease: steps(3) });
       };
 
       // Tilt toward the pointer (whole mark, cheap).
