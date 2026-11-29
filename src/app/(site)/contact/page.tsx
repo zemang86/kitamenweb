@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { HeadingTitle } from "@/components/HeadingTitle";
 import { FadeIn } from "@/components/home2/FadeIn";
 import { CopyEmail } from "@/components/contact/CopyEmail";
@@ -8,17 +9,11 @@ import { site } from "@/lib/site";
 const contactDescription =
   "Get in touch with KITAMEN. Engineer the next reality for your brand or event.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Contact",
   description: contactDescription,
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    title: "Contact — KITAMEN",
-    description: contactDescription,
-    url: "/contact",
-  },
-  twitter: { title: "Contact — KITAMEN", description: contactDescription },
-};
+  path: "/contact",
+});
 
 const whatsappNumber = "+60 12-284 7011";
 

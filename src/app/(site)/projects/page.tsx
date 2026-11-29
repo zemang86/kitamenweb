@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { HeadingTitle } from "@/components/HeadingTitle";
 import { ProjectCard } from "@/components/ProjectCard";
 import { CTASection } from "@/components/CTASection";
@@ -8,17 +9,11 @@ import { works } from "@/lib/works";
 const worksDescription =
   "Featured esports campaigns and activations by KITAMEN. Built by leaders, trusted by giants.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Works",
   description: worksDescription,
-  alternates: { canonical: "/projects" },
-  openGraph: {
-    title: "Works — KITAMEN",
-    description: worksDescription,
-    url: "/projects",
-  },
-  twitter: { title: "Works — KITAMEN", description: worksDescription },
-};
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (

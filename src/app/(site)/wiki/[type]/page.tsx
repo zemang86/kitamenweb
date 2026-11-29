@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { CTASection } from "@/components/CTASection";
 import { FadeIn } from "@/components/home2/FadeIn";
@@ -28,17 +29,11 @@ export async function generateMetadata({
   if (!config) return { title: "Wiki" };
 
   const title = `Malaysia Esports ${config.plural}`;
-  return {
+  return pageMeta({
     title,
     description: config.blurb,
-    alternates: { canonical: `/wiki/${config.key}` },
-    openGraph: {
-      type: "website",
-      title: `${title} — KITAMEN`,
-      description: config.blurb,
-      url: `/wiki/${config.key}`,
-    },
-  };
+    path: `/wiki/${config.key}`,
+  });
 }
 
 export default async function WikiTypeIndex({

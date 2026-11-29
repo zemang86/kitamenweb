@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { Metadata } from "next";
 import { Hero } from "@/components/Hero";
 import { HeadingTitle } from "@/components/HeadingTitle";
 import { Button } from "@/components/Button";
@@ -14,6 +15,10 @@ const aboutImages = [
   "https://framerusercontent.com/images/ZMV2sMmF0FMoZArg7GegLWpHI0I.jpg",
   "https://framerusercontent.com/images/EJMgzshMWaZFGRSJc4jXZjA5ZkU.png",
 ];
+
+// Root layout no longer sets a canonical (it leaked "/" onto every page that
+// forgot its own); the homepage declares it here. OG/Twitter come from the root.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (

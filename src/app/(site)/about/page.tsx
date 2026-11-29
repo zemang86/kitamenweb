@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { HeadingTitle } from "@/components/HeadingTitle";
 import { CTASection } from "@/components/CTASection";
 import { FadeIn } from "@/components/home2/FadeIn";
@@ -8,17 +9,11 @@ import { team } from "@/lib/site";
 const aboutDescription =
   "Since 2015, KITAMEN has produced 220+ national esports events and distributed over RM1 million in prize pools. Gamers first, founders second.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "About",
   description: aboutDescription,
-  alternates: { canonical: "/about" },
-  openGraph: {
-    title: "About — KITAMEN",
-    description: aboutDescription,
-    url: "/about",
-  },
-  twitter: { title: "About — KITAMEN", description: aboutDescription },
-};
+  path: "/about",
+});
 
 const stats = [
   { value: "220+", label: "National events produced" },

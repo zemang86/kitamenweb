@@ -1,10 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { CTASection } from "@/components/CTASection";
 import { FadeIn } from "@/components/home2/FadeIn";
 import { EntityCard } from "@/components/wiki/EntityCard";
 import { WikiSearch } from "@/components/wiki/WikiSearch";
-import { site } from "@/lib/site";
 import {
   WIKI_TYPES,
   listEntities,
@@ -16,17 +16,11 @@ const title = "Malaysia Esports Wiki";
 const description =
   "KITAMEN's knowledge base on Malaysian esports — games, teams, players, tournaments and terminology, structured for quick answers.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title,
   description,
-  alternates: { canonical: "/wiki" },
-  openGraph: {
-    type: "website",
-    title: `${title} — KITAMEN`,
-    description,
-    url: "/wiki",
-  },
-};
+  path: "/wiki",
+});
 
 export default async function WikiHome() {
   const sections = await Promise.all(

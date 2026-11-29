@@ -31,9 +31,6 @@ export const metadata: Metadata = {
     template: "%s — KITAMEN",
   },
   description: site.description,
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     siteName: site.name,

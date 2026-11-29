@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { CTASection } from "@/components/CTASection";
 import { Infobox } from "@/components/wiki/Infobox";
@@ -31,18 +32,13 @@ export async function generateMetadata({
 
   const { meta } = mod;
   const url = `/wiki/${config.key}/${slug}`;
-  return {
+  return pageMeta({
     title: meta.title,
     description: meta.summary,
-    alternates: { canonical: url },
-    openGraph: {
-      type: "article",
-      title: `${meta.title} — KITAMEN Wiki`,
-      description: meta.summary,
-      url,
-      images: meta.hero ? [{ url: meta.hero, alt: meta.title }] : undefined,
-    },
-  };
+    path: url,
+    image: meta.hero,
+    type: "article",
+  });
 }
 
 export default async function WikiEntity({

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { CTASection } from "@/components/CTASection";
 import { FadeIn } from "@/components/home2/FadeIn";
@@ -34,24 +35,13 @@ export async function generateMetadata({
     workSummary(work.content) || `${work.category} · ${work.client} · ${work.year}`;
   const url = `/projects/${work.slug}`;
 
-  return {
+  return pageMeta({
     title: work.title,
     description,
-    alternates: { canonical: url },
-    openGraph: {
-      type: "article",
-      title: `${work.title} — KITAMEN`,
-      description,
-      url,
-      images: [{ url: work.mainImage, alt: work.title }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${work.title} — KITAMEN`,
-      description,
-      images: [work.mainImage],
-    },
-  };
+    path: url,
+    image: work.mainImage,
+    type: "article",
+  });
 }
 
 export default async function ProjectDetailPage({
