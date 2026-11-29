@@ -1,15 +1,17 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { createTimeline, cubicBezier, stagger, utils, type FunctionValue } from "animejs";
+import { createTimeline, cubicBezier, stagger, steps, utils, type FunctionValue } from "animejs";
 import { createDrawable } from "animejs/svg";
 import { LOGO_PARTS, LOGO_VIEWBOX } from "@/components/brand/logo-paths";
 
 // Boot sequence (DIRECTION.md §3 row 0). Rendered on the server but hidden unless the inline
 // head script set html[data-boot] before first paint. The page (and its H1) is painted underneath;
-// this plays ≈800 ms: logo outlines draw on, fill, then the strips wipe out sideways.
+// this plays ≈2.4 s: logo outlines draw on, accents glitch in, fill, a short hold, then the
+// strips wipe out sideways. (Owner: the first ~0.9 s cut felt too fast.)
 const STRIPS = 8;
 const sideways: FunctionValue = (_t, i = 0) => (i % 2 ? "104%" : "-104%");
+const accentIn: FunctionValue = (_t, i = 0) => [i % 2 ? 16 : -16, 0];
 
 export function BootOverlay() {
   const root = useRef<HTMLDivElement>(null);
@@ -22,19 +24,21 @@ export function BootOverlay() {
     const strips = el.querySelectorAll<HTMLElement>(".boot-strip");
     utils.set(parts, { fillOpacity: 0 });
 
+    const accents = el.querySelectorAll<SVGPathElement>("path[data-accent='true']");
     const tl = createTimeline({ onComplete: () => html.removeAttribute("data-boot") })
-      .add(createDrawable(parts), { draw: ["0 0", "0 1"], duration: 380, delay: stagger(18), ease: "inOutCubic" }, 0)
-      .add(parts, { fillOpacity: [0, 1], duration: 140, ease: "outQuad" }, 360)
-      .add(el.querySelector(".boot-logo")!, { opacity: [1, 0], duration: 90 }, 560)
+      .add(createDrawable(parts), { draw: ["0 0", "0 1"], duration: 950, delay: stagger(45), ease: "inOutCubic" }, 0)
+      .add(accents, { x: accentIn, duration: 420, ease: steps(5) }, 700)
+      .add(parts, { fillOpacity: [0, 1], duration: 380, delay: stagger(20), ease: "outQuad" }, 1100)
+      .add(el.querySelector(".boot-logo")!, { opacity: [1, 0], scale: [1, 1.04], duration: 220, ease: "inQuad" }, 1750)
       .add(
         strips,
         {
           x: sideways,
-          duration: 260,
-          delay: () => utils.random(0, 110),
+          duration: 520,
+          delay: () => utils.random(0, 180),
           ease: cubicBezier(0.7, 0, 0.3, 1),
         },
-        560,
+        1800,
       );
     return () => {
       tl.revert();
@@ -59,6 +63,7 @@ export function BootOverlay() {
             fill={p.accent ? "#FF007F" : "#f4f4f5"}
             stroke={p.accent ? "#FF007F" : "#f4f4f5"}
             strokeWidth={0.6}
+            data-accent={p.accent}
           />
         ))}
       </svg>

@@ -54,12 +54,12 @@ export const metadata: Metadata = {
 };
 
 // Decides BEFORE first paint whether to play the boot sequence (first page of the session,
-// full-capable devices only). Mirrors the LITE rules in src/lib/experience.ts. 2.5 s failsafe.
+// full-capable devices only). Mirrors the LITE rules in src/lib/experience.ts. 4.5 s failsafe.
 const bootScript = `try{var d=document.documentElement,q=location.search,c=navigator.connection;
 if(!sessionStorage.getItem('km-boot')&&!/[?&]lite=1/.test(q)&&localStorage.getItem('km-mode')!=='lite'
 &&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(c&&(c.saveData||/2g|^3g/.test(c.effectiveType||'')))
 &&!(navigator.deviceMemory&&navigator.deviceMemory<4)){d.setAttribute('data-boot','');sessionStorage.setItem('km-boot','1');
-setTimeout(function(){d.removeAttribute('data-boot')},2500)}}catch(e){}`;
+setTimeout(function(){d.removeAttribute('data-boot')},4500)}}catch(e){}`;
 
 const jsonLd = {
   "@context": "https://schema.org",

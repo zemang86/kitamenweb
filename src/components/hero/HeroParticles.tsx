@@ -33,7 +33,7 @@ export function HeroParticles() {
       window.addEventListener("scroll", onScroll, { passive: true });
       onScroll();
 
-      const bootDelay = document.documentElement.hasAttribute("data-boot") ? 650 : 120;
+      const bootDelay = document.documentElement.hasAttribute("data-boot") ? 1750 : 120;
       const anim = animate(intro, { v: [1, 0], duration: 2200, delay: bootDelay, ease: "outExpo", onUpdate: apply });
       canvas.classList.add("is-live");
 
