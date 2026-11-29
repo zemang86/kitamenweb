@@ -1,7 +1,16 @@
 export const site = {
   name: "KITAMEN",
   url: "https://home.kitamen.my",
-  email: "Hello@kitamen.my",
+  email: "hello@kitamen.my",
+  phone: "+60122847011",
+  foundingDate: "2015",
+  address: {
+    street: "7A, Jalan Kristal K7/K, Seksyen 7",
+    locality: "Shah Alam",
+    postalCode: "40000",
+    region: "Selangor",
+    country: "MY",
+  },
   tagline: "Boutique Esports Agency",
   description:
     "KITAMEN is a boutique esports agency in Malaysia designing structured esports experiences through PlayPod (console & sim setups), PlaySuite (fully managed tournaments), and PlayLab (bespoke co-creations). Trusted by brands, agencies, and institutions seeking precision in play.",

@@ -71,7 +71,7 @@ export default function ContactPage() {
               to hear it.
             </p>
             <p className="text-h6sm mt-6 text-zinc-500">
-              Based in Malaysia · We usually reply within 24 hours
+              Based in {site.address.locality}, {site.address.region} · We usually reply within 24 hours
             </p>
           </FadeIn>
 

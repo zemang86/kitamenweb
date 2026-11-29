@@ -84,9 +84,10 @@ export function Footer() {
           <p className="text-body-sm text-zinc-500">
             © {new Date().getFullYear()} KITAMEN. All rights reserved.
           </p>
-          <p className="text-body-sm text-zinc-500">
-            Boutique esports agency based in Malaysia.
-          </p>
+          <address className="text-body-sm not-italic text-zinc-500">
+            {site.address.street}, {site.address.postalCode}{" "}
+            {site.address.locality}, {site.address.region}
+          </address>
         </div>
       </div>
     </footer>
