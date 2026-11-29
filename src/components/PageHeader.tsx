@@ -36,7 +36,8 @@ export function PageHeader({
             <span className="max-sm:hidden">
               KITAMEN <span aria-hidden="true">/</span>
             </span>
-            <span className="text-zinc-300">{path}</span>
+            {/* links in the rail get a 36px tap height without moving the text */}
+            <span className="-my-2.5 truncate py-2.5 text-zinc-300 [&_a]:-my-2.5 [&_a]:inline-block [&_a]:py-2.5">{path}</span>
           </p>
           {meta ? <p className="shrink-0">{meta}</p> : null}
         </div>

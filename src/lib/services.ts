@@ -507,6 +507,15 @@ export const servicesHub = {
   rentalsHref: `${KB}/2026/10/10/game-console-rental-malaysia-2026/`,
 };
 
+/** How each service reads in the site's own frame: the part of the homepage controller it maps to,
+ *  and a short name for rails and breadcrumbs. UI labels, not claims. */
+export const serviceFrame: Record<string, { part: string; short: string }> = {
+  "esports-tournament-organiser": { part: "Sticks & buttons", short: "Tournaments" },
+  "esports-brand-activations": { part: "Grips", short: "Activations" },
+  "esports-broadcast-production": { part: "Triggers", short: "Broadcast" },
+  "event-gaming-setups": { part: "The core", short: "Gaming setups" },
+};
+
 export function getService(slug: string): ServiceDef | undefined {
   return services.find((s) => s.slug === slug);
 }

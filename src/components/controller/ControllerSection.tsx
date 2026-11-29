@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getService, servicesHub } from "@/lib/services";
+import { getService, serviceFrame, servicesHub } from "@/lib/services";
 import { ControllerStage } from "@/components/controller/ControllerStage";
 import { Eyebrow } from "@/components/Eyebrow";
 
@@ -14,22 +14,18 @@ import { Eyebrow } from "@/components/Eyebrow";
 // The layout switch is CSS (globals.css, "Controller deconstruct").
 const steps = [
   {
-    part: "Triggers",
     slug: "esports-broadcast-production",
     line: "Cameras, observers, casting and the stream.",
   },
   {
-    part: "Grips",
     slug: "esports-brand-activations",
     line: "How the crowd gets hold of your brand.",
   },
   {
-    part: "Sticks & buttons",
     slug: "esports-tournament-organiser",
     line: "Rules, referees, brackets and match control.",
   },
   {
-    part: "The core",
     slug: "event-gaming-setups",
     line: "PS5s, sim rigs and VR, set up and staffed.",
   },
@@ -77,7 +73,7 @@ export function ControllerSection() {
                     </span>
                     <span>
                       <span className="text-label block text-zinc-500">
-                        {s.part}
+                        {serviceFrame[s.slug].part}
                       </span>
                       <span className="display mt-1 block text-[clamp(15px,1.3vw,19px)] text-white group-hover:text-accent">
                         {svc.name}

@@ -1,13 +1,14 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
-import { getWork } from "@/lib/works";
-import { services, getService } from "@/lib/services";
+import { services, getService, serviceFrame } from "@/lib/services";
+import { matchCards } from "@/lib/match-cards";
 import { serviceImages } from "@/lib/service-images";
 import { EnquiryCTA } from "@/components/EnquiryCTA";
+import { PageHeader } from "@/components/PageHeader";
+import { Photo } from "@/components/proof/MatchCards";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -43,7 +44,8 @@ export default async function ServicePage({
 
   const url = `${site.url}/services/${s.slug}`;
   const images = serviceImages[s.slug];
-  const cases = s.caseStudies.map((c) => ({ ...c, work: getWork(c.slug) })).filter((c) => c.work);
+  // the cards use the match-card facts (the same as /projects); the note is this page's own copy
+  const cases = s.caseStudies.flatMap((c) => (matchCards[c.slug] ? [{ ...c, match: matchCards[c.slug] }] : []));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -83,168 +85,216 @@ export default async function ServicePage({
     ],
   };
 
+  const frame = serviceFrame[s.slug];
+  const h2 = "display text-[clamp(22px,2.2vw,32px)] leading-[1.04]";
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* Hero: visible at first paint (no fade) — answer-first */}
-      <section className="px-6 pb-16 pt-40 md:px-10 md:pt-48">
-        <div className="mx-auto max-w-[1100px]">
-          <nav aria-label="Breadcrumb" className="text-body-sm text-zinc-400">
-            <Link href="/" className="hover:text-white">Home</Link>
-            <span className="mx-2">/</span>
-            <Link href="/services" className="hover:text-white">Services</Link>
-          </nav>
-          <h1 className="text-h2 mt-6 text-white">{s.h1}</h1>
-          <p className="text-body-lg mt-6 max-w-[760px] text-zinc-200">{s.intro}</p>
-          {s.brand ? (
-            <p className="text-label mt-6 text-zinc-400">
-              Delivered as <span className="text-accent">{s.brand}</span>
-            </p>
-          ) : null}
-        </div>
-      </section>
+      {/* Header: answer-first, the H1 and the intro are in the first paint (no fade) */}
+      <PageHeader
+        path={
+          <>
+            <Link href="/services" className="hover:text-accent">
+              Services
+            </Link>{" "}
+            <span aria-hidden="true">/</span> {frame.short}
+          </>
+        }
+        title={s.h1}
+        lede={s.intro}
+        meta={
+          s.brand ? (
+            <>
+              <span className="max-sm:hidden">Delivered as </span>
+              <span className="text-accent">{s.brand}</span>
+            </>
+          ) : undefined
+        }
+      />
 
       {images ? (
-        <figure className="mx-auto max-w-[1100px] px-6 pb-16 md:px-10">
-          <Image
-            src={images.hero.src}
-            alt={images.hero.alt}
-            width={images.hero.width}
-            height={images.hero.height}
-            loading="eager"
-            sizes="(min-width: 1100px) 1100px, 100vw"
-            className="h-auto max-h-[620px] w-full shape-lg object-cover"
-          />
+        <figure className="px-6 md:px-10">
+          <div className="photo-develop shape-lg group relative mx-auto aspect-[4/3] max-w-[1600px] overflow-clip bg-zinc-900 sm:aspect-[16/9] lg:aspect-[21/9]">
+            <Photo src={images.hero.src} alt={images.hero.alt} sizes="(max-width: 1600px) 100vw, 1600px" first scrim={false} />
+          </div>
           {images.hero.caption ? (
-            <figcaption className="text-body-sm mt-3 text-zinc-400">{images.hero.caption}</figcaption>
+            <figcaption className="text-label-xs mx-auto mt-3 max-w-[1600px] text-zinc-500">{images.hero.caption}</figcaption>
           ) : null}
         </figure>
       ) : null}
 
-      {/* Proof strip */}
-      {s.proof.length ? (
-        <section className="border-y border-zinc-800 px-6 py-12 md:px-10">
-          <dl className="mx-auto grid max-w-[1100px] grid-cols-1 gap-8 sm:grid-cols-3">
-            {s.proof.map((p) => (
-              <div key={p.label}>
-                <dt className="text-body-sm order-2 text-zinc-400">{p.label}</dt>
-                <dd className="text-h3 mt-1 text-white">{p.value}</dd>
-                <dd className="text-body-sm mt-1 text-zinc-500">{p.context}</dd>
+      {/* Light band: the proof as score tiles, then who it is for and what is included */}
+      <section aria-label="At a glance" data-ground="light" className="mt-12 px-6 py-12 md:mt-16 md:px-10 md:py-20">
+        <div className="mx-auto max-w-[1600px]">
+          {s.proof.length ? (
+            <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {s.proof.map((p) => (
+                <div key={p.label} className="hud-panel flex flex-col border border-line bg-panel py-4 pl-[22px] pr-4 shadow-[inset_6px_0_0_var(--color-accent)]">
+                  <dt className="text-label text-ink-mute">{p.label}</dt>
+                  <dd className="display mt-2 text-[clamp(26px,3vw,44px)] leading-none text-ink">{p.value}</dd>
+                  <dd className="text-body-sm mt-2 text-ink-faint">{p.context}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+
+          <div className="mt-12 grid gap-12 md:mt-16 lg:grid-cols-12">
+            <section className="lg:col-span-4">
+              <h2 className={`${h2} text-ink`}>Who it&rsquo;s for</h2>
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {s.audiences.map((a) => (
+                  <li key={a} className="text-body-sm shape-sm border border-line-strong px-3.5 py-2 text-ink">
+                    {a}
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <section className="lg:col-span-8">
+              <h2 className={`${h2} text-ink`}>What&rsquo;s included</h2>
+              <ul className="mt-6 grid grid-cols-1 border-t border-line md:grid-cols-2 md:gap-x-10">
+                {s.included.map((item) => (
+                  <li key={item} className="text-body flex gap-3 border-b border-line py-3 text-ink-soft">
+                    <span aria-hidden="true" className="text-accent-ink">+</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      {/* Dark: how it works as a run sheet (the ops-log panel), then the photos */}
+      <section aria-labelledby="how-it-works" className="px-6 py-12 md:px-10 md:py-20">
+        <div className="mx-auto grid max-w-[1600px] gap-8 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <h2 id="how-it-works" className={`${h2} text-white lg:sticky lg:top-28`}>
+              How it works
+            </h2>
+          </div>
+          <div className="lg:col-span-8">
+            <div className="hud-panel border border-zinc-800 bg-zinc-950">
+              <p className="text-label-xs flex items-center justify-between gap-4 border-b border-zinc-800 px-5 py-3 text-zinc-400">
+                <span className="flex items-center gap-2">
+                  <span aria-hidden="true" className="size-1.5 bg-accent" />
+                  Run sheet{s.brand ? ` · ${s.brand}` : ""}
+                </span>
+                <span>{s.process.length} steps</span>
+              </p>
+              <ol className="divide-y divide-zinc-900">
+                {s.process.map((step, i) => (
+                  <li key={step.title} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3 px-5 py-5 md:grid-cols-[3.5rem_minmax(0,1fr)] md:py-6">
+                    <span className="text-data pt-0.5 text-accent">{String(i + 1).padStart(2, "0")}</span>
+                    <div>
+                      <h3 className="display text-[clamp(15px,1.25vw,18px)] leading-[1.15] text-white">{step.title}</h3>
+                      <p className="text-body-sm mt-2 text-zinc-400">{step.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            {images?.gallery.length ? (
+              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-8 md:gap-5">
+                {images.gallery.map((img) => (
+                  <figure key={img.src}>
+                    <div className="photo-develop shape-lg group relative aspect-[3/2] overflow-clip bg-zinc-900">
+                      <Photo src={img.src} alt={img.alt} sizes="(max-width: 640px) 100vw, (max-width: 1600px) 33vw, 520px" scrim={false} />
+                    </div>
+                    {img.caption ? <figcaption className="text-label-xs mt-3 text-zinc-500">{img.caption}</figcaption> : null}
+                  </figure>
+                ))}
               </div>
-            ))}
-          </dl>
-        </section>
-      ) : null}
+            ) : null}
+          </div>
+        </div>
+      </section>
 
-      <div className="mx-auto max-w-[1100px] px-6 md:px-10">
-        <section className="py-20">
-          <h2 className="text-h3 text-white">Who it&rsquo;s for</h2>
-          <ul className="mt-6 flex flex-wrap gap-3">
-            {s.audiences.map((a) => (
-              <li key={a} className="text-body-sm shape-sm border border-zinc-700 px-4 py-2 text-zinc-200">
-                {a}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="border-t border-zinc-800 py-20">
-          <h2 className="text-h3 text-white">What&rsquo;s included</h2>
-          <ul className="mt-8 grid grid-cols-1 gap-x-12 gap-y-4 md:grid-cols-2">
-            {s.included.map((item) => (
-              <li key={item} className="text-body flex gap-3 text-zinc-200">
-                <span aria-hidden="true" className="text-accent">+</span>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {images?.gallery.length ? (
-          <section className="grid grid-cols-1 gap-6 border-t border-zinc-800 py-20 md:grid-cols-2">
-            {images.gallery.map((img) => (
-              <figure key={img.src}>
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  width={img.width}
-                  height={img.height}
-                  sizes="(min-width: 768px) 520px, 100vw"
-                  className="aspect-[3/2] h-auto w-full shape-lg object-cover"
-                />
-                {img.caption ? (
-                  <figcaption className="text-body-sm mt-3 text-zinc-400">{img.caption}</figcaption>
-                ) : null}
-              </figure>
-            ))}
-          </section>
-        ) : null}
-
-        <section className="border-t border-zinc-800 py-20">
-          <h2 className="text-h3 text-white">How it works</h2>
-          <ol className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
-            {s.process.map((step, i) => (
-              <li key={step.title} className="shape-lg border border-zinc-800 p-6">
-                <p className="text-label text-accent">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="text-h5 mt-3 text-white">{step.title}</h3>
-                <p className="text-body mt-3 text-zinc-300">{step.body}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        {cases.length ? (
-          <section className="border-t border-zinc-800 py-20">
-            <h2 className="text-h3 text-white">Recent work</h2>
-            <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-              {cases.map(({ slug: cs, note, work }) => (
+      {/* Light: recent work as match cards, each with why it is relevant here */}
+      {cases.length ? (
+        <section aria-labelledby="recent-work" data-ground="light" className="px-6 py-12 md:px-10 md:py-20">
+          <div className="mx-auto grid max-w-[1600px] gap-6 lg:grid-cols-12 lg:gap-16">
+            <h2 id="recent-work" className={`${h2} text-ink lg:col-span-4`}>
+              Recent work
+            </h2>
+            {/* two or three cases per service: columns to match, so no slot is left empty */}
+            <ul className={`grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:col-span-8 ${cases.length === 3 ? "xl:grid-cols-3" : ""}`}>
+              {cases.map(({ slug: cs, note, match }) => (
                 <li key={cs}>
                   <Link
                     href={`/projects/${cs}`}
-                    className="block shape-lg border border-zinc-800 p-6 transition-colors hover:border-accent"
+                    data-ground="dark"
+                    className="shape-lg group grid h-full grid-cols-[104px_minmax(0,1fr)] overflow-hidden border border-zinc-800 bg-zinc-950 transition-colors hover:border-zinc-600 focus-visible:border-accent focus-visible:outline-none sm:flex sm:flex-col"
                   >
-                    <p className="text-label text-zinc-400">
-                      {work!.client} · {work!.year}
-                    </p>
-                    <h3 className="text-h5 mt-2 text-white">{work!.title}</h3>
-                    <p className="text-body mt-3 text-zinc-300">{note}</p>
+                    <div className="relative overflow-hidden sm:aspect-[16/10]">
+                      <Photo src={match.photo} alt={match.alt} sizes="(max-width: 640px) 104px, (max-width: 1024px) 50vw, 33vw" />
+                    </div>
+                    <div className="flex flex-1 flex-col p-4 sm:p-6">
+                      <p className="text-label-sm text-zinc-500">
+                        {match.client} · {match.years}
+                      </p>
+                      <h3 className="display mt-2 text-[clamp(16px,1.5vw,22px)] leading-[1.06] text-white">{match.event}</h3>
+                      <p className="text-body-sm mt-3 text-zinc-300">{note}</p>
+                      <p className="text-label-sm mt-auto flex items-center gap-2 pt-5 text-white max-sm:hidden">
+                        View the case
+                        <span aria-hidden="true" className="text-accent transition-transform duration-300 group-hover:translate-x-1">
+                          →
+                        </span>
+                      </p>
+                    </div>
                   </Link>
                 </li>
               ))}
             </ul>
-          </section>
-        ) : null}
-
-        <section className="border-t border-zinc-800 py-20">
-          <h2 className="text-h3 text-white">Frequently asked questions</h2>
-          <div className="mt-8 divide-y divide-zinc-800 border-y border-zinc-800">
-            {s.faqs.map((f) => (
-              <details key={f.q} className="group py-6">
-                <summary className="text-h5 cursor-pointer list-none text-white marker:hidden">
-                  {f.q}
-                </summary>
-                <p className="text-body mt-4 text-zinc-300">{f.a}</p>
-              </details>
-            ))}
           </div>
         </section>
+      ) : null}
 
-        {s.reading.length ? (
-          <section className="border-t border-zinc-800 py-20">
-            <h2 className="text-h3 text-white">Further reading on the KITAMEN Knowledge Hub</h2>
-            <ul className="mt-6 space-y-3">
-              {s.reading.map((r) => (
-                <li key={r.href}>
-                  <a href={r.href} className="text-body text-zinc-200 underline decoration-zinc-600 underline-offset-4 hover:text-white">
-                    {r.title}
-                  </a>
-                </li>
+      {/* Dark: questions (FAQPage schema reads these exact strings), then further reading */}
+      <section aria-labelledby="faq" className="px-6 py-12 md:px-10 md:py-20">
+        <div className="mx-auto grid max-w-[1600px] gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-7">
+            <h2 id="faq" className={`${h2} text-white`}>
+              Frequently asked questions
+            </h2>
+            <div className="mt-6 divide-y divide-zinc-800 border-y border-zinc-800 md:mt-8">
+              {s.faqs.map((f) => (
+                <details key={f.q} className="group">
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-white marker:hidden hover:text-accent md:py-6 [&::-webkit-details-marker]:hidden">
+                    <span className="display text-[clamp(15px,1.25vw,18px)] leading-[1.25]">{f.q}</span>
+                    <span aria-hidden="true" className="text-h4 -mt-1 leading-none text-accent transition-transform duration-300 group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <p className="text-body -mt-1 max-w-[680px] pb-6 text-zinc-300">{f.a}</p>
+                </details>
               ))}
-            </ul>
-          </section>
-        ) : null}
-      </div>
+            </div>
+          </div>
+
+          {s.reading.length ? (
+            <section aria-labelledby="further-reading" className="lg:col-span-5">
+              <h2 id="further-reading" className={`${h2} text-white`}>
+                Further reading on the KITAMEN Knowledge Hub
+              </h2>
+              <ul className="mt-6 divide-y divide-zinc-800 border-y border-zinc-800 md:mt-8">
+                {s.reading.map((r) => (
+                  <li key={r.href}>
+                    <a href={r.href} className="text-body flex items-center justify-between gap-6 py-4 text-zinc-200 hover:text-white">
+                      {r.title}
+                      <span aria-hidden="true" className="text-accent">
+                        →
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+        </div>
+      </section>
 
       <EnquiryCTA service={s.slug} page={`/services/${s.slug}`} whatsappText={s.whatsappText} sticky />
     </>
