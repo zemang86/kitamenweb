@@ -212,17 +212,25 @@ export function AnatomyStage({ children }: { children: React.ReactNode }) {
       });
       pins.forEach((p) => p.toggleAttribute("data-on", Number(p.dataset.n) === i));
     };
+    const clear = () => {
+      delete list.dataset.tabs;
+      list.removeAttribute("role");
+      list.removeAttribute("aria-label");
+      items.forEach((li) => ["role", "tabindex", "aria-pressed", "data-on"].forEach((a) => li.removeAttribute(a)));
+    };
     const apply = () => {
       if (mq.matches) {
         list.dataset.tabs = "";
+        // the tiles become buttons, and a list may only hold list items: it is a group while they are
+        list.setAttribute("role", "group");
+        list.setAttribute("aria-label", "Layers of an event");
         items.forEach((li) => {
           li.setAttribute("role", "button");
           li.tabIndex = 0;
         });
         pick(picked);
       } else {
-        delete list.dataset.tabs;
-        items.forEach((li) => ["role", "tabindex", "aria-pressed", "data-on"].forEach((a) => li.removeAttribute(a)));
+        clear();
         pins.forEach((p) => p.removeAttribute("data-on"));
       }
     };
@@ -249,8 +257,7 @@ export function AnatomyStage({ children }: { children: React.ReactNode }) {
       list.removeEventListener("keydown", onList);
       svg.removeEventListener("click", onPin);
       mq.removeEventListener("change", apply);
-      delete list.dataset.tabs;
-      items.forEach((li) => ["role", "tabindex", "aria-pressed", "data-on"].forEach((a) => li.removeAttribute(a)));
+      clear();
     };
   }, []);
 

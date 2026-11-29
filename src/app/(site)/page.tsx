@@ -42,8 +42,11 @@ export default function Home() {
 
       <ControllerSection />
       <EventAnatomy />
-      {/* One light band, one stinger: the numbers, then the work behind them */}
-      <div data-ground="light" data-stinger="03 Selected work">
+      {/* One light band, one stinger: the numbers, then the work behind them.
+          data-next-at: its NEXT bar waits until this band is nearly on screen. The anatomy before it
+          is about one screen tall with its legend at the bottom, so at the default the bar sat on
+          top of the legend for as long as the diagram was in view (on phones: over the tiles). */}
+      <div data-ground="light" data-stinger="03 Selected work" data-next-at="0.9">
         <StingerBand />
         <ScoreBugs />
         <SelectedWork />

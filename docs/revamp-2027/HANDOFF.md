@@ -74,6 +74,10 @@ Owner's brief: ergonomic form; a hollow body "like an actual case in a mould"; h
 
 Weak points of v1 (what v2 set out to fix): the silhouette is a flat extrusion (no sculpted grips or shoulder curvature); the sticks, d-pad and buttons are primitives; the core is a plate with random lines rather than a designed board; there is no surface detail (panel lines, texture, screws, ports, LEDs); the bottom shell is the same outline as the top.
 
+### Landing-page audit 2 (2026-11-30, after controller v2 and the mobile menu)
+
+Production build, Lighthouse mobile: accessibility 100, best practices 100, SEO 100, CLS 0, LCP 1.1 s; performance FX 90-97, lite 90-100 (noisy on the dev machine); FX blocking time 70-330 ms; FX page 977 KiB, lite 831 KiB. Three things were found and fixed: the anatomy legend's phone tiles were buttons inside an `<ol>` (now a `role="group"` while they are buttons); the NEXT bar for "03 Selected work" covered the anatomy legend (`data-next-at="0.9"` on that band); the nav logo link's tap height at 360px. Mobile menu: same `.nav-toggle` button as desktop, full-screen `.nav-sheet` (see `Navigation.tsx`). Still open: GA is the largest script (179 KiB), footer text links are 34px tall, nothing profiled on a real phone.
+
 ## History
 
 ## Where things stand

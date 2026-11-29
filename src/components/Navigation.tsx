@@ -76,7 +76,7 @@ export function Navigation() {
       <nav className="mx-auto flex max-w-[1600px] items-center justify-between px-6 py-5 md:px-10">
         <Link
           href="/"
-          className={`mr-3 flex min-w-0 items-center py-2 transition-opacity duration-500 ${heroTop ? "opacity-0" : "opacity-100"}`}
+          className={`mr-3 flex min-h-11 min-w-0 items-center transition-opacity duration-500 ${heroTop ? "opacity-0" : "opacity-100"}`}
           aria-label={site.name}
           onClick={() => setOpen(false)}
         >
