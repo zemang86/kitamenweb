@@ -40,7 +40,7 @@ function controllerShape() {
 
 /** Dark studio for reflections: a black room lit by three softbox strips (two white, one magenta).
  *  Gives the glossy shell crisp streak highlights instead of the flat grey of a bright room. */
-function studioEnvironment() {
+function studioEnvironment(second?: string) {
   const env = new THREE.Scene();
   env.background = new THREE.Color("#050506");
   const strip = (w: number, h: number, color: string, intensity: number, pos: [number, number, number], look: [number, number, number]) => {
@@ -55,6 +55,7 @@ function studioEnvironment() {
   strip(10, 0.8, "#ffffff", 2.6, [0, 7, 3], [0, 0, 0]); // overhead softbox: a narrow strip = a streak, not a wash
   strip(2, 8, "#ffffff", 2.2, [8, 1, 4], [0, 0, 0]); // right side strip
   strip(6, 1.2, "#ff007f", 3.5, [-7, -3, -2], [0, 0, 0]); // magenta kicker, low left behind
+  if (second) strip(6, 1.2, second, 3.2, [7, -3, -2], [0, 0, 0]); // second-colour kicker, low right behind
   return env;
 }
 
@@ -94,6 +95,19 @@ function logoMesh(material: THREE.Material, width: number) {
   return new THREE.Mesh(geo, material);
 }
 
+export type ControllerOptions = {
+  /** A second light colour opposite the magenta: rim light, backdrop glow and the core's circuit
+   *  traces. Used by the colour design sheets (/lab/colour); the homepage passes none. */
+  second?: string;
+  /** Camera zoom (1 = the homepage framing). */
+  zoom?: number;
+};
+
+const rgba = (hex: string, a: number) => {
+  const n = parseInt(hex.replace("#", ""), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+};
+
 export type ControllerHandle = {
   setProgress: (p: number) => void;
   dispose: () => void;
@@ -101,7 +115,9 @@ export type ControllerHandle = {
 
 export function createControllerScene(
   canvas: HTMLCanvasElement,
+  opts: ControllerOptions = {},
 ): ControllerHandle {
+  const second = opts.second;
   const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   const renderer = new THREE.WebGLRenderer({
     canvas,
@@ -116,7 +132,7 @@ export function createControllerScene(
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const envScene = studioEnvironment();
+  const envScene = studioEnvironment(second);
   const envTex = pmrem.fromScene(envScene, 0.02).texture;
   scene.environment = envTex;
 
@@ -130,18 +146,31 @@ export function createControllerScene(
   const rim = new THREE.PointLight(MAGENTA, 40, 20, 2);
   rim.position.set(-4, -2, -3);
   scene.add(key, back, rim);
+  const rim2 = second ? new THREE.PointLight(new THREE.Color(second), 55, 20, 2) : null;
+  if (rim2) {
+    rim2.position.set(4.5, -1.5, -3);
+    scene.add(rim2);
+  }
 
   // soft magenta glow behind the controller (a product-shot backdrop); swells as the core opens
   const glowTex = (() => {
     const c = document.createElement("canvas");
     c.width = c.height = 256;
     const g = c.getContext("2d")!;
-    const grad = g.createRadialGradient(128, 128, 0, 128, 128, 128);
-    grad.addColorStop(0, "rgba(255,0,127,0.55)");
-    grad.addColorStop(0.45, "rgba(255,0,127,0.14)");
-    grad.addColorStop(1, "rgba(255,0,127,0)");
-    g.fillStyle = grad;
-    g.fillRect(0, 0, 256, 256);
+    const blob = (cx: number, r: number, hex: string) => {
+      const grad = g.createRadialGradient(cx, 128, 0, cx, 128, r);
+      grad.addColorStop(0, rgba(hex, 0.55));
+      grad.addColorStop(0.45, rgba(hex, 0.14));
+      grad.addColorStop(1, rgba(hex, 0));
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 256, 256);
+    };
+    if (second) {
+      // two-tone: magenta pooled left, the second colour right
+      g.globalCompositeOperation = "lighter";
+      blob(92, 118, "#ff007f");
+      blob(168, 110, second);
+    } else blob(128, 128, "#ff007f");
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     return t;
@@ -200,9 +229,10 @@ export function createControllerScene(
     roughness: 0.6,
     metalness: 0.3,
   });
+  const traceColor = second ? new THREE.Color(second) : MAGENTA;
   const traceMat = new THREE.MeshStandardMaterial({
-    color: MAGENTA,
-    emissive: MAGENTA,
+    color: traceColor,
+    emissive: traceColor,
     emissiveIntensity: 0.2,
   });
 
@@ -392,7 +422,7 @@ export function createControllerScene(
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.position.z = w / h < 1 ? 21 : 17;
+    camera.position.z = (w / h < 1 ? 21 : 17) / (opts.zoom ?? 1);
     camera.updateProjectionMatrix();
     dirty = true;
   };
@@ -481,6 +511,7 @@ export function createControllerScene(
     traceMat.emissiveIntensity = 0.2 + coreK * 2.2;
     accentMat.emissiveIntensity = 0.35 + coreK * 0.6;
     rim.intensity = 40 + coreK * 60;
+    if (rim2) rim2.intensity = 55 + coreK * 60;
     glowMat.opacity = 0.45 + coreK * 0.45;
     edgeMat.opacity = window01(p, PHASES[0], PHASES[4]) * 0.55;
   };
