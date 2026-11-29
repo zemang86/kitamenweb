@@ -81,29 +81,40 @@ export function Navigation() {
           </a>
         </div>
 
-        {/* Mobile toggle */}
-        <button
-          type="button"
-          aria-label="Toggle menu"
-          className="-mr-2 flex h-11 w-11 flex-col items-center justify-center gap-1.5 md:hidden"
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span
-            className={`h-0.5 w-6 bg-white transition-transform ${
-              open ? "translate-y-2 rotate-45" : ""
-            }`}
-          />
-          <span
-            className={`h-0.5 w-6 bg-white transition-opacity ${
-              open ? "opacity-0" : ""
-            }`}
-          />
-          <span
-            className={`h-0.5 w-6 bg-white transition-transform ${
-              open ? "-translate-y-2 -rotate-45" : ""
-            }`}
-          />
-        </button>
+        {/* Mobile: compact CTA + menu toggle */}
+        <div className="flex items-center gap-3 md:hidden">
+          <a
+            href={site.talkToUs}
+            target="_blank"
+            rel="noreferrer"
+            className="text-h6sm rounded-full bg-accent-strong px-4 py-2 text-white"
+          >
+            Talk To Us
+          </a>
+          <button
+            type="button"
+            aria-label="Toggle menu"
+            aria-expanded={open}
+            className="-mr-2 flex h-11 w-11 flex-col items-center justify-center gap-1.5"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span
+              className={`h-0.5 w-6 bg-white transition-transform ${
+                open ? "translate-y-2 rotate-45" : ""
+              }`}
+            />
+            <span
+              className={`h-0.5 w-6 bg-white transition-opacity ${
+                open ? "opacity-0" : ""
+              }`}
+            />
+            <span
+              className={`h-0.5 w-6 bg-white transition-transform ${
+                open ? "-translate-y-2 -rotate-45" : ""
+              }`}
+            />
+          </button>
+        </div>
       </nav>
 
       {/* Mobile menu */}

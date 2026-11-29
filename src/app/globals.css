@@ -5,6 +5,8 @@
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   /* KITAMEN brand magenta (sampled from the logo) — used sparingly as an accent */
   --color-accent: #ff007f;
+  /* Darker magenta for filled buttons: white text on it is 5.2:1 (AA). #ff007f + white is 3.8:1. */
+  --color-accent-strong: #d60068;
 }
 
 :root {

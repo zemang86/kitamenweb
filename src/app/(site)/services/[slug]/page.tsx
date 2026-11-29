@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 import { getWork } from "@/lib/works";
 import { services, getService } from "@/lib/services";
 import { serviceImages } from "@/lib/service-images";
-import { ServiceCTA } from "@/components/ServiceCTA";
+import { EnquiryCTA } from "@/components/EnquiryCTA";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -246,7 +246,7 @@ export default async function ServicePage({
         ) : null}
       </div>
 
-      <ServiceCTA service={s.slug} whatsappText={s.whatsappText} />
+      <EnquiryCTA service={s.slug} page={`/services/${s.slug}`} whatsappText={s.whatsappText} sticky />
     </>
   );
 }
