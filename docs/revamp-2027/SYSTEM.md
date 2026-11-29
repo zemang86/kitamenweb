@@ -153,7 +153,7 @@ These came from direct corrections. Treat them as requirements for every inner p
 
 ## 8. Inner pages: how to approach them (step 4)
 
-**Progress (2026-11-30):** step 0 partly done (Stingers in the layout, `PageHeader`, `EnquiryCTA` chapter label); step 1 `/projects` done. Next: `/projects/[slug]`.
+**Progress (2026-11-30):** step 0 partly done (Stingers in the layout, `PageHeader`, `EnquiryCTA` chapter label); step 1 `/projects` and step 2 `/projects/[slug]` done. Next: `/services` + `/services/[slug]`.
 
 **State before the inner-page work.** The inner pages already use the shape token, the renamed type classes, the new nav and footer, and the AA grey, because those were swept site-wide. Their *layouts* are still the pre-2027 ones: `HeadingTitle` (big Framer-style heading), `FadeIn` (Framer motion), `CTASection`, `ProjectCard`, rounded image blocks, everything on the dark ground.
 
@@ -162,7 +162,7 @@ These came from direct corrections. Treat them as requirements for every inner p
 | `/services` | `app/(site)/services/page.tsx` | 80 | `CTASection` |
 | `/services/[slug]` (4 pages) | `…/services/[slug]/page.tsx` | 252 | `EnquiryCTA` (keep) |
 | `/projects` | `…/projects/page.tsx` | 43 | **done 2026-11-30**: `PageHeader` + `WorksGrid` (`components/works/`) + `EnquiryCTA` |
-| `/projects/[slug]` (6 pages) | `…/projects/[slug]/page.tsx` | 184 | `FadeIn`, `CTASection` |
+| `/projects/[slug]` (6 pages) | `…/projects/[slug]/page.tsx` | 184 | **done 2026-11-30**: match sheet + story, developing gallery, `VideoPoster`, `EnquiryCTA` |
 | `/about` | `…/about/page.tsx` | 109 | `HeadingTitle`, `FadeIn`, `CTASection` |
 | `/contact` | `…/contact/page.tsx` | 163 | `HeadingTitle`, `FadeIn`, `CopyEmail` |
 | `/wiki`, `/wiki/[type]`, `/wiki/[type]/[slug]` | `…/wiki/**` | 102 / 108 / 158 | `FadeIn`, `CTASection`, `EntityCard`, `Infobox`, `WikiSearch` |
@@ -182,11 +182,11 @@ These came from direct corrections. Treat them as requirements for every inner p
    - `PageHeader`: the hero's viewfinder corners at small scale, `<Eyebrow>`, `.display` H1 (`text-[clamp(30px,4.4vw,60px)]`), a lede in `text-body-lg`, optional rail with breadcrumb-style label. No particles. Server component.
    - ~~Move `<Stingers />` from the homepage into `app/(site)/layout.tsx`.~~ Done: it re-scans `[data-stinger]` on every navigation, and a page with a single chapter break shows no count.
    - `PageHeader` exists (`components/PageHeader.tsx`: `path`, `title`, `lede`, `meta`); used by `/projects`.
-   - Replace `CTASection` with `EnquiryCTA` page by page (it takes `service`, `page`, `whatsappText`, `sticky`, and an optional `chapter`; inner pages leave `chapter` out). Still on `CTASection`: `/projects/[slug]`, `/services`, `/about`, `/wiki` (3 files). Delete `CTASection.tsx` when the last one moves.
+   - Replace `CTASection` with `EnquiryCTA` page by page (it takes `service`, `page`, `whatsappText`, `sticky`, and an optional `chapter`; inner pages leave `chapter` out). Still on `CTASection`: `/services`, `/about`, `/wiki` (3 files). Delete `CTASection.tsx` when the last one moves.
    - On phones the service pages' sticky WhatsApp bar lifts the NEXT bar above it (`.enquiry-sticky[data-shown]` in `globals.css`); any other sticky bottom bar needs the same treatment.
    - Delete `HeadingTitle` and `FadeIn` once nothing imports them.
 1. **`/projects`** (done): all six works as match cards (`WorkCard` in `MatchCards.tsx`, data `allMatches`). Data is already in `src/lib/match-cards.ts` (`matchCards` has all six; the homepage shows four). Add filter chips by service (PlaySuite / PlayLab / PlayPod) using `.chip` as buttons with `aria-pressed`; filtering must work without hiding content from the HTML.
-2. **`/projects/[slug]`:** a match-card header (event, client, year, service, format, result) and the gallery graded like the cards (B&W + magenta wash, colour on hover or tap). Body copy unchanged.
+2. **`/projects/[slug]`** (done; reusable pieces: `Photo` + `.photo-develop` for graded photos that develop into colour on touch screens, `VideoPoster` for any YouTube embed, `.rich-text` now follows the ground): a match-card header (event, client, year, service, format, result) and the gallery graded like the cards (B&W + magenta wash, colour on hover or tap). Body copy unchanged.
 3. **`/services`** and **`/services/[slug]`:** `PageHeader`; "How it works" as an ops-log-style run sheet (steps are in `src/lib/services.ts`, sourced from `service-facts.md` "How it works"); proof points as score bugs (`ServiceProof`); FAQ as it is (it carries FAQPage JSON-LD); `EnquiryCTA` with `sticky` stays.
 4. **`/about`:** the 13 Game Official Standards roles as a crew-roster panel (ops-log styling); a timeline from 2015 using Global facts only; the UTOPIA crew photo (see `docs/revamp-2026/research-gallery.md` §4).
 5. **`/contact`:** a "go live" panel: WhatsApp primary, email with `CopyEmail`, NAP from `src/lib/site.ts` (KITAMEN DOJO, Shah Alam; never the Sungai Buloh address), FAQ unchanged.
@@ -232,5 +232,7 @@ Things that will waste your time if you do not know them:
 - Page weight (audit 2, 2026-11-30): FX 977 KiB, lite 831 KiB. JS in FX is 576 KiB transferred (Google Analytics 179, the three.js chunk 139). DIRECTION §7's 120 KiB critical-JS budget has not been checked chunk by chunk. Fonts are 151 KiB.
 - Footer text links are 34px tall on phones (above the 32px rule in §7, below 44px). Left as is in both audits.
 - The OG image still uses `#000`.
+- Data mismatch for the owner: `works.ts` (and so the PTPTN case page's JSON-LD) says PTPTN 2024 with the Ministry of Higher Education as client; the fact sheet and `match-cards.ts` say PTPTN, 2023–26. The visible page shows the match-card values; the JSON-LD was left alone (re-skin rule).
+- `overflow: hidden` makes an element a scroll container, which breaks CSS scroll timelines (`view()`) inside it; frames around developing photos use `overflow: clip`.
 - `docs/revamp-2026/service-facts.md` still dates Toyota Gazoo Racing as 2026; the photos and project folder say 2025 (`match-cards.ts` uses 2025).
 - Nothing has been profiled on a real phone. The controller model in particular (about 99k triangles at phone detail) needs a frame-rate check on a mid-range device; `/lab/controller` shows ms/frame.
