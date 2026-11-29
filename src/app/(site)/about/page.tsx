@@ -38,11 +38,13 @@ const roster: { group: string; roles: string[] }[] = [
 ];
 
 // Milestones, each one a fact already on the site or in service-facts.md:
-// 2015 = founding year (Global facts); 2018/2019/2025 = delivered works (match-cards.ts);
+// 2015 = founding year (Global facts); 2017 = TERAJU SUPERB (KITAMEN deck, research-drive-B; owner
+// confirmed true 2026-11-30); 2018/2019/2025 = delivered works (match-cards.ts);
 // 2021 = Uni-League + MDEC Level Up KL (§1 "Who it's for", Global facts); 2022 = GOS 2022 R0;
 // 2023/2026 = PTPTN editions (§1 proof points; 2026 aggregates are published on the PTPTN card).
 const timeline: { year: string; lines: { text: string; href?: string }[] }[] = [
   { year: "2015", lines: [{ text: "KITAMEN is founded." }] },
+  { year: "2017", lines: [{ text: "KITAMEN wins a SUPERB grant from TERAJU." }] },
   {
     year: "2018",
     lines: [
