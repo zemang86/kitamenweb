@@ -49,3 +49,13 @@ object turning from solid into wireframe. The split had to be thrown away. The s
 outline") was also ambiguous; there I named my reading in the reply, and that cost nothing.
 **How to apply:** the test is "would the owner be surprised by the other reading?". If yes, name the reading. Do not
 stop to ask: state it and carry on.
+
+## `git rm` stages at once: read `git status` before every commit, and chain nothing after a commit
+**Rule:** a file removed with `git rm` is already staged. Do not name it again in `git add` (it fails), and before each
+`git commit` look at `git status --short` to see exactly what will go in. Put follow-up steps (docs edits, a second
+commit) in a separate command, not after `&&` on the first commit.
+**Why:** 2026-11-30, twice in one session. A staged deletion slid into the wrong commit (ProjectCard into the
+shared-pieces commit), and later a failed `git add` stopped a chain halfway, so the next commit went through holding
+only the staged deletion under a "Docs" message. Both were local and fixable, but the history briefly said the wrong thing.
+**How to apply:** `git rm` + edits → `git add <edited files>` → `git status --short` → commit. If a commit fails, check
+`git log -1 --stat` before running anything else.
