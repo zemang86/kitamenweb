@@ -1,6 +1,62 @@
-# KITAMEN 2027 redesign — handoff for the next session
+# KITAMEN 2027 redesign: handoff
 
-Written 2026-11-29, updated end of session 3 (same day). Read this first, then `DIRECTION.md` (approved concept) and `tasks/todo.md` (the "2027 redesign" section).
+Updated 2026-11-29, end of session 3. **The landing page is done and approved by the owner** ("ok nice all good"). Two tracks continue from here, in separate sessions:
+
+- **Track A, inner pages** (owner will run this with another model): re-skin `/services`, `/projects`, `/about`, `/contact`, `/wiki` in the system the homepage established.
+- **Track B, the controller's 3D model** (owner will do this next with the session that built the homepage).
+
+**Read, in this order:**
+1. This file's "Start here" (below).
+2. `docs/revamp-2027/SYSTEM.md`: the system as built, the rules, the phone rules, the inner-page plan, and how to verify. **This is the main reference.**
+3. `tasks/lessons.md`: mistakes not to repeat.
+4. `docs/revamp-2027/DIRECTION.md`: the original concept (intent only; SYSTEM.md wins where they differ).
+5. `docs/revamp-2026/service-facts.md`: the only source of facts.
+
+Everything below "History" is the round-by-round record of how the homepage got here. It is reference, not instructions.
+
+## Start here
+
+- **Branch:** `redesign-2027`, local only, **never push**. About 50 commits ahead of `main`. Production is untouched.
+- **Run:** `npm run dev -- -p 3000` (or `scripts/qa/restart-dev.sh`, which also clears the stale-CSS cache). `?lite=1` forces lite, `?lite=0` forces FX. The boot sequence plays once per browser session.
+- **Owner reviews on `localhost:3000`**, section by section, and replies with screenshots. Build, verify headless, commit locally, say what to look at.
+- **Homepage order:** hero → client ticker → 00 ops log → 01 controller → 02 anatomy → score bugs → 03 selected work → 04 Knowledge Hub → 05 enquiry → footer. Grounds: hero dark · ticker + ops light · controller + anatomy dark · score bugs + work light · Knowledge Hub + enquiry + footer dark.
+- **Decisions the owner has made** (do not reopen): control-room concept; Archivo display face; magenta `#ff007f` + **volt lime `#c6ff00`** as the third colour (turquoise rejected as "too common"); one shape (top-left + bottom-right rounded); off-black `#0a0a0b` everywhere; light sections for rhythm; stingers only on chapter breaks, parallax elsewhere; client logos greyscale until hover; footer wordmark as a white outline; TGV Cinemas is a delivered client.
+- **Audit numbers (production build, Lighthouse mobile):** accessibility 100, SEO 100, best practices 100, CLS 0, observed LCP under 0.4s (the H1). Performance score is noisy on the dev machine (FX 76–97, lite 82–99); re-measure on a deployed preview and a real phone.
+
+### Track A: inner pages
+
+Follow `SYSTEM.md` §8 (state of each page, principles, order, what each page becomes) and §7 (the phone rules). In short:
+
+1. Build the shared pieces first: `PageHeader`, move `<Stingers />` into the site layout, replace `CTASection` with `EnquiryCTA`, retire `HeadingTitle` and `FadeIn`.
+2. Then one page at a time: `/projects` → `/projects/[slug]` → `/services` + `/services/[slug]` → `/about` → `/contact` → `/wiki`.
+3. Re-skin only. **Do not change copy, facts, metadata or JSON-LD.**
+4. Each page: plan in `tasks/todo.md`, build, verify (desktop + phone, FX + lite, no console errors, `tsc`, `eslint`, `next build`), one local commit, tell the owner what to look at. Confirm with the owner before starting each page.
+5. Inner pages should be calmer than the homepage: no WebGL, at most one or two stingers per page.
+
+### Track B: the controller's 3D model
+
+The owner's words over the session: the first version "looks suck" (it was then re-lit and re-materialled), "we deal with the controller design afterwards", and now "work with you to enhance the controller 3D model". The section around it is finished: mist and steam, volt lighting, drag to orbit, pinned on every screen size, services linked to the deconstruct. **What is open is the object itself.**
+
+How it is built today (`src/components/controller/controller-scene.ts`, about 600 lines, procedural, no model file):
+- **Shape:** one 2D outline (`controllerShape()`, bezier curves, about 6 units wide) extruded twice with bevels: a gloss-black top shell and a gunmetal bottom shell. A magenta seam tube runs between them along an offset of the same outline.
+- **Parts and phases:** every part is added with `add(obj, phase, offset, lift)`. `PHASES = [0.12, 0.32, 0.52, 0.72, 0.92]` are scroll-progress thresholds. Phase 1 triggers + bumpers (broadcast) · 2 grips (activations) · 3 sticks, d-pad, face buttons (tournament ops) · 4 shells part to show the core (PlayPod setups): a PCB plate, nine random-length traces, a chip with the logo. `lift` is extra z-travel during phase 4 so the controls end above the lifted shell.
+- **Materials:** `MeshPhysicalMaterial` with clearcoat for the shells and keys, rubber for grips and stick caps, `MeshBasicMaterial` for the seam and stick rings, emissive magenta for triggers and one face button.
+- **Lighting:** a small procedural studio environment (three softbox strips, plus a volt one when `second` is set) through `PMREMGenerator`; a key and a back directional light; a magenta rim point light and a volt one opposite; an additive glow plane behind. ACES tone mapping. No post-processing, no shadows.
+- **Options:** `createControllerScene(canvas, { second, zoom })`. The homepage passes `second: "#c6ff00"`; `/lab/colour` also passes `zoom`.
+- **Interaction:** hover tilts; drag orbits (yaw free, pitch ±0.9 rad) and eases back 1.6s after release; `setProgress(p)` drives the deconstruct. The loop renders only while something is changing.
+- **Framing:** the canvas overscans its column; `resize()` frames from the stage (the canvas's parent) with `camera.setViewOffset`, so changing the canvas size never moves or scales the controller.
+- **Around it:** `ControllerStage.tsx` (lazy build when the section is two screens away, scroll → progress, `data-active`, steam triggers), `controller-mist.ts` (the mist/steam shader), `ControllerSection.tsx` (server-rendered list, the content), CSS under "Controller deconstruct" in `globals.css`.
+
+Constraints for any redesign:
+- **Our own design. No DualSense, Xbox, Switch or Quest likeness** (`DIRECTION.md` §6). No third-party model files without checking the licence.
+- Keep the four part groups and their mapping to the four services, the `PHASES` contract, `setProgress`, the orbit, and the `second` / `zoom` options, or update `ControllerStage.tsx` and `/lab/colour` with them.
+- Budget: the 3D island is at most about 320 KB gzipped, built lazily, and must not add main-thread work at page load. It has to run on a mid-range phone (the section is pinned there too).
+- Lite mode shows no controller at all, so nothing readers need may live only in the 3D.
+- Where volt lives on the object is undecided. Today it is light only (rim, softbox, glow, traces). Magenta is the seam, triggers, stick rings and one button.
+
+Known weak points worth raising with the owner: the silhouette is a flat extrusion (no sculpted grips or shoulder curvature); the sticks, d-pad and buttons are primitives; the core is a plate with random lines rather than a designed board; there is no surface detail (panel lines, texture, screws, ports, LEDs); the bottom shell is the same outline as the top.
+
+## History
 
 ## Where things stand
 
