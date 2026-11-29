@@ -50,7 +50,20 @@ All local commits on `redesign-2027`. Each was verified headless (desktop 1440×
 
 **Dev server note:** this session restarted the dev server (stale `globals.css` again, see Gotchas). It runs from the Claude session. If it's gone, use `npm run dev -- -p 3000`.
 
-## Round 4 (2026-11-29, session 3 cont.): START HERE
+## Round 5 (2026-11-29, session 3 cont.): START HERE
+
+**Anatomy section rebuilt (`4062994`)** on the owner's brief: lighter floor with more grid, a faint isometric circuit board behind it with "beams powering up the event board", the third colour, and callouts that are tidy and draggable.
+
+- `components/anatomy/EventAnatomy.tsx` (server): the board, the circuit (`FEEDS`, `SIGNALS`, `CHIPS`, seeded `backgroundTraces()`), the layers, and `CALLOUTS` (anchor in world units, plate position in SVG units).
+- `components/anatomy/anatomy-geometry.ts`: projection, plate sizes and `route()`, the right-angle leader router shared by server and client.
+- `components/anatomy/AnatomyStage.tsx` (client): Tear down / Construct / Action as before, plus callout dragging (works in lite too) and the power-up at the start of Construct.
+- Pulses are CSS (`.anatomy-pulse` in `globals.css`): FULL mode only, faster in Action, off when torn down.
+- Colour rule here: magenta = what the audience looks at (LED wall, referee light, brand booth); volt = signal, data, power.
+- Under 640px the plates are replaced by numbered pins (the plates would be about 5px tall).
+
+Things the owner may still want here: more/less visible circuit (stroke colours in the masked group), different default callout spots (`CALLOUTS` x/y), more feeds.
+
+## Round 4 (2026-11-29, session 3 cont.)
 
 **Owner's decision: the third colour is volt lime `#C6FF00`** ("a bit out of norm; turquoise is too common"). Inner pages are still on hold; the owner keeps fine-tuning the landing page.
 
