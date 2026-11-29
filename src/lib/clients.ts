@@ -2,8 +2,8 @@
 //
 // THE RULE: a name appears here only if it is on the "Delivered clients with a document behind
 // them" line of docs/revamp-2026/service-facts.md (Global facts). Not on that line = not here.
-// - BSN, Western Digital and JUPEM are on the line but were internal staff events: the owner has
-//   to confirm they are happy to be named before they are added.
+// - BSN, Western Digital and JUPEM were internal staff events; the owner confirmed they can be named
+//   (2026-11-30).
 // - TGV Cinemas: owner confirmed the Aug 2025 Demon Slayer activation was delivered (2026-11-29);
 //   the fact sheet line now carries it.
 //
@@ -21,6 +21,10 @@
 //   redbull.svg                        English Wikipedia's vector of the lockup, NOT from Red Bull:
 //                                      swap for an official file if Red Bull supplies one
 //   tgv(-white).png                    tgv.com.my
+//   bsn.png                            mybsn.com.my site header (2026-11-30)
+//   wd.png                             westerndigital.com header mark, trimmed (2026-11-30)
+//   jupem.svg                          jupem.gov.my site header (the department's own mark, not the
+//                                      Jata Negara) (2026-11-30)
 // Ministry of Higher Education stays as text on purpose: its official lockup is built on the Jata
 // Negara, and the national coat of arms can't be used in a commercial context without permission.
 
@@ -79,4 +83,9 @@ export const clients: Client[] = [
     logo: { src: "/clients/tgv.png", width: 384, height: 180 },
     logoDark: { src: "/clients/tgv-white.png", width: 350, height: 164 },
   },
+  // a solid badge: reads on both grounds
+  { name: "BSN", logo: { src: "/clients/bsn.png", width: 256, height: 103 }, logoDark: { src: "/clients/bsn.png", width: 256, height: 103 } },
+  // black and teal lettering: logo on the light ground, the name on the dark one
+  { name: "Western Digital", logo: { src: "/clients/wd.png", width: 752, height: 200 } },
+  { name: "JUPEM", logo: { src: "/clients/jupem.svg", width: 503, height: 478 } },
 ];
