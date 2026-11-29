@@ -50,7 +50,21 @@ All local commits on `redesign-2027`. Each was verified headless (desktop 1440×
 
 **Dev server note:** this session restarted the dev server (stale `globals.css` again, see Gotchas). It runs from the Claude session. If it's gone, use `npm run dev -- -p 3000`.
 
-## Round 5 (2026-11-29, session 3 cont.): START HERE
+## Round 6 (2026-11-29, session 3 cont.): START HERE
+
+**Section entrances are now two kinds (`08a6f71`)**, on the owner's note that not every section needs a stinger:
+- **Stinger** (default, needs `<StingerBand />`): 00 Ops log, 03 Selected work, 05 Start a project.
+- **Parallax** (`data-enter="parallax"`, layers tagged `data-depth="1"` / `"2"`): 01 What we do, 02 Anatomy, 04 Knowledge Hub. `Stingers.tsx` sets `--enter` 0 → 1 on the section; the CSS at the end of `globals.css` turns that into travel and fade. Timing constants are at the top of `Stingers.tsx` (`ENTER_FROM`, `ENTER_TO`, `SMOOTH`).
+
+**Owner said this was "the final piece before we do full audit to the landing homepage".** The audit has not been started; wait for the owner's go. Things already known for it:
+- Pure `#000` is still used in the footer, the mobile menu sheet, the sticky WhatsApp bar, the unused `CTASection`, and the OG image; the site's black is `#0A0A0B`. The owner asked whether our black is off-black and has not yet said to change these.
+- Small `text-zinc-500` labels on the dark ground are 4.1:1 (below AA).
+- `/lab/colour` still shows all three colour candidates; volt was chosen.
+- `HeadingTitle`, `CTASection`, `home2/*` and Framer `motion` are no longer used by the homepage.
+- Performance has only been checked for LCP element, not measured (Lighthouse, INP, JS weight against DIRECTION §7 budgets). Three WebGL contexts can be live on the homepage (hero particles + backdrop, controller + mist).
+- All motion was verified headless with software GL; nothing has been profiled on a real phone.
+
+## Round 5 (2026-11-29, session 3 cont.)
 
 **Anatomy section rebuilt (`4062994`)** on the owner's brief: lighter floor with more grid, a faint isometric circuit board behind it with "beams powering up the event board", the third colour, and callouts that are tidy and draggable.
 
@@ -166,7 +180,7 @@ Owner verdict on 1–5: "looks cool". **Mission for the next session: make the U
 
 ## Next
 
-1. Owner reviews round 4 (above); controller redesign is the likely next ask. Keep fine-tuning the landing page until the owner is satisfied.
+1. **Full audit of the landing page** when the owner says go (see Round 6). The controller's own redesign is still open ("we deal with the controller design afterwards").
 2. **Step 4: inner pages. ON HOLD until the owner says go.** The plan is in `tasks/todo.md` ("Step 4 plan"); check in with the owner before building.
 3. **Step 5: QA**, then merge and deploy.
 
