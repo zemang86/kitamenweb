@@ -12,7 +12,6 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { LOGO_PARTS, LOGO_VIEWBOX } from "@/components/brand/logo-paths";
 
 const MAGENTA = new THREE.Color("#ff007f");
@@ -37,6 +36,44 @@ function controllerShape() {
   s.bezierCurveTo(-3.0, -2.0, -3.15, -1.0, -3.0, -0.1);
   s.bezierCurveTo(-2.9, 0.6, -2.4, 1.0, -1.6, 1.0);
   return s;
+}
+
+/** Dark studio for reflections: a black room lit by three softbox strips (two white, one magenta).
+ *  Gives the glossy shell crisp streak highlights instead of the flat grey of a bright room. */
+function studioEnvironment() {
+  const env = new THREE.Scene();
+  env.background = new THREE.Color("#050506");
+  const strip = (w: number, h: number, color: string, intensity: number, pos: [number, number, number], look: [number, number, number]) => {
+    const m = new THREE.Mesh(
+      new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(intensity), side: THREE.DoubleSide }),
+    );
+    m.position.set(...pos);
+    m.lookAt(...look);
+    env.add(m);
+  };
+  strip(10, 0.8, "#ffffff", 2.6, [0, 7, 3], [0, 0, 0]); // overhead softbox: a narrow strip = a streak, not a wash
+  strip(2, 8, "#ffffff", 2.2, [8, 1, 4], [0, 0, 0]); // right side strip
+  strip(6, 1.2, "#ff007f", 3.5, [-7, -3, -2], [0, 0, 0]); // magenta kicker, low left behind
+  return env;
+}
+
+/** Outline of the controller shape pushed outward by `d` (for the seam light between shells). */
+function offsetOutline(shape: THREE.Shape, d: number, n = 240) {
+  const pts = shape.getSpacedPoints(n).slice(0, n);
+  // winding decides which side is "out"
+  let area = 0;
+  pts.forEach((a, i) => {
+    const b = pts[(i + 1) % pts.length];
+    area += a.x * b.y - b.x * a.y;
+  });
+  const sign = area > 0 ? 1 : -1;
+  return pts.map((p, i) => {
+    const a = pts[(i - 1 + pts.length) % pts.length];
+    const b = pts[(i + 1) % pts.length];
+    const t = new THREE.Vector2(b.x - a.x, b.y - a.y).normalize();
+    return new THREE.Vector3(p.x + t.y * d * sign, p.y - t.x * d * sign, 0);
+  });
 }
 
 function logoMesh(material: THREE.Material, width: number) {
@@ -74,43 +111,72 @@ export function createControllerScene(
   });
   renderer.setPixelRatio(dpr);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const envScene = studioEnvironment();
+  const envTex = pmrem.fromScene(envScene, 0.02).texture;
   scene.environment = envTex;
 
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
   camera.position.set(0, 0.6, 15);
 
-  const key = new THREE.DirectionalLight(0xffffff, 1.4);
+  const key = new THREE.DirectionalLight(0xffffff, 0.9);
   key.position.set(3, 6, 8);
+  const back = new THREE.DirectionalLight(0xffffff, 0.9); // white edge light from behind
+  back.position.set(-5, 4, -6);
   const rim = new THREE.PointLight(MAGENTA, 40, 20, 2);
   rim.position.set(-4, -2, -3);
-  scene.add(key, rim, new THREE.AmbientLight(0xffffff, 0.15));
+  scene.add(key, back, rim);
+
+  // soft magenta glow behind the controller (a product-shot backdrop); swells as the core opens
+  const glowTex = (() => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 256;
+    const g = c.getContext("2d")!;
+    const grad = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+    grad.addColorStop(0, "rgba(255,0,127,0.55)");
+    grad.addColorStop(0.45, "rgba(255,0,127,0.14)");
+    grad.addColorStop(1, "rgba(255,0,127,0)");
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 256, 256);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  })();
+  const glowMat = new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.5 });
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(13, 9), glowMat);
+  glow.position.set(0, -0.4, -4);
+  scene.add(glow);
 
   // --- materials ---
+  // glossy black top shell over a gunmetal bottom, rubber grips, glassy dark keys
   const shellMat = new THREE.MeshPhysicalMaterial({
-    color: "#16161a",
-    roughness: 0.55,
-    metalness: 0.1,
-    clearcoat: 0.4,
-    clearcoatRoughness: 0.5,
+    color: "#0c0c0f",
+    roughness: 0.5, // soft base lobe; the sharp gloss comes from the clearcoat
+    metalness: 0,
+    clearcoat: 1,
+    clearcoatRoughness: 0.12,
   });
-  const shellBackMat = new THREE.MeshStandardMaterial({
-    color: "#0e0e10",
-    roughness: 0.7,
+  const shellBackMat = new THREE.MeshPhysicalMaterial({
+    color: "#26262c",
+    roughness: 0.42,
+    metalness: 0.65,
   });
   const rubberMat = new THREE.MeshStandardMaterial({
-    color: "#232327",
-    roughness: 0.95,
+    color: "#141417",
+    roughness: 0.88,
   });
-  const keyMat = new THREE.MeshStandardMaterial({
-    color: "#3a3a40",
-    roughness: 0.45,
-    metalness: 0.2,
+  const keyMat = new THREE.MeshPhysicalMaterial({
+    color: "#1d1d22",
+    roughness: 0.22,
+    metalness: 0.1,
+    clearcoat: 1,
+    clearcoatRoughness: 0.08,
   });
+  const seamMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(MAGENTA).multiplyScalar(1.6) });
   const accentMat = new THREE.MeshStandardMaterial({
     color: MAGENTA,
     roughness: 0.35,
@@ -158,11 +224,11 @@ export function createControllerScene(
   // shells
   const shape = controllerShape();
   const topGeo = new THREE.ExtrudeGeometry(shape, {
-    depth: 0.28,
+    depth: 0.22,
     bevelEnabled: true,
-    bevelThickness: 0.12,
-    bevelSize: 0.1,
-    bevelSegments: 6,
+    bevelThickness: 0.2,
+    bevelSize: 0.14,
+    bevelSegments: 10,
     curveSegments: 48,
   });
   const top = new THREE.Mesh(topGeo, shellMat);
@@ -170,17 +236,23 @@ export function createControllerScene(
   add(top, 4, [0, 0, 2.6]);
   const bottom = new THREE.Mesh(
     new THREE.ExtrudeGeometry(shape, {
-      depth: 0.3,
+      depth: 0.26,
       bevelEnabled: true,
-      bevelThickness: 0.12,
-      bevelSize: 0.1,
-      bevelSegments: 6,
+      bevelThickness: 0.16,
+      bevelSize: 0.14,
+      bevelSegments: 8,
       curveSegments: 48,
     }),
     shellBackMat,
   );
   bottom.position.z = -0.55;
   add(bottom, 4, [0, 0, -1.4]);
+
+  // seam light between the shells: stays put (with the core) when the shells part
+  const seamCurve = new THREE.CatmullRomCurve3(offsetOutline(shape, 0.13), true);
+  const seam = new THREE.Mesh(new THREE.TubeGeometry(seamCurve, 360, 0.03, 6, true), seamMat);
+  seam.position.z = -0.12;
+  root.add(seam);
 
   // core (stays; glows when revealed)
   const core = new THREE.Group();
@@ -214,7 +286,7 @@ export function createControllerScene(
   for (const sx of [-1, 1]) {
     const trig = new THREE.Mesh(
       new RoundedBoxGeometry(1.15, 0.42, 0.55, 4, 0.16),
-      sx < 0 ? keyMat : accentMat,
+      accentMat,
     );
     trig.position.set(sx * 2.05, 1.12, -0.25);
     add(trig, 1, [sx * 0.4, 1.3, 0.3]);
@@ -252,7 +324,9 @@ export function createControllerScene(
     );
     cap.rotation.x = Math.PI / 2;
     cap.position.z = 0.24;
-    stick.add(stem, cap);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.025, 8, 48), seamMat);
+    ring.position.z = 0.02;
+    stick.add(stem, cap, ring);
     stick.position.set(sx * 1.0, -0.45, 0.45);
     add(stick, 3, [sx * 0.2, -0.2, 1.7]);
   }
@@ -363,6 +437,7 @@ export function createControllerScene(
     traceMat.emissiveIntensity = 0.2 + coreK * 2.2;
     accentMat.emissiveIntensity = 0.35 + coreK * 0.6;
     rim.intensity = 40 + coreK * 60;
+    glowMat.opacity = 0.45 + coreK * 0.45;
     edgeMat.opacity = window01(p, PHASES[0], PHASES[4]) * 0.55;
   };
 
@@ -422,7 +497,16 @@ export function createControllerScene(
         pcbMat,
         traceMat,
         edgeMat,
+        seamMat,
+        glowMat,
       ].forEach((m) => m.dispose());
+      glowTex.dispose();
+      envScene.traverse((o) => {
+        if (o instanceof THREE.Mesh) {
+          o.geometry.dispose();
+          (o.material as THREE.Material).dispose();
+        }
+      });
       envTex.dispose();
       pmrem.dispose();
       renderer.dispose();
