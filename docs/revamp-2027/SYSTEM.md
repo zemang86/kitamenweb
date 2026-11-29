@@ -153,7 +153,7 @@ These came from direct corrections. Treat them as requirements for every inner p
 
 ## 8. Inner pages: how to approach them (step 4)
 
-**Progress (2026-11-30):** step 0 partly done (Stingers in the layout, `PageHeader`, `EnquiryCTA` chapter label); steps 1–5 done (`/projects`, `/projects/[slug]`, `/services` + the four service pages, `/about`, `/contact`). Next: `/wiki`. `HeadingTitle` is deleted.
+**Progress (2026-11-30):** step 0 partly done (Stingers in the layout, `PageHeader`, `EnquiryCTA` chapter label); **all inner pages done** (`/projects`, the six case pages, `/services` + four service pages, `/about`, `/contact`, `/wiki` + six type pages + 132 entries). `HeadingTitle`, `CTASection`, `ImageStrip` and `ProjectCard` are deleted; `FadeIn` is left only in the `/home2` experiment. Next: step 5 QA.
 
 **State before the inner-page work.** The inner pages already use the shape token, the renamed type classes, the new nav and footer, and the AA grey, because those were swept site-wide. Their *layouts* are still the pre-2027 ones: `HeadingTitle` (big Framer-style heading), `FadeIn` (Framer motion), `CTASection`, `ProjectCard`, rounded image blocks, everything on the dark ground.
 
@@ -165,7 +165,7 @@ These came from direct corrections. Treat them as requirements for every inner p
 | `/projects/[slug]` (6 pages) | `…/projects/[slug]/page.tsx` | 184 | **done 2026-11-30**: match sheet + story, developing gallery, `VideoPoster`, `EnquiryCTA` |
 | `/about` | `…/about/page.tsx` | 109 | **done 2026-11-30**: roster + timeline from the fact sheet |
 | `/contact` | `…/contact/page.tsx` | 163 | **done 2026-11-30**: contact desk panel, `CopyEmail` restyled |
-| `/wiki`, `/wiki/[type]`, `/wiki/[type]/[slug]` | `…/wiki/**` | 102 / 108 / 158 | `FadeIn`, `CTASection`, `EntityCard`, `Infobox`, `WikiSearch` |
+| `/wiki`, `/wiki/[type]`, `/wiki/[type]/[slug]` | `…/wiki/**` | 102 / 108 / 158 | **done 2026-11-30** (skin only; all 139 pages' title/description/H1/JSON-LD verified unchanged) |
 
 **Principles.**
 - No new visual ideas per page. Every block should be one of the homepage patterns in §6.
@@ -182,7 +182,7 @@ These came from direct corrections. Treat them as requirements for every inner p
    - `PageHeader`: the hero's viewfinder corners at small scale, `<Eyebrow>`, `.display` H1 (`text-[clamp(30px,4.4vw,60px)]`), a lede in `text-body-lg`, optional rail with breadcrumb-style label. No particles. Server component.
    - ~~Move `<Stingers />` from the homepage into `app/(site)/layout.tsx`.~~ Done: it re-scans `[data-stinger]` on every navigation, and a page with a single chapter break shows no count.
    - `PageHeader` exists (`components/PageHeader.tsx`: `path`, `title`, `lede`, `meta`); used by `/projects`.
-   - Replace `CTASection` with `EnquiryCTA` page by page (it takes `service`, `page`, `whatsappText`, `sticky`, and an optional `chapter`; inner pages leave `chapter` out). Still on `CTASection`: `/wiki` (3 files). Delete `CTASection.tsx` when the last one moves.
+   - Replace `CTASection` with `EnquiryCTA` page by page (it takes `service`, `page`, `whatsappText`, `sticky`, and an optional `chapter`; inner pages leave `chapter` out). No page uses `CTASection` any more (deleted). Delete `CTASection.tsx` when the last one moves.
    - On phones the service pages' sticky WhatsApp bar lifts the NEXT bar above it (`.enquiry-sticky[data-shown]` in `globals.css`); any other sticky bottom bar needs the same treatment.
    - Delete `HeadingTitle` and `FadeIn` once nothing imports them.
 1. **`/projects`** (done): all six works as match cards (`WorkCard` in `MatchCards.tsx`, data `allMatches`). Data is already in `src/lib/match-cards.ts` (`matchCards` has all six; the homepage shows four). Add filter chips by service (PlaySuite / PlayLab / PlayPod) using `.chip` as buttons with `aria-pressed`; filtering must work without hiding content from the HTML.
@@ -190,7 +190,7 @@ These came from direct corrections. Treat them as requirements for every inner p
 3. **`/services`** and **`/services/[slug]`** (done; `serviceFrame` in `services.ts` gives each service its controller part and a short name): `PageHeader`; "How it works" as an ops-log-style run sheet (steps are in `src/lib/services.ts`, sourced from `service-facts.md` "How it works"); proof points as score bugs (`ServiceProof`); FAQ as it is (it carries FAQPage JSON-LD); `EnquiryCTA` with `sticky` stays.
 4. **`/about`** (done; kept the existing crew photo rather than the UTOPIA one, which has ~45 identifiable faces and unifi branding): the 13 Game Official Standards roles as a crew-roster panel (ops-log styling); a timeline from 2015 using Global facts only; the UTOPIA crew photo (see `docs/revamp-2026/research-gallery.md` §4).
 5. **`/contact`:** a "go live" panel: WhatsApp primary, email with `CopyEmail`, NAP from `src/lib/site.ts` (KITAMEN DOJO, Shah Alam; never the Sungai Buloh address), FAQ unchanged.
-6. **`/wiki`:** a skin only. Mono labels, `.display` headings, `Infobox` as a `hud-panel`, `EntityCard` as a quieter match card. No content changes; there are 130+ generated entity pages, so check a sample of each type.
+6. **`/wiki`** (done; `.display-fit` narrows a display label in a small box on phones): a skin only. Mono labels, `.display` headings, `Infobox` as a `hud-panel`, `EntityCard` as a quieter match card. No content changes; there are 130+ generated entity pages, so check a sample of each type.
 
 Then **step 5, QA:** Lighthouse and a real phone on a deployed preview, JS-off crawl, reduced motion, then merge and deploy (owner's call).
 

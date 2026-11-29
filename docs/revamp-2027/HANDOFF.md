@@ -2,7 +2,7 @@
 
 Updated 2026-11-30, end of session 4. **The landing page is done and approved by the owner**, including the rebuilt controller and the mobile menu, and has been audited twice. One track is open:
 
-- **Track A, inner pages** (owner will run this with another model): re-skin `/services`, `/projects`, `/about`, `/contact`, `/wiki` in the system the homepage established. **Started 2026-11-30:** shared pieces partly done; `/projects`, the six case pages, `/services` and the four service pages, `/about` and `/contact` done (`SYSTEM.md` §8 has the state). Next: `/wiki`.
+- **Track A, inner pages** (done 2026-11-30 in session 4, with Opus 5.5): re-skin `/services`, `/projects`, `/about`, `/contact`, `/wiki` in the system the homepage established. **Started 2026-11-30:** shared pieces partly done; `/projects`, the six case pages, `/services` and the four service pages, `/about`, `/contact` and `/wiki` done: **all inner pages are re-skinned** (`SYSTEM.md` §8 has the state). Next: step 5 QA (deployed preview, real phone, JS-off crawl, reduced motion), remove the `/lab/colour`, `/lab/logo` and `/home2` experiments, then merge and deploy (owner's call).
 - Track B, the controller's 3D model: **done and live on the homepage** (session 4). Details under "Track B" below; nothing there is required reading for the inner pages.
 
 **Read, in this order:**
