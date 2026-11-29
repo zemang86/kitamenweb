@@ -11,8 +11,8 @@ export function PageHeader({
   meta,
   children,
 }: {
-  /** Rail label: where this page sits, e.g. "Works" or "Services / PlayPod". */
-  path: string;
+  /** Rail label: where this page sits, e.g. "Works", or links for a deeper page. */
+  path: React.ReactNode;
   /** The H1, copied from the page as it was: a re-skin does not rewrite headings. */
   title: string;
   lede?: React.ReactNode;
@@ -30,11 +30,15 @@ export function PageHeader({
           <span className={`${corner} bottom-0 right-0 border-b border-r`} />
         </div>
         <div className="text-label-xs flex items-center justify-between gap-4 text-zinc-500">
-          <p className="flex items-center gap-2">
-            <span aria-hidden="true" className="size-1.5 bg-accent" />
-            KITAMEN <span aria-hidden="true">/</span> <span className="text-zinc-300">{path}</span>
+          <p className="flex min-w-0 items-center gap-2 whitespace-nowrap">
+            <span aria-hidden="true" className="size-1.5 shrink-0 bg-accent" />
+            {/* phones: the path alone, or a deeper page's rail wraps */}
+            <span className="max-sm:hidden">
+              KITAMEN <span aria-hidden="true">/</span>
+            </span>
+            <span className="text-zinc-300">{path}</span>
           </p>
-          {meta ? <p>{meta}</p> : null}
+          {meta ? <p className="shrink-0">{meta}</p> : null}
         </div>
         <h1 className="display mt-8 text-[clamp(30px,4.4vw,60px)] leading-[1.02] text-white md:mt-12">{title}</h1>
         {lede ? <p className="text-body-lg mt-4 max-w-[640px] text-zinc-400 md:mt-5">{lede}</p> : null}

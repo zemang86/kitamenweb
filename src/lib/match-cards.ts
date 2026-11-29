@@ -90,6 +90,8 @@ export const matchCards: Record<string, MatchCard> = {
 
 /** /projects order: the homepage four first, then the rest. */
 export const allMatches = ["ptptn", "kek", "tgr", "mcg", "gegaria", "utopia"].map((s) => matchCards[s]);
+/** "Match 01" etc.: the position on /projects, so the number is the same on the card and the case page. */
+export const matchNumber = (slug: string) => String(allMatches.findIndex((m) => m.slug === slug) + 1).padStart(2, "0");
 
 /** Homepage order: the featured match first, then three. */
 export const homeMatches = ["ptptn", "kek", "tgr", "mcg"].map((s) => matchCards[s]);

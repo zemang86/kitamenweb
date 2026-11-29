@@ -10,31 +10,35 @@ import { Eyebrow } from "@/components/Eyebrow";
 // The section sits on the light ground (owner round 2 #3); the cards stay dark, so each card
 // sets data-ground="dark" and the tokens inside resolve to their dark values.
 
-/** `first`: this photo is the page's largest paint, so it loads eagerly at high priority (Next 16
+/** The graded photo: black and white with a magenta wash from one corner, colour on hover/focus of
+ *  the nearest `.group`. Put `.photo-develop` on an ancestor and, on touch screens, it develops into
+ *  colour as it scrolls into view instead (globals.css).
+ *  `first`: this photo is the page's largest paint, so it loads eagerly at high priority (Next 16
  *  also preloads an eager image from the <head>). Every other photo is lazy: an eager one would be
- *  preloaded too and compete with the first on a phone, where only one card is on screen. */
-function Photo({ m, sizes, first }: { m: Match; sizes: string; first?: boolean }) {
+ *  preloaded too and compete with the first on a phone, where only one card is on screen.
+ *  `scrim`: the dark top and bottom fade that keeps chips and text legible over the photo. */
+export function Photo({ src, alt, sizes, first, scrim = true }: { src: string; alt: string; sizes: string; first?: boolean; scrim?: boolean }) {
   return (
     <>
       <Image
-        src={m.photo}
-        alt={m.alt}
+        src={src}
+        alt={alt}
         fill
         sizes={sizes}
         loading={first ? "eager" : "lazy"}
         fetchPriority={first ? "high" : undefined}
-        className="object-cover brightness-[.85] contrast-[1.12] grayscale transition-[filter,transform] duration-700 ease-out group-hover:scale-[1.03] group-hover:brightness-100 group-hover:grayscale-0 group-focus-visible:brightness-100 group-focus-visible:grayscale-0"
+        className="photo-img object-cover brightness-[.85] contrast-[1.12] grayscale transition-[filter,transform] duration-700 ease-out group-hover:scale-[1.03] group-hover:brightness-100 group-hover:grayscale-0 group-focus-visible:brightness-100 group-focus-visible:grayscale-0"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(20deg,rgba(255,0,127,0.85),rgba(255,0,127,0.25)_45%,transparent_75%)] mix-blend-multiply transition-opacity duration-700 group-hover:opacity-0 group-focus-visible:opacity-0"
+        className="photo-wash absolute inset-0 bg-[linear-gradient(20deg,rgba(255,0,127,0.85),rgba(255,0,127,0.25)_45%,transparent_75%)] mix-blend-multiply transition-opacity duration-700 group-hover:opacity-0 group-focus-visible:opacity-0"
       />
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/40" />
+      {scrim && <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/40" />}
     </>
   );
 }
 
-function Chips({ n }: { n: number }) {
+export function Chips({ n }: { n: number }) {
   return (
     <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4">
       <span className="chip chip-plate">Match {String(n).padStart(2, "0")}</span>
@@ -64,7 +68,7 @@ function Featured({ m }: { m: Match }) {
   return (
     <Link href={`/projects/${m.slug}`} data-ground="dark" className="shape-lg group flex h-full flex-col overflow-hidden border border-zinc-800 bg-zinc-950 transition-colors hover:border-zinc-600 focus-visible:border-accent focus-visible:outline-none">
       <div className="relative aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-[340px] lg:flex-1">
-        <Photo m={m} sizes="(max-width: 1024px) 100vw, 58vw" />
+        <Photo src={m.photo} alt={m.alt} sizes="(max-width: 1024px) 100vw, 58vw" />
         <Chips n={1} />
       </div>
       <div className="p-6 md:p-8">
@@ -98,7 +102,7 @@ function Compact({ m, n }: { m: Match; n: number }) {
       className="shape-lg group grid h-full grid-cols-[104px_minmax(0,1fr)] overflow-hidden border border-zinc-800 bg-zinc-950 transition-colors hover:border-zinc-600 focus-visible:border-accent focus-visible:outline-none sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
     >
       <div className="relative overflow-hidden sm:min-h-[200px]">
-        <Photo m={m} sizes="(max-width: 640px) 104px, (max-width: 1024px) 40vw, 17vw" />
+        <Photo src={m.photo} alt={m.alt} sizes="(max-width: 640px) 104px, (max-width: 1024px) 40vw, 17vw" />
         <div className="max-sm:hidden">
           <Chips n={n} />
         </div>
@@ -127,7 +131,7 @@ export function WorkCard({ m, n, first }: { m: Match; n: number; first?: boolean
       className="shape-lg group grid h-full grid-cols-[104px_minmax(0,1fr)] overflow-hidden border border-zinc-800 bg-zinc-950 transition-colors hover:border-zinc-600 focus-visible:border-accent focus-visible:outline-none sm:flex sm:flex-col"
     >
       <div className="relative overflow-hidden sm:aspect-[16/10]">
-        <Photo m={m} sizes="(max-width: 640px) 104px, (max-width: 1024px) 50vw, 33vw" first={first} />
+        <Photo src={m.photo} alt={m.alt} sizes="(max-width: 640px) 104px, (max-width: 1024px) 50vw, 33vw" first={first} />
         <div className="max-sm:hidden">
           <Chips n={n} />
         </div>
