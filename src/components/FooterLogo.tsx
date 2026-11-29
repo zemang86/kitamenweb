@@ -5,7 +5,7 @@ import { useExperience } from "@/components/experience/ExperienceProvider";
 import { InteractiveLogo } from "@/components/brand/InteractiveLogo";
 import { LOGO_PARTS, LOGO_VIEWBOX } from "@/components/brand/logo-paths";
 
-// The footer's full-width wordmark: the official 12-part vector logo as an OUTLINE, no fill
+// The footer's full-width wordmark: the official 12-part vector logo as a white OUTLINE, no fill, no magenta
 // (owner, 2026-11-29). Stroke weight is set in globals.css (.footer-logo) so it stays visible on phones.
 // LITE / server HTML: the finished mark. FULL: it waits as a ghost, draws itself on the first time
 // it scrolls into view, then deconstructs under the pointer and springs back (InteractiveLogo).
@@ -45,7 +45,7 @@ export function FooterLogo() {
   return (
     <div ref={ref} className="footer-logo text-zinc-100">
       {live ? (
-        <InteractiveLogo className="w-full" outline />
+        <InteractiveLogo className="w-full" outline mono />
       ) : (
         <svg
           viewBox={LOGO_VIEWBOX}
@@ -55,7 +55,7 @@ export function FooterLogo() {
         >
           <title>KITAMEN</title>
           {LOGO_PARTS.map((p) => (
-            <path key={p.id} d={p.d} fill="none" stroke={p.accent ? "#FF007F" : "currentColor"} />
+            <path key={p.id} d={p.d} fill="none" stroke="currentColor" />
           ))}
         </svg>
       )}

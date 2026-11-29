@@ -29,11 +29,13 @@ type Props = {
   intro?: boolean;
   /** Outline only: the mark is drawn as strokes and never filled (the footer's wordmark). */
   outline?: boolean;
+  /** One colour: the accents take the text colour too, instead of magenta. */
+  mono?: boolean;
   /** Receives replay/glitch controls once mounted. */
   onReady?: (handle: InteractiveLogoHandle) => void;
 };
 
-export function InteractiveLogo({ className, explodeOnHover = true, intro = true, outline = false, onReady }: Props) {
+export function InteractiveLogo({ className, explodeOnHover = true, intro = true, outline = false, mono = false, onReady }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const scope = useRef<Scope | null>(null);
 
@@ -169,8 +171,8 @@ export function InteractiveLogo({ className, explodeOnHover = true, intro = true
             data-part={p.id}
             data-accent={p.accent}
             d={p.d}
-            fill={p.accent ? ACCENT : "currentColor"}
-            stroke={p.accent ? ACCENT : "currentColor"}
+            fill={p.accent && !mono ? ACCENT : "currentColor"}
+            stroke={p.accent && !mono ? ACCENT : "currentColor"}
             strokeWidth={0.5}
             strokeOpacity={outline ? 1 : 0}
             fillOpacity={outline ? 0 : undefined}
