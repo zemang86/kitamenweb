@@ -36,7 +36,7 @@ export function ControllerSection() {
     <section
       aria-labelledby="what-we-do"
       data-stinger="01 What we do"
-      className="deconstruct relative border-b border-zinc-800"
+      className="deconstruct relative overflow-x-clip border-b border-zinc-800"
     >
       <StingerBand />
       <div className="deconstruct-stage mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-8 px-6 py-24 md:px-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">

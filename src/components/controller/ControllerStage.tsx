@@ -6,20 +6,28 @@ import { useExperience } from "@/components/experience/ExperienceProvider";
 // FULL-mode island for the controller section: loads the three.js scene as its own chunk,
 // maps the sticky section's scroll to deconstruction progress, and marks which service is
 // active (section[data-active]) so the server-rendered list highlights in step.
+// Behind the controller sits a mist canvas (controller-mist.ts) that vents steam as parts let go.
+const MAGENTA = "#ff007f";
+const VOLT = "#c6ff00";
 export function ControllerStage() {
   const { mode } = useExperience();
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const mistRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     if (mode !== "full" || !canvasRef.current) return;
     let disposed = false;
     let cleanup = () => {};
 
-    import("./controller-scene").then(({ createControllerScene, PHASES }) => {
+    Promise.all([import("./controller-scene"), import("./controller-mist")]).then(([{ createControllerScene, PHASES }, { createControllerMist }]) => {
       const canvas = canvasRef.current;
       const section = canvas?.closest<HTMLElement>(".deconstruct");
       if (disposed || !canvas || !section) return;
-      const scene = createControllerScene(canvas);
+      const scene = createControllerScene(canvas, { second: VOLT });
+      const mist = mistRef.current ? createControllerMist(mistRef.current, { a: MAGENTA, b: VOLT }) : null;
+      if (mist) mistRef.current!.style.opacity = "1";
+      let lastP = -1;
+      let lastActive = -1;
 
       // Desktop: the section is a tall sticky stage → progress = how far through it we are.
       // Mobile (no sticky): progress = how far the canvas has travelled through the viewport.
@@ -38,6 +46,15 @@ export function ControllerStage() {
         let active = 0;
         for (let i = 0; i < 4; i++) if (p >= PHASES[i] + 0.04) active = i + 1;
         section.dataset.active = String(active);
+        // steam: a wisp for every bit of travel through the deconstruct, a burst when a group lets go
+        if (mist && lastP >= 0) {
+          mist.setOpen(p);
+          const dp = Math.abs(p - lastP);
+          if (dp > 0 && dp < 0.2) mist.vent(dp * 9);
+          if (active !== lastActive) mist.vent(0.9);
+        }
+        lastP = p;
+        lastActive = active;
       };
       window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", onScroll);
@@ -49,6 +66,7 @@ export function ControllerStage() {
         window.removeEventListener("resize", onScroll);
         delete section.dataset.active;
         scene.dispose();
+        mist?.dispose();
       };
     });
 
@@ -62,6 +80,12 @@ export function ControllerStage() {
   return (
     // The scene listens on this wrapper: hover tilts, drag orbits (data-dragging / data-orbited are set there).
     <div className="group relative h-[52vh] cursor-grab touch-pan-y select-none data-[dragging]:cursor-grabbing lg:h-[86vh]">
+      {/* mist + steam: bigger than the stage so it has no visible edge (the shader fades it out) */}
+      <canvas
+        ref={mistRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-x-[14%] -inset-y-[7%] h-[114%] w-[128%] opacity-0 transition-opacity duration-1000"
+      />
       <canvas
         ref={canvasRef}
         aria-hidden="true"

@@ -17,7 +17,9 @@ import { LOGO_PARTS, LOGO_VIEWBOX } from "@/components/brand/logo-paths";
 const MAGENTA = new THREE.Color("#ff007f");
 export const PHASES = [0.12, 0.32, 0.52, 0.72, 0.92] as const;
 
-type Part = { obj: THREE.Object3D; offset: THREE.Vector3; phase: number };
+/** `lift`: extra travel along z during the LAST phase, when the shells part. The sticks and buttons
+ *  pop out in phase 3, so without it the top shell rises straight through them and hides them. */
+type Part = { obj: THREE.Object3D; offset: THREE.Vector3; phase: number; lift: number };
 
 const smooth = (x: number) => x * x * (3 - 2 * x);
 const window01 = (p: number, a: number, b: number) =>
@@ -168,8 +170,9 @@ export function createControllerScene(
     if (second) {
       // two-tone: magenta pooled left, the second colour right
       g.globalCompositeOperation = "lighter";
-      blob(92, 118, "#ff007f");
-      blob(168, 110, second);
+      // radii stop at the texture's edge, or the plane shows as a faint rectangle
+      blob(100, 100, "#ff007f");
+      blob(156, 100, second);
     } else blob(128, 128, "#ff007f");
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
@@ -244,10 +247,11 @@ export function createControllerScene(
     obj: THREE.Object3D,
     phase: number,
     offset: [number, number, number],
+    lift = 0,
   ) => {
     root.add(obj);
     obj.userData.home = obj.position.clone();
-    parts.push({ obj, offset: new THREE.Vector3(...offset), phase });
+    parts.push({ obj, offset: new THREE.Vector3(...offset), phase, lift });
     return obj;
   };
 
@@ -341,6 +345,8 @@ export function createControllerScene(
   }
 
   // 3 · sticks, d-pad, face buttons (tournament ops)
+  // They end above the lifted top shell (2.65) and its logo plate (3.7), clear of both.
+  const CONTROLS_LIFT = 2.9;
   for (const sx of [-1, 1]) {
     const stick = new THREE.Group();
     const stem = new THREE.Mesh(
@@ -358,7 +364,7 @@ export function createControllerScene(
     ring.position.z = 0.02;
     stick.add(stem, cap, ring);
     stick.position.set(sx * 1.0, -0.45, 0.45);
-    add(stick, 3, [sx * 0.2, -0.2, 1.7]);
+    add(stick, 3, [sx * 0.2, -0.2, 1.7], CONTROLS_LIFT);
   }
   const dpad = new THREE.Group();
   dpad.add(
@@ -370,7 +376,7 @@ export function createControllerScene(
   );
   dpad.add(dv);
   dpad.position.set(-2.05, 0.15, 0.48);
-  add(dpad, 3, [-0.3, 0.2, 1.4]);
+  add(dpad, 3, [-0.3, 0.2, 1.4], CONTROLS_LIFT);
   [
     [0, 0.32],
     [0.32, 0],
@@ -383,7 +389,7 @@ export function createControllerScene(
     );
     b.rotation.x = Math.PI / 2;
     b.position.set(2.05 + x, 0.15 + y, 0.48);
-    add(b, 3, [0.3 + x, 0.2 + y, 1.4 + i * 0.12]);
+    add(b, 3, [0.3 + x, 0.2 + y, 1.4 + i * 0.12], CONTROLS_LIFT);
   });
 
   // centre plate with the extruded KITAMEN logo (rides with the top shell)
@@ -424,6 +430,9 @@ export function createControllerScene(
     camera.aspect = w / h;
     camera.position.z = (w / h < 1 ? 21 : 17) / (opts.zoom ?? 1);
     camera.updateProjectionMatrix();
+    // keep the backdrop glow inside the view on narrow canvases, so the canvas edge never cuts it
+    const viewW = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * (camera.position.z - glow.position.z) * camera.aspect;
+    glow.scale.x = Math.min(1, (viewW * 0.96) / 13);
     dirty = true;
   };
   const ro = new ResizeObserver(resize);
@@ -501,13 +510,14 @@ export function createControllerScene(
       -0.6 + window01(p, 0, PHASES[0]) * 0.35 + p * 0.25 + tiltNow.x * 0.12 + orbitNow.x;
     root.rotation.x =
       -0.95 + tiltNow.y * 0.08 + window01(p, PHASES[3], PHASES[4]) * 0.15 + orbitNow.y;
-    for (const { obj, offset, phase } of parts) {
+    const coreK = window01(p, PHASES[3], PHASES[4]);
+    for (const { obj, offset, phase, lift } of parts) {
       const k = window01(p, PHASES[phase - 1], PHASES[phase]);
       obj.position
         .copy(obj.userData.home as THREE.Vector3)
         .addScaledVector(offset, k);
+      obj.position.z += lift * coreK;
     }
-    const coreK = window01(p, PHASES[3], PHASES[4]);
     traceMat.emissiveIntensity = 0.2 + coreK * 2.2;
     accentMat.emissiveIntensity = 0.35 + coreK * 0.6;
     rim.intensity = 40 + coreK * 60;
