@@ -820,3 +820,38 @@ html[data-mode="full"] .stinger-play > :not(.stinger) {
 @media (prefers-reduced-motion: reduce) {
   .nav-links, .nav-links a, .nav-toggle, .nav-toggle i { transition-duration: 0.01ms; transition-delay: 0ms; }
 }
+
+/* ---------------------------------------------------------------------------
+   Anatomy of an event: circuit pulses + draggable callouts (components/anatomy)
+--------------------------------------------------------------------------- */
+/* A pulse is a short volt dash that runs the length of a feed toward the board. Hidden unless
+   FULL mode; faster while the event is in Action; off while it is torn down. */
+.anatomy-pulse {
+  opacity: 0;
+  stroke-dasharray: 7 93;
+  stroke-dashoffset: 107;
+}
+html[data-mode="full"] .anatomy-pulse {
+  opacity: 0.95;
+  animation: anatomy-pulse 3.4s linear infinite;
+  transition: opacity 0.4s;
+}
+html[data-mode="full"] [data-phase="action"] .anatomy-pulse { animation-duration: 1.7s; }
+html[data-mode="full"] [data-phase="torn"] .anatomy-pulse { opacity: 0; }
+@keyframes anatomy-pulse {
+  from { stroke-dashoffset: 107; }
+  to { stroke-dashoffset: 7; }
+}
+.anatomy-callout {
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.anatomy-callout > path { transition: stroke 0.2s, fill 0.2s; }
+.anatomy-callout:hover > path,
+.anatomy-callout[data-dragging] > path { stroke: var(--color-volt); fill: #15151a; }
+.anatomy-callout[data-dragging] { cursor: grabbing; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-mode="full"] .anatomy-pulse { animation: none; opacity: 0; }
+}

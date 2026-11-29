@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { animate, createTimeline, stagger, utils, type JSAnimation, type Timeline } from "animejs";
 import { createDrawable } from "animejs/svg";
 import { useExperience } from "@/components/experience/ExperienceProvider";
+import { VB_H, VB_W, route } from "@/components/anatomy/anatomy-geometry";
 
 // FULL mode: wraps the server-rendered anatomy SVG with three controls (owner feedback 2026-11-29).
 //   Construct: the floor draws, layers drop in 1→6, labels and leader lines follow (plays on first view).
@@ -11,6 +12,7 @@ import { useExperience } from "@/components/experience/ExperienceProvider";
 //   Action:    the event running: crew walking, casters talking, the LED wall cycling, the stream
 //              signal pulsing, the crowd reacting. A loop, so it pauses off-screen and toggles off.
 // LITE / crawlers: no controls, the finished diagram and the full legend.
+// Both modes: the callout plates can be dragged; the leader re-routes in right angles as they move.
 
 type Phase = "built" | "torn" | "action";
 type Anim = JSAnimation | Timeline;
@@ -34,6 +36,7 @@ export function AnatomyStage({ children }: { children: React.ReactNode }) {
     const leaders = $<SVGPolylineElement>(".anatomy-leader");
     const legend = $<HTMLElement>(".anatomy-legend li", section);
     const fx = $<SVGElement>(".anatomy-fx");
+    const feeds = $<SVGPathElement>(".anatomy-feed");
 
     let step: Anim | null = null; // the current construct / tear-down timeline
     let loops: Anim[] = []; // action loops
@@ -54,8 +57,12 @@ export function AnatomyStage({ children }: { children: React.ReactNode }) {
       const first = !built;
       built = true;
       const tl = createTimeline({ defaults: { ease: "outQuart" } });
-      if (first) tl.add(createDrawable(grid), { draw: ["0 0", "0 1"], duration: 700, delay: stagger(25) }, 0);
-      const t0 = first ? 450 : 0;
+      // first build: the feeds power up toward the board, then its grid lights
+      if (first) {
+        tl.add(createDrawable(feeds), { draw: ["0 0", "0 1"], duration: 600, delay: stagger(50), ease: "inOutCubic" }, 0);
+        tl.add(createDrawable(grid), { draw: ["0 0", "0 1"], duration: 700, delay: stagger(14) }, 350);
+      }
+      const t0 = first ? 900 : 0;
       tl.add(layers, { opacity: 1, y: 0, duration: 520, delay: stagger(220) }, t0)
         .add(legend, { opacity: 1, duration: 300, delay: stagger(220) }, t0)
         .add(labels, { opacity: 1, duration: 200, delay: stagger(220) }, t0 + 250)
@@ -134,19 +141,32 @@ export function AnatomyStage({ children }: { children: React.ReactNode }) {
     };
     api.current = { go };
 
-    // First view: construct, as before. After that the loops only run while on screen.
-    const io = new IntersectionObserver(
-      ([en]) => {
-        visible = en.isIntersecting;
-        if (visible && !built) go("built");
-        loops.forEach((a) => (visible ? a.resume() : a.pause()));
-      },
-      { threshold: 0.3 },
-    );
-    io.observe(root);
+    // First view: construct. After that the loops only run while on screen. A scroll check rather
+    // than an IntersectionObserver: an observer set up during a busy page load can report its
+    // pre-scroll state late and then stay silent (seen in headless Chrome), leaving the stage unbuilt.
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const r = root.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const shown = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+      const now = shown >= Math.min(r.height, vh) * 0.3;
+      if (now === visible) return;
+      visible = now;
+      if (visible && !built) go("built");
+      loops.forEach((a) => (visible ? a.resume() : a.pause()));
+    };
+    const request = () => {
+      if (!raf) raf = requestAnimationFrame(check);
+    };
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    request();
 
     return () => {
-      io.disconnect();
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", request);
+      window.removeEventListener("resize", request);
       step?.revert();
       stopAction();
       utils.set(layers, { opacity: 1, y: 0 });
@@ -173,10 +193,63 @@ export function AnatomyStage({ children }: { children: React.ReactNode }) {
     );
   };
 
+  // Drag a callout: the plate follows the pointer (in SVG units) and its leader is re-routed.
+  useEffect(() => {
+    const svg = rootRef.current?.querySelector<SVGSVGElement>(".anatomy-svg");
+    if (!svg) return;
+    let drag: { el: SVGGElement; dx: number; dy: number } | null = null;
+    const toSvg = (e: PointerEvent) => {
+      const m = svg.getScreenCTM();
+      return m ? new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()) : new DOMPoint();
+    };
+    const onDown = (e: PointerEvent) => {
+      const el = (e.target as Element).closest<SVGGElement>(".anatomy-callout");
+      if (!el || (e.pointerType === "mouse" && e.button !== 0)) return;
+      e.preventDefault();
+      const p = toSvg(e);
+      drag = { el, dx: p.x - Number(el.dataset.x), dy: p.y - Number(el.dataset.y) };
+      el.setPointerCapture(e.pointerId);
+      el.dataset.dragging = "";
+      svg.appendChild(el.parentNode!); // bring this callout (leader, dot, plate) to the front
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!drag) return;
+      const { el, dx, dy } = drag;
+      const p = toSvg(e);
+      const w = Number(el.dataset.w);
+      // free to leave the sheet a little, never to get lost
+      const x = Math.min(VB_W + 140 - w, Math.max(-140, p.x - dx));
+      const y = Math.min(VB_H + 40, Math.max(-60, p.y - dy));
+      el.dataset.x = String(x);
+      el.dataset.y = String(y);
+      el.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)})`);
+      svg.querySelector(`.anatomy-leader[data-n="${el.dataset.n}"]`)?.setAttribute("d", route(Number(el.dataset.ax), Number(el.dataset.ay), x, y, w));
+    };
+    const onUp = (e: PointerEvent) => {
+      if (!drag) return;
+      if (drag.el.hasPointerCapture(e.pointerId)) drag.el.releasePointerCapture(e.pointerId);
+      delete drag.el.dataset.dragging;
+      drag = null;
+    };
+    svg.addEventListener("pointerdown", onDown);
+    svg.addEventListener("pointermove", onMove);
+    svg.addEventListener("pointerup", onUp);
+    svg.addEventListener("pointercancel", onUp);
+    return () => {
+      svg.removeEventListener("pointerdown", onDown);
+      svg.removeEventListener("pointermove", onMove);
+      svg.removeEventListener("pointerup", onUp);
+      svg.removeEventListener("pointercancel", onUp);
+    };
+  }, []);
+
   return (
-    <div ref={rootRef}>
+    <div ref={rootRef} data-phase={phase}>
       {mode === "full" && (
-        <div role="group" aria-label="Diagram controls" className="mb-5 flex lg:justify-end">
+        <div role="group" aria-label="Diagram controls" className="relative z-10 mb-5 flex items-center justify-between gap-4 lg:justify-end">
+          <p aria-hidden="true" className="chip max-sm:hidden">
+            <span className="text-volt">↔</span> Drag the callouts
+          </p>
           <div className="seg w-full lg:w-auto">
             {btn("torn", "Tear down", "↑")}
             {btn("built", "Construct", "↓")}

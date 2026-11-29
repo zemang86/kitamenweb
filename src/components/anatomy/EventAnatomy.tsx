@@ -1,35 +1,37 @@
 import { AnatomyStage } from "@/components/anatomy/AnatomyStage";
 import { Eyebrow } from "@/components/Eyebrow";
 import { StingerBand } from "@/components/stinger/StingerBand";
+import { NAME_X, P, PLATE_H, VB_H, VB_W, plateWidth, platePath, pts, route, type V3 } from "@/components/anatomy/anatomy-geometry";
 
 // "Anatomy of an event" (DIRECTION.md §3 row 4). A generated isometric SVG of a typical
 // KITAMEN esports event, one <g data-layer> per job, plus a server-rendered legend that says
-// what KITAMEN runs at each layer (the crawlable content). FULL mode (AnatomyStage) builds it
-// layer by layer and adds Tear down / Construct / Action. The Action-only parts below
-// (.anatomy-fx, .led-frame, .anatomy-ring, .crew-dot) start hidden and are decorative.
+// what KITAMEN runs at each layer (the crawlable content).
+//
+// Round 5 (owner, 2026-11-29): the event floor is a lit board sitting on a faint isometric circuit
+// board. Feed traces run into it from all sides and carry volt pulses (FULL mode); a signal run
+// goes from the broadcast rack to the stage. Callouts are plates with right-angle leaders and can
+// be dragged (AnatomyStage re-routes the line). Magenta = the things people look at (LED wall,
+// brand booth); volt = signal, data and power.
+//
+// FULL mode (AnatomyStage) builds it layer by layer and adds Tear down / Construct / Action. The
+// Action-only parts (.anatomy-fx, .led-frame, .anatomy-ring, .crew-dot) start hidden and are decorative.
 
-const C = Math.cos(Math.PI / 6);
-const S = 0.5;
-const U = 22; // px per world unit
-const OX = 320;
-const OY = 125;
+const VOLT = "#c6ff00";
+const MAGENTA = "#ff007f";
 
-type V3 = [number, number, number];
-const P = ([x, y, z]: V3) => [(x - y) * C * U + OX, (x + y) * S * U - z * U + OY] as const;
-const pts = (vs: V3[]) => vs.map((v) => P(v).map((n) => n.toFixed(1)).join(",")).join(" ");
-
-type Tone = "base" | "screen" | "accent" | "desk";
+type Tone = "base" | "screen" | "accent" | "desk" | "volt";
 const TONES: Record<Tone, [string, string, string]> = {
   // top, right face (x+w), left face (y+d)
-  base: ["#232329", "#18181c", "#121215"],
-  desk: ["#2b2b31", "#1d1d22", "#16161a"],
-  screen: ["#2a0016", "#ff007f", "#1a000e"],
-  accent: ["#ff007f", "#b3005a", "#80003f"],
+  base: ["#2a2a31", "#1c1c21", "#151519"],
+  desk: ["#33333b", "#222228", "#1a1a1f"],
+  screen: ["#2a0016", MAGENTA, "#1a000e"],
+  accent: [MAGENTA, "#b3005a", "#80003f"],
+  volt: [VOLT, "#8fb800", "#5f7a00"],
 };
 
 function Box({ x, y, z = 0, w, d, h, tone = "base" }: { x: number; y: number; z?: number; w: number; d: number; h: number; tone?: Tone }) {
   const [t, r, l] = TONES[tone];
-  const stroke = "#3f3f46";
+  const stroke = "#4a4a54";
   return (
     <g>
       <polygon points={pts([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]])} fill={r} stroke={stroke} strokeWidth={0.6} />
@@ -51,22 +53,91 @@ const CREW: [number, number][][] = [
 ];
 const CASTERS = [11.75, 12.85];
 
-/** Leader line from a world point to a label parked in a side column (left or right edge). */
-function Label({ at, side, y, text, n }: { at: V3; side: "left" | "right"; y: number; text: string; n: number }) {
-  const [ax, ay] = P(at);
-  const tx = side === "left" ? 16 : 744;
-  const end = side === "left" ? 176 : 584;
-  const elbow = side === "left" ? Math.max(end + 14, ax - 40) : Math.min(end - 14, ax + 40);
-  return (
-    <g className="anatomy-label">
-      <circle cx={ax} cy={ay} r={2.5} fill="#ff007f" />
-      <polyline className="anatomy-leader" points={`${ax},${ay} ${elbow},${y} ${end},${y}`} fill="none" stroke="#ff007f" strokeWidth={1} />
-      <text x={tx} y={y + 4} textAnchor={side === "left" ? "start" : "end"} fill="#e4e4e7" fontSize={11} fontFamily="var(--font-mono)" letterSpacing="0.08em">
-        {String(n).padStart(2, "0")} {text.toUpperCase()}
-      </text>
-    </g>
-  );
+// ---------------------------------------------------------------------------
+// The circuit board under the event (all on the floor plane, z = 0)
+// ---------------------------------------------------------------------------
+type V2 = [number, number];
+const FLOOR = { w: 20, d: 14 };
+const line2 = (ps: V2[]) => ps.map(([x, y], i) => `${i ? "L" : "M"}${P([x, y, 0]).map((n) => n.toFixed(1)).join(",")}`).join(" ");
+
+/** Feed traces: each starts far out and ENDS on the board's edge, so a pulse travels inward. */
+const FEEDS: V2[][] = [
+  [[-13, 2], [-6, 2], [-4, 4], [0, 4]],
+  [[-11, 11], [-5, 11], [-3, 9], [0, 9]],
+  [[6, -12], [6, -5], [4, -3], [4, 0]],
+  [[14, -10], [14, -4], [16, -2], [16, 0]],
+  [[31, 5], [25, 5], [23, 7], [20, 7]],
+  [[29, 13], [24, 13], [22, 11], [20, 11]],
+  [[9, 25], [9, 19], [10, 18], [10, 14]],
+  [[3, 24], [3, 18], [5, 16], [5, 14]],
+];
+/** Signal runs on the board itself: broadcast rack → stage, and rack → caster desk. */
+const SIGNALS: V2[][] = [
+  [[9.9, 12.4], [9.9, 10.6], [8.4, 9.1], [4.5, 9.1]],
+  [[9.2, 13.4], [7.5, 13.4]],
+];
+const CHIPS: [number, number, number, number][] = [
+  [-9, 5, 3, 2],
+  [24, -5, 3, 2],
+  [12, 19, 2, 3],
+  [-7, 16, 2, 2],
+  [26, 8, 2, 3],
+  [1, -8, 3, 2],
+];
+
+/** Background traces, generated once from a fixed seed (same on server and client, every build). */
+function backgroundTraces() {
+  let s = 2027;
+  const rnd = () => {
+    s = (s + 0x6d2b79f5) | 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const near = (x: number, y: number, m = 1.4) => x > -m && x < FLOOR.w + m && y > -m && y < FLOOR.d + m;
+  const out: V2[][] = [];
+  for (let i = 0; i < 160 && out.length < 46; i++) {
+    let x = Math.round(-20 + rnd() * 60);
+    let y = Math.round(-16 + rnd() * 46);
+    if (near(x, y)) continue;
+    const dir: V2 = rnd() < 0.5 ? [rnd() < 0.5 ? 1 : -1, 0] : [0, rnd() < 0.5 ? 1 : -1];
+    const path: V2[] = [[x, y]];
+    let ok = true;
+    for (let seg = 0; seg < 3 && ok; seg++) {
+      const len = 2 + Math.floor(rnd() * 6);
+      for (let t = 1; t <= len; t++) if (near(x + dir[0] * t, y + dir[1] * t)) ok = false;
+      if (!ok) break;
+      x += dir[0] * len;
+      y += dir[1] * len;
+      path.push([x, y]);
+      if (seg < 2) {
+        // a 45° jog, the way board traces change lanes
+        const j = 1 + Math.floor(rnd() * 2);
+        const side = rnd() < 0.5 ? 1 : -1;
+        const jx = x + (dir[0] + (dir[0] ? 0 : side)) * j;
+        const jy = y + (dir[1] + (dir[1] ? 0 : side)) * j;
+        if (near(jx, jy)) break;
+        x = jx;
+        y = jy;
+        path.push([x, y]);
+      }
+    }
+    if (ok && path.length > 2) out.push(path);
+  }
+  return out;
 }
+
+// ---------------------------------------------------------------------------
+// Callouts: anchor on the model (world), plate position on the sheet (screen)
+// ---------------------------------------------------------------------------
+const CALLOUTS: { name: string; at: V3; x: number; y: number }[] = [
+  { name: "Stage & LED wall", at: [0.75, 7, 6.3], x: 170, y: 36 }, // straight up
+  { name: "Player stations", at: [2.7, 10.4, 2], x: 10, y: 239 }, // straight across
+  { name: "Referee desk", at: [7.35, 7, 0.9], x: 460, y: 277 }, // straight across
+  { name: "Caster desk", at: [6.75, 12.25, 0.9], x: 150, y: 440 }, // straight down
+  { name: "Broadcast rack", at: [9.9, 13, 2.95], x: 300, y: 478 }, // straight down, one row lower
+  { name: "Crowd & brand zone", at: [16.5, 1.5, 1.85], x: 566, y: 204 }, // straight up
+];
 
 const layers = [
   {
@@ -96,18 +167,26 @@ const layers = [
 ];
 
 export function EventAnatomy() {
-  const grid: string[] = [];
-  for (let i = 0; i <= 20; i += 2) grid.push(`M${P([i, 0, 0]).join(",")} L${P([i, 14, 0]).join(",")}`);
-  for (let j = 0; j <= 14; j += 2) grid.push(`M${P([0, j, 0]).join(",")} L${P([20, j, 0]).join(",")}`);
+  // board grid: a line every unit, every second one heavier
+  const grid: { d: string; major: boolean }[] = [];
+  for (let i = 0; i <= FLOOR.w; i++) grid.push({ d: line2([[i, 0], [i, FLOOR.d]]), major: i % 2 === 0 });
+  for (let j = 0; j <= FLOOR.d; j++) grid.push({ d: line2([[0, j], [FLOOR.w, j]]), major: j % 2 === 0 });
+  // the wider sheet the board sits on
+  const sheet: string[] = [];
+  for (let i = -20; i <= 40; i += 2) sheet.push(line2([[i, -16], [i, 30]]));
+  for (let j = -16; j <= 30; j += 2) sheet.push(line2([[-20, j], [40, j]]));
+  const traces = backgroundTraces();
 
   const crowd: V3[] = [];
   for (let x = 12.5; x <= 18.5; x += 1.2) for (let y = 3; y <= 11.5; y += 1.1) crowd.push([x + ((y * 7) % 0.5), y, 0]);
 
+  const [fx, fy] = P([FLOOR.w / 2, FLOOR.d / 2, 0]);
+
   return (
-    <section aria-labelledby="anatomy" data-stinger="02 Anatomy of an event" className="anatomy border-b border-zinc-800 px-6 py-24 md:px-10 md:py-32">
+    <section aria-labelledby="anatomy" data-stinger="02 Anatomy of an event" className="anatomy overflow-clip border-b border-zinc-800 px-6 py-24 md:px-10 md:py-32">
       <StingerBand />
       <div className="mx-auto grid max-w-[1600px] grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-        <div>
+        <div className="relative z-10">
           <Eyebrow n="02">Anatomy of an event</Eyebrow>
           <h2 id="anatomy" className="display mt-4 text-[clamp(26px,2.7vw,42px)] leading-[1.02] text-white">
             Six layers. One crew.
@@ -126,12 +205,87 @@ export function EventAnatomy() {
         </div>
 
         <AnatomyStage>
-          <svg viewBox="0 0 760 520" role="img" aria-labelledby="anatomy-svg-title" className="anatomy-svg h-auto w-full">
+          <svg viewBox={`0 0 ${VB_W} ${VB_H}`} role="img" aria-labelledby="anatomy-svg-title" className="anatomy-svg h-auto w-full overflow-visible">
             <title id="anatomy-svg-title">Isometric diagram of an esports event: stage and LED wall, player stations, referee desk, caster desk, broadcast rack, crowd and brand zone</title>
+            <defs>
+              <radialGradient id="anatomy-fade" gradientUnits="userSpaceOnUse" cx={fx} cy={fy} r={620}>
+                <stop offset="0" stopColor="#fff" />
+                <stop offset="0.5" stopColor="#fff" stopOpacity="0.75" />
+                <stop offset="1" stopColor="#fff" stopOpacity="0" />
+              </radialGradient>
+              <mask id="anatomy-mask" maskUnits="userSpaceOnUse" x={-900} y={-700} width={2600} height={2000}>
+                <rect x={-900} y={-700} width={2600} height={2000} fill="url(#anatomy-fade)" />
+              </mask>
+            </defs>
+
+            {/* The circuit board the event sits on: decorative, bleeds past the diagram and fades out */}
+            <g aria-hidden="true" mask="url(#anatomy-mask)" fill="none">
+              {sheet.map((d, i) => (
+                <path key={i} d={d} stroke="#19191e" strokeWidth={0.7} />
+              ))}
+              {traces.map((t, i) => (
+                <g key={i} stroke="#34343e">
+                  <path d={line2(t)} strokeWidth={1} strokeLinejoin="round" />
+                  {[t[0], t[t.length - 1]].map(([x, y], k) => {
+                    const [cx, cy] = P([x, y, 0]);
+                    return <circle key={k} cx={cx} cy={cy} r={1.9} fill="#0a0a0b" strokeWidth={1} />;
+                  })}
+                </g>
+              ))}
+              {CHIPS.map(([x, y, w, d], i) => (
+                <g key={i}>
+                  <polygon points={pts([[x, y, 0], [x + w, y, 0], [x + w, y + d, 0], [x, y + d, 0]])} fill="#0f0f12" stroke="#34343c" strokeWidth={1} />
+                  {Array.from({ length: Math.round(w * 2) }, (_, k) => (
+                    <path key={k} d={line2([[x + 0.25 + k * 0.5, y - 0.45], [x + 0.25 + k * 0.5, y]])} stroke="#34343c" strokeWidth={1} />
+                  ))}
+                </g>
+              ))}
+              {FEEDS.map((f, i) => {
+                const [cx, cy] = P([f[0][0], f[0][1], 0]);
+                return (
+                  <g key={i}>
+                    <path className="anatomy-feed" d={line2(f)} stroke="#4a4a56" strokeWidth={1.3} strokeLinejoin="round" />
+                    <circle cx={cx} cy={cy} r={2.6} fill="#0a0a0b" stroke="#4a4a56" strokeWidth={1.2} />
+                  </g>
+                );
+              })}
+            </g>
+            {/* Power and data arriving: volt pulses along the feeds (FULL mode; static and hidden otherwise) */}
+            <g aria-hidden="true" fill="none">
+              {FEEDS.map((f, i) => (
+                <path
+                  key={i}
+                  className="anatomy-pulse"
+                  d={line2(f)}
+                  pathLength={100}
+                  stroke={VOLT}
+                  strokeWidth={1.6}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  style={{ animationDelay: `${-(i * 0.83) % 3.4}s` }}
+                />
+              ))}
+            </g>
+
             <g data-layer="0">
-              <polygon points={pts([[0, 0, 0], [20, 0, 0], [20, 14, 0], [0, 14, 0]])} fill="#0d0d10" />
-              {grid.map((d, i) => (
-                <path key={i} className="anatomy-grid" d={d} stroke="#27272a" strokeWidth={0.7} fill="none" />
+              {/* the board: a lit slab with an edge, so the event reads as sitting ON something */}
+              <polygon points={pts([[FLOOR.w, 0, 0], [FLOOR.w, FLOOR.d, 0], [FLOOR.w, FLOOR.d, -0.35], [FLOOR.w, 0, -0.35]])} fill="#111114" stroke="#3a3a44" strokeWidth={0.7} />
+              <polygon points={pts([[0, FLOOR.d, 0], [FLOOR.w, FLOOR.d, 0], [FLOOR.w, FLOOR.d, -0.35], [0, FLOOR.d, -0.35]])} fill="#0d0d10" stroke="#3a3a44" strokeWidth={0.7} />
+              <polygon points={pts([[0, 0, 0], [FLOOR.w, 0, 0], [FLOOR.w, FLOOR.d, 0], [0, FLOOR.d, 0]])} fill="#1a1a20" stroke="#565662" strokeWidth={0.9} />
+              {grid.map((g, i) => (
+                <path key={i} className="anatomy-grid" d={g.d} stroke={g.major ? "#3a3a45" : "#27272e"} strokeWidth={g.major ? 0.8 : 0.5} fill="none" />
+              ))}
+              {/* where each feed lands on the board's edge */}
+              {FEEDS.map((f, i) => {
+                const [cx, cy] = P([f[f.length - 1][0], f[f.length - 1][1], 0]);
+                return <rect key={i} x={cx - 2.5} y={cy - 2.5} width={5} height={5} fill={VOLT} opacity={0.85} />;
+              })}
+              {/* signal runs on the board: broadcast rack → stage, rack → caster desk */}
+              {SIGNALS.map((sg, i) => (
+                <g key={i} aria-hidden="true" fill="none" strokeLinejoin="round">
+                  <path d={line2(sg)} stroke={VOLT} strokeOpacity={0.3} strokeWidth={1.2} />
+                  <path className="anatomy-pulse" d={line2(sg)} pathLength={100} stroke={VOLT} strokeWidth={1.8} strokeLinecap="round" style={{ animationDelay: `${-i * 1.3}s` }} />
+                </g>
               ))}
             </g>
             <g data-layer="1">
@@ -188,41 +342,75 @@ export function EventAnatomy() {
                 {CASTERS.map((y, c) => {
                   const [hx, hy] = P([5.42, y, 1.55]);
                   return [-4, 0, 4].map((dx) => (
-                    <rect key={`${c}${dx}`} className="caster-meter" data-caster={c} x={hx + dx - 1.1} y={hy - 18} width={2.2} height={9} fill="#ff007f" style={{ transformBox: "fill-box", transformOrigin: "50% 100%" }} />
+                    <rect key={`${c}${dx}`} className="caster-meter" data-caster={c} x={hx + dx - 1.1} y={hy - 18} width={2.2} height={9} fill={MAGENTA} style={{ transformBox: "fill-box", transformOrigin: "50% 100%" }} />
                   ));
                 })}
               </g>
             </g>
             <g data-layer="5">
               <Box x={9.2} y={12.4} w={1.4} d={1.2} h={2.6} />
-              <Box x={9.25} y={12.5} z={2.6} w={0.2} d={1} h={0.35} tone="accent" />
+              <Box x={9.25} y={12.5} z={2.6} w={0.2} d={1} h={0.35} tone="volt" />
               {[0, 1, 2].map((i) => {
                 const [rx, ry] = P([9.35, 13, 3.1]);
-                return <circle key={i} className="anatomy-ring" aria-hidden="true" cx={rx} cy={ry} r={3} fill="none" stroke="#ff007f" strokeWidth={1.2} opacity={0} />;
+                return <circle key={i} className="anatomy-ring" aria-hidden="true" cx={rx} cy={ry} r={3} fill="none" stroke={VOLT} strokeWidth={1.2} opacity={0} />;
               })}
             </g>
             <g data-layer="6">
               {crowd.map(([x, y], i) => {
                 const [cx, cy] = P([x, y, 0.35]);
-                return <circle key={i} className="crowd-dot" cx={cx} cy={cy} r={2.6} fill={i % 9 === 0 ? "#ff007f" : "#52525b"} />;
+                return <circle key={i} className="crowd-dot" cx={cx} cy={cy} r={2.6} fill={i % 9 === 0 ? MAGENTA : i % 9 === 4 ? VOLT : "#6b6b76"} />;
               })}
               <Box x={15} y={0.6} w={3} d={1.8} h={1.6} />
               <Box x={15} y={0.6} z={1.6} w={3} d={1.8} h={0.25} tone="accent" />
             </g>
             <g className="anatomy-fx" opacity={0} aria-hidden="true">
-              {CREW.map((route, i) => {
-                const sp = route.map((v) => P([v[0], v[1], 0.3]).map((n) => Number(n.toFixed(1))));
+              {CREW.map((r, i) => {
+                const sp = r.map((v) => P([v[0], v[1], 0.3]).map((n) => Number(n.toFixed(1))));
                 return (
-                  <circle key={i} className="crew-dot" data-route={JSON.stringify(sp)} cx={sp[0][0]} cy={sp[0][1]} r={3.2} fill="#fafafa" stroke="#ff007f" strokeWidth={1.5} />
+                  <circle key={i} className="crew-dot" data-route={JSON.stringify(sp)} cx={sp[0][0]} cy={sp[0][1]} r={3.2} fill="#fafafa" stroke={MAGENTA} strokeWidth={1.5} />
                 );
               })}
             </g>
-            <Label n={1} at={[0.75, 9, 5.6]} side="left" y={70} text="Stage & LED wall" />
-            <Label n={2} at={[2.7, 10.4, 2]} side="left" y={205} text="Player stations" />
-            <Label n={3} at={[7.35, 7, 0.9]} side="right" y={140} text="Referee desk" />
-            <Label n={4} at={[6.75, 12.25, 0.9]} side="left" y={390} text="Caster desk" />
-            <Label n={5} at={[9.9, 13, 2.95]} side="left" y={450} text="Broadcast rack" />
-            <Label n={6} at={[16.5, 1.5, 1.85]} side="right" y={225} text="Crowd & brand zone" />
+
+            {/* Callouts. ≥640px: a plate + right-angle leader per layer, draggable (AnatomyStage).
+                Below that the plates would be unreadably small, so each anchor gets a numbered pin
+                that matches the legend. */}
+            {CALLOUTS.map((c, i) => {
+              const [ax, ay] = P(c.at);
+              const w = plateWidth(c.name);
+              const n = String(i + 1).padStart(2, "0");
+              return (
+                <g key={c.name} className="anatomy-label">
+                  <path className="anatomy-leader max-sm:hidden" data-n={i} d={route(ax, ay, c.x, c.y, w)} fill="none" stroke="#b4b4be" strokeWidth={1} />
+                  <circle className="max-sm:hidden" cx={ax} cy={ay} r={6} fill="none" stroke={VOLT} strokeOpacity={0.35} strokeWidth={1} />
+                  <circle className="max-sm:hidden" cx={ax} cy={ay} r={2.6} fill={VOLT} />
+                  <g className="sm:hidden" aria-hidden="true">
+                    <circle cx={ax} cy={ay} r={15} fill="#0d0d10" stroke={VOLT} strokeWidth={1.5} />
+                    <text x={ax} y={ay + 5.5} textAnchor="middle" fill="#fafafa" fontSize={15} fontFamily="var(--font-mono)">
+                      {i + 1}
+                    </text>
+                  </g>
+                  <g
+                    className="anatomy-callout max-sm:hidden"
+                    data-n={i}
+                    data-ax={ax.toFixed(1)}
+                    data-ay={ay.toFixed(1)}
+                    data-x={c.x}
+                    data-y={c.y}
+                    data-w={w}
+                    transform={`translate(${c.x},${c.y})`}
+                  >
+                    <path d={platePath(w)} fill="#0d0d10" stroke="#52525b" strokeWidth={1} />
+                    <text x={10} y={PLATE_H / 2 + 4} fill={VOLT} fontSize={11} fontFamily="var(--font-mono)" letterSpacing="0.08em">
+                      {n}
+                    </text>
+                    <text x={NAME_X} y={PLATE_H / 2 + 4} fill="#f4f4f5" fontSize={11} fontFamily="var(--font-mono)" letterSpacing="0.08em">
+                      {c.name.toUpperCase()}
+                    </text>
+                  </g>
+                </g>
+              );
+            })}
           </svg>
         </AnatomyStage>
       </div>
