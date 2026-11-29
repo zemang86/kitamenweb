@@ -737,6 +737,8 @@ html[data-mode="full"] .stinger-play > :not(.stinger) {
     opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.3s,
     transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
 }
+/* Pixel look (StingerBand's default): the blocks are drawn on a canvas, crisp at any zoom */
+.stinger[data-look="pixel"] canvas { image-rendering: pixelated; }
 
 .stinger-hud {
   position: fixed;
