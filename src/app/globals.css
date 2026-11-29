@@ -316,3 +316,15 @@ html[data-mode="full"] .live-dot {
    (An attribute, not a class: React owns <html className> and resets it on hydration.) */
 .boot-overlay { display: none; }
 html[data-boot] .boot-overlay { display: block; }
+
+/* Controller deconstruct (FULL mode = tall sticky stage scrubbed by scroll) */
+@media (min-width: 1024px) {
+  html[data-mode="full"] .deconstruct { height: 420vh; }
+  html[data-mode="full"] .deconstruct-stage { position: sticky; top: 0; min-height: 100vh; padding-top: 5rem; padding-bottom: 2rem; }
+}
+html[data-mode="full"] .deconstruct[data-active] .deconstruct-list li { opacity: 0.35; }
+html[data-mode="full"] .deconstruct[data-active="0"] .deconstruct-list li { opacity: 1; }
+html[data-mode="full"] .deconstruct[data-active="1"] li[data-step="1"],
+html[data-mode="full"] .deconstruct[data-active="2"] li[data-step="2"],
+html[data-mode="full"] .deconstruct[data-active="3"] li[data-step="3"],
+html[data-mode="full"] .deconstruct[data-active="4"] li[data-step="4"] { opacity: 1; }

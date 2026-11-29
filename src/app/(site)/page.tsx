@@ -1,13 +1,13 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { ControlRoomHero } from "@/components/hero/ControlRoomHero";
+import { ControllerSection } from "@/components/controller/ControllerSection";
 import { HeadingTitle } from "@/components/HeadingTitle";
 import { Button } from "@/components/Button";
 import { ProjectCard } from "@/components/ProjectCard";
 import { EnquiryCTA } from "@/components/EnquiryCTA";
 import { FadeIn } from "@/components/home2/FadeIn";
 import { works } from "@/lib/works";
-import { services, servicesHub } from "@/lib/services";
+import { servicesHub } from "@/lib/services";
 
 // Root layout no longer sets a canonical (it leaked "/" onto every page that
 // forgot its own); the homepage declares it here. OG/Twitter come from the root.
@@ -126,49 +126,11 @@ export default function Home() {
             ))}
           </dl>
         </section>
+      </div>
 
-        {/* Services */}
-        <section className="border-b border-zinc-800 px-6 py-24 md:px-10 md:py-32">
-          <FadeIn className="mx-auto max-w-[800px] text-center">
-            <HeadingTitle title="What We Do" index="01" />
-            <p className="text-body mt-8 text-zinc-300">
-              Four ways to work with us. Pick one, or combine them — most
-              projects mix a tournament, a brand activation and a livestream.
-            </p>
-          </FadeIn>
-          <ul className="mx-auto mt-16 grid max-w-[1200px] grid-cols-1 gap-6 md:grid-cols-2">
-            {services.map((s) => (
-              <li key={s.slug}>
-                <Link
-                  href={`/services/${s.slug}`}
-                  className="flex h-full flex-col rounded-2xl border border-zinc-800 bg-zinc-950 p-8 transition-colors hover:border-accent"
-                >
-                  {s.brand ? (
-                    <p className="text-h6sm text-accent">{s.brand}</p>
-                  ) : null}
-                  <h3 className="text-h4 mt-3 text-white">{s.name}</h3>
-                  <p className="text-body mt-4 flex-1 text-zinc-300">
-                    {s.cardSummary}
-                  </p>
-                  <span className="text-h6sm mt-6 text-zinc-200">
-                    See how it works →
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p className="text-body-sm mt-10 text-center text-zinc-400">
-            Just need a PS5, racing sim or VR for a party or small event?{" "}
-            <a
-              href={servicesHub.rentalsHref}
-              className="text-zinc-200 underline decoration-zinc-600 underline-offset-4 hover:text-white"
-            >
-              See rentals
-            </a>
-            .
-          </p>
-        </section>
+      <ControllerSection />
 
+      <div className="mx-auto w-full max-w-[1600px]">
         {/* Selected work */}
         <section className="border-b border-zinc-800 px-6 py-24 md:px-10 md:py-32">
           <FadeIn className="mx-auto max-w-[800px] text-center">
