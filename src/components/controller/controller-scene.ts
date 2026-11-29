@@ -15,6 +15,7 @@ import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
 import { LOGO_PARTS, LOGO_VIEWBOX } from "@/components/brand/logo-paths";
 
 const MAGENTA = new THREE.Color("#ff007f");
+const BASE_FOV = 32;
 export const PHASES = [0.12, 0.32, 0.52, 0.72, 0.92] as const;
 
 /** `lift`: extra travel along z during the LAST phase, when the shells part. The sticks and buttons
@@ -138,7 +139,7 @@ export function createControllerScene(
   const envTex = pmrem.fromScene(envScene, 0.02).texture;
   scene.environment = envTex;
 
-  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+  const camera = new THREE.PerspectiveCamera(BASE_FOV, 1, 0.1, 100);
   camera.position.set(0, 0.6, 15);
 
   const key = new THREE.DirectionalLight(0xffffff, 0.9);
@@ -426,13 +427,26 @@ export function createControllerScene(
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
     if (!w || !h) return;
+    // The canvas may overscan its stage (ControllerStage makes it wider and taller than the column,
+    // so an orbited, fully deconstructed controller isn't cut off at the column's edge). Framing is
+    // worked out from the STAGE: same controller size and position as a stage-sized canvas, just
+    // with more room around it.
+    const stage = canvas.parentElement;
+    const sw = stage?.clientWidth || w;
+    const sh = stage?.clientHeight || h;
+    const half = Math.tan(THREE.MathUtils.degToRad(BASE_FOV / 2));
     renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.position.z = (w / h < 1 ? 21 : 17) / (opts.zoom ?? 1);
-    camera.updateProjectionMatrix();
-    // keep the backdrop glow inside the view on narrow canvases, so the canvas edge never cuts it
-    const viewW = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * (camera.position.z - glow.position.z) * camera.aspect;
-    glow.scale.x = Math.min(1, (viewW * 0.96) / 13);
+    camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(half * (h / sh)));
+    camera.position.z = (sw / sh < 1 ? 21 : 17) / (opts.zoom ?? 1);
+    // The overscan can be lopsided (lots of room on the list's side, little on the other), so the
+    // controller sits off the canvas's centre: render the matching slice of a wider, centred view.
+    const cx = stage ? stage.getBoundingClientRect().left - canvas.getBoundingClientRect().left + sw / 2 : w / 2;
+    const fullW = 2 * Math.max(cx, w - cx);
+    camera.aspect = fullW / h;
+    camera.setViewOffset(fullW, h, fullW / 2 - cx, 0, w, h); // also updates the projection matrix
+    // keep the backdrop glow inside the stage on narrow screens
+    const stageViewW = 2 * half * (camera.position.z - glow.position.z) * (sw / sh);
+    glow.scale.x = Math.min(1, (stageViewW * 0.96) / 13);
     dirty = true;
   };
   const ro = new ResizeObserver(resize);

@@ -86,10 +86,14 @@ export function ControllerStage() {
         aria-hidden="true"
         className="pointer-events-none absolute -inset-x-[14%] -inset-y-[7%] h-[114%] w-[128%] opacity-0 transition-opacity duration-1000"
       />
+      {/* The controller's canvas overscans the stage (the scene keeps the framing): orbiting a fully
+          deconstructed controller swings parts well outside the column, and they pass behind the
+          service list instead of being cut off at the column's edge. Most of the extra room is on
+          the list's side; the section clips whatever runs past the viewport. */}
       <canvas
         ref={canvasRef}
         aria-hidden="true"
-        className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-700 [&.is-live]:opacity-100"
+        className="absolute -inset-y-[12%] -left-[90%] h-[124%] w-[204%] opacity-0 transition-opacity duration-700 [&.is-live]:opacity-100"
       />
       <p
         aria-hidden="true"
