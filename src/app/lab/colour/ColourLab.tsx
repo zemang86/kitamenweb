@@ -109,10 +109,10 @@ function ControllerPreview({ second }: { second: string }) {
     if (!canvas) return;
     let disposed = false;
     let cleanup = () => {};
-    import("@/components/controller/controller-scene")
-      .then(({ createControllerScene }) => {
+    import("@/components/controller/v2/controller-scene-v2")
+      .then(({ createControllerV2 }) => {
         if (disposed) return;
-        const scene = createControllerScene(canvas, { second, zoom: 1.55 });
+        const scene = createControllerV2(canvas, { second, zoom: 1.55 });
         api.current = scene;
         scene.setProgress(0.86);
         cleanup = () => {

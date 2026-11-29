@@ -37,7 +37,7 @@ Follow `SYSTEM.md` §8 (state of each page, principles, order, what each page be
 
 The owner's words over the session: the first version "looks suck" (it was then re-lit and re-materialled), "we deal with the controller design afterwards", and now "work with you to enhance the controller 3D model". The section around it is finished: mist and steam, volt lighting, drag to orbit, pinned on every screen size, services linked to the deconstruct. **What is open is the object itself.**
 
-How it is built today (`src/components/controller/controller-scene.ts`, about 600 lines, procedural, no model file):
+How v1 was built (`src/components/controller/controller-scene.ts`, deleted 2026-11-30; kept here as history):
 - **Shape:** one 2D outline (`controllerShape()`, bezier curves, about 6 units wide) extruded twice with bevels: a gloss-black top shell and a gunmetal bottom shell. A magenta seam tube runs between them along an offset of the same outline.
 - **Parts and phases:** every part is added with `add(obj, phase, offset, lift)`. `PHASES = [0.12, 0.32, 0.52, 0.72, 0.92]` are scroll-progress thresholds. Phase 1 triggers + bumpers (broadcast) · 2 grips (activations) · 3 sticks, d-pad, face buttons (tournament ops) · 4 shells part to show the core (PlayPod setups): a PCB plate, nine random-length traces, a chip with the logo. `lift` is extra z-travel during phase 4 so the controls end above the lifted shell.
 - **Materials:** `MeshPhysicalMaterial` with clearcoat for the shells and keys, rubber for grips and stick caps, `MeshBasicMaterial` for the seam and stick rings, emissive magenta for triggers and one face button.
@@ -54,18 +54,22 @@ Constraints for any redesign:
 - Lite mode shows no controller at all, so nothing readers need may live only in the 3D.
 - Where volt lives on the object is undecided. Today it is light only (rim, softbox, glow, traces). Magenta is the seam, triggers, stick rings and one button.
 
-#### Track B progress: controller v2 in the lab (2026-11-30)
+#### Track B: controller v2 is LIVE on the homepage (2026-11-30, owner: "consider done")
 
-Owner's brief: ergonomic form; a hollow body "like an actual case in a mould"; holes where the buttons go; finishes (white, silver, black, pink) with a matte body and shiny buttons; a slider to show the wireframe; more polygons. Built as a **separate v2 scene on `/lab/controller`**. The homepage still runs v1 until the owner approves the form.
+Owner's brief: ergonomic form; a hollow body "like an actual case in a mould"; holes where the buttons go; finishes (white, silver, black, pink) with a matte body and shiny buttons; a wireframe view; more polygons. Then: grips travel further at full deconstruct; the logo as a glowing outline (touchpad and core chip); triggers and bumpers with the grip's dot texture; the wireframe as a whole-object transition, **not** a split comparison; and the finish selector + wireframe toggle on the landing page. v1 (`controller-scene.ts`) is deleted; "how it is built today" below describes v1 and is history.
 
 - `src/components/controller/v2/sheet.ts`: the shell mesher. A part's plan view is a 2D distance field; marching squares meshes it; each vertex is lifted by an outer and an inner height field and every boundary edge gets a wall. Result: a hollow moulding with real wall thickness and exact cut-outs. Also returns a quad-style wireframe and the edge loops.
-- `v2/form.ts`: the controller's form in one place: outline (blended distance shapes), thickness (handles swell at the back), `bend` (handles sweep backwards), and every cut-out (sticks, d-pad, buttons, pills, logo window, shoulder notches, grip windows, screw holes, vents). Layout constants are shared by the holes and the parts that sit in them.
-- `v2/parts.ts`: lathe-turned sticks and buttons, sculpted triggers, screw posts, `quadWire()`.
-- `v2/controller-scene-v2.ts`: same contract as v1 (`PHASES`, `setProgress`, orbit, `{ second, zoom }`) plus `finish`, `detail`, `zoomOpen`, `freeOrbit`, and `setFinish()`, `setWipe(amount, "wire" | "xray")`, `setOrbit()`, `stats()`.
-- The grips (v1's two capsules, which the owner could not read) are now rubber grip panels set into windows in both shells of each handle.
-- Size: 216,400 triangles at desktop detail, 98,812 at phone detail. Frame time on real hardware not measured yet (the lab shows it live).
-- Lab state is in the URL: `?finish=white&p=1&wipe=0.5&mode=xray&yaw=0.6&pitch=0.95&zoom=2`.
-- **Next:** owner feedback on the form; then swap v2 into `ControllerStage.tsx` (camera y differs: v2 looks lower) and retire v1 + `/lab/colour`'s use of it; the core/board is still only lightly designed.
+- `v2/form.ts`: the controller's form in one place: outline (blended distance shapes), thickness (handles swell at the back), `bend` (handles sweep backwards), and every cut-out. Layout constants are shared by the holes and the parts that sit in them.
+- `v2/parts.ts`: lathe-turned sticks and buttons, sculpted triggers and bumpers, screw posts, `quadWire()`, the dot bump texture.
+- `v2/controller-scene-v2.ts`: `createControllerV2(canvas, { second, zoom, zoomOpen, finish, detail, freeOrbit })` → `{ ready, setProgress, setFinish, setWire, setOrbit, stats, dispose }`. `PHASES` is exported from here.
+  - **Build is stepped:** the parts are built one step per task (`ready` resolves at the end), so the main thread is never held long. Measured: 150 ms total / longest step 38 ms on desktop; 329 ms / 85 ms with 4x CPU throttling at phone detail. `performance.getEntriesByName("controller-build")` reports it.
+  - **Wireframe (`setWire(0..1)`, eased):** the solid is drawn, a full-screen quad fades that picture to a 14% ghost, then every part's wireframe is drawn with the depth buffer cleared, so the inside shows through. At 0 it is a single ordinary pass.
+  - **Layers:** 0 solids, 1 wireframe lines, 2 blueprint edges, 3 backdrop glow.
+  - A press that starts on a `button` / `a` / `input` / `[data-no-orbit]` inside the stage does not start an orbit (the stage captures the pointer, which would swallow the click).
+- **Homepage (`ControllerStage.tsx`):** v2 with `zoom: 1.08, zoomOpen: 0.8` (it pulls back as it opens: fully open it spans about twice the closed controller). On the stage: four finish swatches (default black) and a Wireframe toggle, 44px targets, shown once the model is built. "Drag to orbit" moved to the top-right.
+- **Lab (`/lab/controller`):** free orbit, scroll to zoom, every control, state in the URL: `?finish=white&p=1&wire=1&yaw=0.6&pitch=0.95&zoom=2`. `/lab/colour` now uses v2 as well.
+- Size: 216,400 triangles at desktop detail, 98,812 at phone detail. Frame time on real hardware not measured (headless is software rendering): the lab shows ms/frame live.
+- **Open:** real-phone check of frame rate; the core/board is only lightly designed; the default finish (black) is my choice, not the owner's.
 
 Weak points of v1 (what v2 set out to fix): the silhouette is a flat extrusion (no sculpted grips or shoulder curvature); the sticks, d-pad and buttons are primitives; the core is a plate with random lines rather than a designed board; there is no surface detail (panel lines, texture, screws, ports, LEDs); the bottom shell is the same outline as the top.
 
@@ -199,7 +203,7 @@ Things the owner may still want here: more/less visible circuit (stroke colours 
 
 **Next, in the owner's words:** "we deal with the controller design afterwards", so the controller's own redesign (shape, materials, where volt lives on the object) is the next likely ask. `/lab/colour` still shows all three candidates; it can be deleted or turned into a volt-only style sheet once the owner is done comparing.
 
-**Controller canvas overscan (`7507f07`):** the canvas is wider and taller than its column so an orbited, fully deconstructed controller is not cut at the column edge (owner saw it "clipped by the 4 pillars"). `controller-scene.ts` `resize()` frames from the stage (the canvas's parent) and uses `camera.setViewOffset`, so resizing the canvas in `ControllerStage.tsx` never changes the controller's size or position.
+**Controller canvas overscan (`7507f07`):** the canvas is wider and taller than its column so an orbited, fully deconstructed controller is not cut at the column edge (owner saw it "clipped by the 4 pillars"). The scene's `resize()` (now in `v2/controller-scene-v2.ts`) frames from the stage (the canvas's parent) and uses `camera.setViewOffset`, so resizing the canvas in `ControllerStage.tsx` never changes the controller's size or position.
 
 **Mist notes:** `components/controller/controller-mist.ts`; strength is the `ma` line in the shader, steam decay is `STEAM_HALF_LIFE_S`, and `ControllerStage.tsx` decides when to vent (`mist.vent`).
 

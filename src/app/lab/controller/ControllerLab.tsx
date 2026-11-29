@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import type { ControllerV2Handle, FinishId } from "@/components/controller/v2/controller-scene-v2";
 
-// Lab for the v2 controller model (owner round, 2026-11-29): a hollow moulded case with cut-outs,
-// four finishes, a wireframe / x-ray wipe. Nothing here is wired into the homepage: that still
-// runs controller-scene.ts until this is approved. Local review page, noindex.
+// Lab for the controller model (v2: a hollow moulded case with cut-outs, four finishes, a solid to
+// wireframe view). The homepage runs the same scene; this page adds free orbit, zoom and every
+// control, and its state can be set from the URL. Local review page, noindex.
 
 export type LabState = { finish: FinishId; progress: number; wire: number; yaw: number; pitch: number; zoom: number };
 
@@ -76,7 +76,7 @@ export function ControllerLab({ initial }: { initial: LabState }) {
       <div className="mx-auto max-w-[1500px]">
         <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
           <h1 className="display text-[clamp(24px,2.6vw,36px)]">Controller v2</h1>
-          <p className="text-label-xs text-zinc-500">Lab · drag to orbit, scroll to zoom · the homepage keeps the old model until this is approved</p>
+          <p className="text-label-xs text-zinc-500">Lab · drag to orbit, scroll to zoom</p>
         </div>
 
         <div className="mt-5 grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">

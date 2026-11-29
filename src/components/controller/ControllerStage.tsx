@@ -1,18 +1,35 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useExperience } from "@/components/experience/ExperienceProvider";
+import type { ControllerV2Handle, FinishId } from "./v2/controller-scene-v2";
 
 // FULL-mode island for the controller section: loads the three.js scene as its own chunk,
 // maps the sticky section's scroll to deconstruction progress, and marks which service is
 // active (section[data-active]) so the server-rendered list highlights in step.
 // Behind the controller sits a mist canvas (controller-mist.ts) that vents steam as parts let go.
+// Two controls sit on the stage: the case finish, and a solid / wireframe view.
 const MAGENTA = "#ff007f";
 const VOLT = "#c6ff00";
+const FINISHES: { id: FinishId; label: string; hex: string }[] = [
+  { id: "black", label: "Black", hex: "#17171b" },
+  { id: "white", label: "White", hex: "#f3f3f5" },
+  { id: "silver", label: "Silver", hex: "#b9bcc3" },
+  { id: "pink", label: "Pink", hex: MAGENTA },
+];
 export function ControllerStage() {
   const { mode } = useExperience();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const mistRef = useRef<HTMLCanvasElement>(null);
+  const sceneRef = useRef<ControllerV2Handle | null>(null);
+  const [finish, setFinish] = useState<FinishId>("black");
+  const [wire, setWire] = useState(false);
+  const [live, setLive] = useState(false);
+  // the scene is built later, from inside an effect: it must start from whatever is chosen by then
+  const view = useRef({ finish, wire });
+  useEffect(() => {
+    view.current = { finish, wire };
+  }, [finish, wire]);
 
   useEffect(() => {
     if (mode !== "full" || !canvasRef.current) return;
@@ -20,11 +37,20 @@ export function ControllerStage() {
     let cleanup = () => {};
 
     const start = () =>
-      Promise.all([import("./controller-scene"), import("./controller-mist")]).then(([{ createControllerScene, PHASES }, { createControllerMist }]) => {
+      Promise.all([import("./v2/controller-scene-v2"), import("./controller-mist")]).then(([{ createControllerV2, PHASES }, { createControllerMist }]) => {
       const canvas = canvasRef.current;
       const section = canvas?.closest<HTMLElement>(".deconstruct");
       if (disposed || !canvas || !section) return;
-      const scene = createControllerScene(canvas, { second: VOLT });
+      // it pulls back as it comes apart: fully open, the parts span about twice the closed controller
+      const scene = createControllerV2(canvas, { second: VOLT, finish: view.current.finish, zoom: 1.08, zoomOpen: 0.8 });
+      scene.setWire(view.current.wire ? 1 : 0, true);
+      sceneRef.current = scene;
+      // the model is built over several tasks: show it, and its controls, once it is whole
+      scene.ready.then(() => {
+        if (disposed) return;
+        canvas.classList.add("is-live");
+        setLive(true);
+      });
       const mist = mistRef.current ? createControllerMist(mistRef.current, { a: MAGENTA, b: VOLT }) : null;
       if (mist) mistRef.current!.style.opacity = "1";
       let lastP = -1;
@@ -60,12 +86,13 @@ export function ControllerStage() {
       window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", onScroll);
       onScroll();
-      canvas.classList.add("is-live");
 
       cleanup = () => {
         window.removeEventListener("scroll", onScroll);
         window.removeEventListener("resize", onScroll);
         delete section.dataset.active;
+        sceneRef.current = null;
+        setLive(false);
         scene.dispose();
         mist?.dispose();
       };
@@ -101,7 +128,10 @@ export function ControllerStage() {
   if (mode !== "full") return null;
   return (
     // The scene listens on this wrapper: hover tilts, drag orbits (data-dragging / data-orbited are set there).
-    <div className="group relative h-full min-h-[200px] cursor-grab touch-pan-y select-none data-[dragging]:cursor-grabbing lg:h-[86vh]">
+    <div
+      data-live={live ? "" : undefined}
+      className="group relative h-full min-h-[200px] cursor-grab touch-pan-y select-none data-[dragging]:cursor-grabbing lg:h-[86vh]"
+    >
       {/* mist + steam: bigger than the stage so it has no visible edge (the shader fades it out) */}
       <canvas
         ref={mistRef}
@@ -119,10 +149,54 @@ export function ControllerStage() {
       />
       <p
         aria-hidden="true"
-        className="chip pointer-events-none absolute bottom-3 right-3 transition-opacity duration-500 group-data-[orbited]:opacity-0"
+        className="chip pointer-events-none absolute right-3 top-3 opacity-0 transition-opacity duration-500 group-data-[live]:opacity-100 group-data-[orbited]:opacity-0"
       >
         <span className="text-accent">↔</span> Drag to orbit
       </p>
+      {/* Finish + view. Real buttons over the canvas: the scene ignores a press that starts on one,
+          so they click instead of starting an orbit. Each is a 44px target. */}
+      <div
+        role="group"
+        aria-label="Controller view"
+        className="pointer-events-none invisible absolute inset-x-0 bottom-0 z-10 flex cursor-default items-center justify-between gap-2 opacity-0 transition-opacity duration-700 group-data-[live]:visible group-data-[live]:opacity-100 lg:bottom-2"
+      >
+        <div className="pointer-events-auto -ml-2.5 flex">
+          {FINISHES.map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              aria-label={`${f.label} controller`}
+              aria-pressed={finish === f.id}
+              onClick={() => {
+                setFinish(f.id);
+                sceneRef.current?.setFinish(f.id);
+              }}
+              className="group/swatch grid size-11 place-items-center"
+            >
+              <span
+                className="shape-sm block size-5 border border-white/25 outline-2 outline-offset-2 outline-transparent transition-[outline-color,transform] group-hover/swatch:scale-110 group-aria-pressed/swatch:outline-white"
+                style={{ background: f.hex, outlineStyle: "solid" }}
+              />
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          aria-pressed={wire}
+          onClick={() => {
+            setWire(!wire);
+            sceneRef.current?.setWire(wire ? 0 : 1);
+          }}
+          className="group/wire pointer-events-auto grid h-11 place-items-center"
+        >
+          <span className="chip bg-black/50 backdrop-blur-sm transition-colors group-hover/wire:text-white group-aria-pressed/wire:border-volt group-aria-pressed/wire:text-volt">
+            <svg aria-hidden="true" viewBox="0 0 12 12" className="size-3" fill="none" stroke="currentColor" strokeWidth="1">
+              <path d="M.5.5h11v11H.5zM4.2.5v11M7.8.5v11M.5 4.2h11M.5 7.8h11" />
+            </svg>
+            Wireframe
+          </span>
+        </button>
+      </div>
     </div>
   );
 }

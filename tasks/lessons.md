@@ -40,3 +40,12 @@ then never fired again in headless Chrome, so the footer wordmark and the anatom
 several debugging rounds because some runs passed.
 **How to apply:** see `FooterLogo.tsx` and `AnatomyStage.tsx`. If a headless check passes only sometimes, suspect the
 trigger before the animation.
+
+## A one-line feature request with two readings: say which one I'm building before building it
+**Rule:** when a short request could mean two different interactions (not two styles of the same one), put my reading in
+one line at the top of the plan or the first reply, and build the cheaper-to-change version first.
+**Why:** 2026-11-30, "a slider to showcase wireframe" was built as a before/after split slider; the owner meant the whole
+object turning from solid into wireframe. The split had to be thrown away. The same message later ("the touchpad as an
+outline") was also ambiguous; there I named my reading in the reply, and that cost nothing.
+**How to apply:** the test is "would the owner be surprised by the other reading?". If yes, name the reading. Do not
+stop to ask: state it and carry on.
