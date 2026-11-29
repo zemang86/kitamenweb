@@ -34,7 +34,7 @@ function Chips({ n }: { n: number }) {
     <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4">
       <span className="chip chip-plate">Match {String(n).padStart(2, "0")}</span>
       <span className="chip chip-plate">
-        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-volt" />
         Delivered
       </span>
     </div>

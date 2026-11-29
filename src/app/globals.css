@@ -7,6 +7,11 @@
   --color-accent: #ff007f;
   /* Darker magenta for filled buttons: white text on it is 5.2:1 (AA). #ff007f + white is 3.8:1. */
   --color-accent-strong: #d60068;
+  /* Third colour, volt lime (owner's pick, 2026-11-29; sheets at /lab/colour). Magenta stays the
+     brand, the live state and every call to action. Volt is for data, "done / ok" and light:
+     gradients, glows, the controller. Keep it under about 10% of any screen. On the fog ground it
+     can only be a fill behind black text; for text there use text-volt-ink (4.7:1). */
+  --color-volt: #c6ff00;
   /* Desktop nav from 1120px: below that the logo + six links + FX + CTA don't fit on one line */
   --breakpoint-nav: 70rem;
 }
@@ -24,6 +29,7 @@
   --color-line-strong: var(--line-strong);
   --color-panel: var(--panel);
   --color-accent-ink: var(--accent-ink);
+  --color-volt-ink: var(--volt-ink);
 }
 
 :root {
@@ -53,6 +59,7 @@
   --line-strong: #3f3f46;
   --panel: #09090b;
   --accent-ink: #ff007f;
+  --volt-ink: #c6ff00;
 }
 [data-ground="light"] {
   --ground: #e6e8ea;
@@ -64,6 +71,7 @@
   --line-strong: #787d85;
   --panel: #f5f6f7;
   --accent-ink: #c2005e;
+  --volt-ink: #556e00;
 }
 /* In the base layer so a bg-* / text-* utility on the same element still wins. */
 @layer base {
@@ -531,11 +539,11 @@ html[data-mode="full"] .scroll-cue::after {
   to { opacity: 1; }
 }
 @keyframes ops-flash {
-  0%, 18% { background-color: rgba(52, 211, 153, 0.16); box-shadow: inset 2px 0 0 #34d399; }
+  0%, 18% { background-color: rgba(198, 255, 0, 0.13); box-shadow: inset 2px 0 0 #c6ff00; }
   100% { background-color: transparent; box-shadow: inset 2px 0 0 transparent; }
 }
 @keyframes ops-dot-pop {
-  0% { transform: scale(2.6); box-shadow: 0 0 10px 2px rgba(52, 211, 153, 0.8); }
+  0% { transform: scale(2.6); box-shadow: 0 0 10px 2px rgba(198, 255, 0, 0.8); }
   100% { transform: scale(1); box-shadow: none; }
 }
 /* Active statuses (in progress / review / running) blink softly; FULL mode only */
@@ -656,11 +664,15 @@ html[data-mode="full"] .stinger {
   /* 20vh covers the overhang the 15° lean adds at the top and bottom of a full-height bar */
   transform: translateX(calc(-100% - 20vh)) skewX(-15deg);
 }
+/* Painted in order, each a beat behind the last: magenta leads, a volt stripe shows in the gap,
+   black closes. The stripes are widest mid-sweep, when the bars are moving fastest. */
 .stinger i:nth-child(1) { background: var(--color-accent-strong); }
-.stinger i:nth-child(2) { background: #17171a; box-shadow: -1px 0 0 #3f3f46; }
-[data-ground="light"] > .stinger i:nth-child(2) { background: #0a0a0b; box-shadow: none; }
+.stinger i:nth-child(2) { background: var(--color-volt); }
+.stinger i:nth-child(3) { background: #17171a; box-shadow: -1px 0 0 #3f3f46; }
+[data-ground="light"] > .stinger i:nth-child(3) { background: #0a0a0b; box-shadow: none; }
 .stinger-play > .stinger i { animation: stinger-sweep 1s cubic-bezier(0.76, 0, 0.24, 1) both; }
-.stinger-play > .stinger i:nth-child(2) { animation-delay: 0.11s; }
+.stinger-play > .stinger i:nth-child(2) { animation-delay: 0.09s; }
+.stinger-play > .stinger i:nth-child(3) { animation-delay: 0.13s; }
 @keyframes stinger-sweep {
   from { transform: translateX(calc(-100% - 20vh)) skewX(-15deg); }
   to { transform: translateX(calc(100vw + 20vh)) skewX(-15deg); }
@@ -711,7 +723,7 @@ html[data-mode="full"] .stinger-play > :not(.stinger) {
 .stinger-hud-bar i {
   display: block;
   height: 100%;
-  background: var(--color-accent);
+  background: linear-gradient(90deg in oklch, var(--color-accent), var(--color-volt));
   transform: scaleX(0);
   transform-origin: left;
 }

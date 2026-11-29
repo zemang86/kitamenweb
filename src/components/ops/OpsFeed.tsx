@@ -10,8 +10,8 @@ import { pinned, replay, WINDOW, type OpsLine, type Status, type Tone } from "@/
 // flash, and the oldest scrolls off. Hover, focus or tap a row for its spec callout. The feed
 // pauses while the pointer or focus is inside the panel, off screen, or on the pause button.
 
-const DOT: Record<Tone, string> = { done: "bg-emerald-400", progress: "bg-amber-400", alert: "bg-red-500" };
-const TXT: Record<Tone, string> = { done: "text-emerald-400", progress: "text-amber-300", alert: "text-red-400" };
+const DOT: Record<Tone, string> = { done: "bg-volt", progress: "bg-amber-400", alert: "bg-red-500" };
+const TXT: Record<Tone, string> = { done: "text-volt", progress: "text-amber-300", alert: "text-red-400" };
 
 const ARRIVE_EVERY = 2800;
 const FIRST_AFTER = 1200;

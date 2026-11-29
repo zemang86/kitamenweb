@@ -25,7 +25,7 @@ export function Footer() {
         {/* Top rail */}
         <div className="text-label-sm flex items-center justify-between gap-6 border-b border-zinc-900 py-5 text-zinc-500">
           <p className="flex items-center gap-2">
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-volt" />
             Standing by <span className="hidden sm:inline">· awaiting your brief</span>
           </p>
           <a href="#top" className="transition-colors hover:text-white">
