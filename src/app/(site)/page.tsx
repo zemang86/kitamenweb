@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { ControlRoomHero } from "@/components/hero/ControlRoomHero";
 import { ControllerSection } from "@/components/controller/ControllerSection";
+import { OpsLog } from "@/components/ops/OpsLog";
+import { EventAnatomy } from "@/components/anatomy/EventAnatomy";
+import { ClientTicker, ScoreBugs } from "@/components/proof/BroadcastProof";
 import { HeadingTitle } from "@/components/HeadingTitle";
 import { Button } from "@/components/Button";
 import { ProjectCard } from "@/components/ProjectCard";
@@ -12,62 +15,6 @@ import { servicesHub } from "@/lib/services";
 // Root layout no longer sets a canonical (it leaked "/" onto every page that
 // forgot its own); the homepage declares it here. OG/Twitter come from the root.
 export const metadata: Metadata = { alternates: { canonical: "/" } };
-
-// Delivered clients with a document behind them (docs/revamp-2026/service-facts.md,
-// "Global facts"). Text only until each client OKs logo use.
-const clients = [
-  "PTPTN",
-  "Media Prima",
-  "unifi",
-  "Toyota Gazoo Racing",
-  "MDEC",
-  "Ministry of Higher Education",
-  "University of Cyberjaya",
-  "TGV Cinemas",
-  "Rhinoshield",
-  "Datum Jelatek",
-  "ADFIM",
-  "Red Bull",
-];
-
-// Every number here is sourced (service-facts.md "Global facts").
-const stats = [
-  {
-    value: "220+",
-    label: "Esports events run",
-    context: "Logged event by event since 2015",
-  },
-  {
-    value: "RM1M+",
-    label: "In prize pools",
-    context: "Across events we've run or supported",
-  },
-  { value: "4", label: "PTPTN editions in a row", context: "2023 – 2026" },
-  {
-    value: "13",
-    label: "Official roles per event",
-    context: "Our Game Official Standards",
-  },
-];
-
-const steps = [
-  {
-    title: "Brief",
-    body: "Tell us the goal, audience, date and budget range — WhatsApp is fastest.",
-  },
-  {
-    title: "Plan & quote",
-    body: "We propose the format, scope and run-of-show, and quote it upfront.",
-  },
-  {
-    title: "Build & run",
-    body: "Our crew sets up, referees, casts and streams — on site or online.",
-  },
-  {
-    title: "Report",
-    body: "You get participation, reach and video results against the goal we agreed.",
-  },
-];
 
 const KB = "https://kitamen.my";
 const reading = [
@@ -90,51 +37,18 @@ export default function Home() {
     <>
       <ControlRoomHero rentalsHref={servicesHub.rentalsHref} />
 
-      {/* Clients */}
-      <section
-        aria-labelledby="clients-heading"
-        className="border-y border-zinc-800 px-6 py-10 md:px-10"
-      >
-        <div className="mx-auto flex max-w-[1600px] flex-col gap-6 md:flex-row md:items-center md:gap-12">
-          <h2 id="clients-heading" className="text-h6sm shrink-0 text-zinc-400">
-            Events delivered for
-          </h2>
-          <ul className="flex flex-wrap gap-x-8 gap-y-3">
-            {clients.map((c) => (
-              <li key={c} className="text-h6 text-zinc-300">
-                {c}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <div className="mx-auto w-full max-w-[1600px]">
-        {/* Stats */}
-        <section className="border-b border-zinc-800 px-6 py-16 md:px-10">
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.label} className="flex flex-col">
-                <dt className="text-h6sm order-2 mt-2 text-zinc-300">
-                  {s.label}
-                </dt>
-                <dd className="text-h2 order-1 text-white">{s.value}</dd>
-                <dd className="text-body-sm order-3 mt-1 text-zinc-400">
-                  {s.context}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      </div>
+      <ClientTicker />
+      <OpsLog />
 
       <ControllerSection />
+      <EventAnatomy />
+      <ScoreBugs />
 
       <div className="mx-auto w-full max-w-[1600px]">
         {/* Selected work */}
         <section className="border-b border-zinc-800 px-6 py-24 md:px-10 md:py-32">
           <FadeIn className="mx-auto max-w-[800px] text-center">
-            <HeadingTitle title="Selected Work" index="02" />
+            <HeadingTitle title="Selected Work" index="03" />
             <p className="text-body mt-8 text-zinc-300">
               Tournaments, campus circuits and brand activations we&rsquo;ve
               built for agencies, media groups and brands.
@@ -150,27 +64,6 @@ export default function Home() {
           <div className="mt-16 flex justify-center">
             <Button label="All Work" href="/projects" />
           </div>
-        </section>
-
-        {/* How we work */}
-        <section className="border-b border-zinc-800 px-6 py-24 md:px-10 md:py-32">
-          <FadeIn className="mx-auto max-w-[800px] text-center">
-            <HeadingTitle title="How We Work" index="03" />
-          </FadeIn>
-          <ol className="mx-auto mt-16 grid max-w-[1200px] grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map((step, i) => (
-              <li
-                key={step.title}
-                className="rounded-2xl border border-zinc-800 p-6"
-              >
-                <p className="text-h6sm text-accent">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-                <h3 className="text-h5 mt-3 text-white">{step.title}</h3>
-                <p className="text-body mt-3 text-zinc-300">{step.body}</p>
-              </li>
-            ))}
-          </ol>
         </section>
 
         {/* From the Knowledge Hub */}

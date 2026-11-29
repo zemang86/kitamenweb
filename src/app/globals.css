@@ -328,3 +328,12 @@ html[data-mode="full"] .deconstruct[data-active="1"] li[data-step="1"],
 html[data-mode="full"] .deconstruct[data-active="2"] li[data-step="2"],
 html[data-mode="full"] .deconstruct[data-active="3"] li[data-step="3"],
 html[data-mode="full"] .deconstruct[data-active="4"] li[data-step="4"] { opacity: 1; }
+
+/* Lower-third client ticker: static by default (LITE, no JS); scrolls in FULL mode */
+.ticker .ticker-dup { display: none; }
+html[data-mode="full"] .ticker .ticker-dup { display: flex; }
+html[data-mode="full"] .ticker .ticker-track { animation: marquee 45s linear infinite; }
+html[data-mode="full"] .ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker .ticker-track { flex-wrap: nowrap; }
+html:not([data-mode="full"]) .ticker .ticker-track { width: auto; flex-wrap: wrap; row-gap: 0.5rem; }
+html:not([data-mode="full"]) .ticker .ticker-track > ul { flex-wrap: wrap; row-gap: 0.5rem; }
