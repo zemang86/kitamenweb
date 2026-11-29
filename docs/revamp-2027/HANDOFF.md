@@ -61,6 +61,8 @@ All local commits on `redesign-2027`. Each was verified headless (desktop 1440×
 - Colour rule here: magenta = what the audience looks at (LED wall, referee light, brand booth); volt = signal, data, power.
 - Under 640px the plates are replaced by numbered pins (the plates would be about 5px tall).
 
+- **Tear down blueprint (`158d166`):** `MARKS` in `EventAnatomy.tsx` are the footprints shown as floor markings while torn down (marching dashes, corner brackets, flat labels via `flat()`, a sweeping scan line). CSS only: `.anatomy-blueprint`, `.anatomy-mark`, `.anatomy-scan` keyed off `data-phase="torn"`. Owner approved the pulses ("pulse is ok").
+
 Things the owner may still want here: more/less visible circuit (stroke colours in the masked group), different default callout spots (`CALLOUTS` x/y), more feeds.
 
 ## Round 4 (2026-11-29, session 3 cont.)
