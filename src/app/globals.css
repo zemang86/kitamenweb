@@ -893,3 +893,9 @@ html[data-mode="full"] [data-enter="parallax"] [data-depth] {
   will-change: transform;
 }
 html[data-mode="full"] [data-enter="parallax"] [data-depth="2"] { --travel: 150px; }
+
+/* Footer wordmark: outline only. The viewBox is ~370 units wide, so the stroke is set in those
+   units: heavier on small screens, where the mark is scaled down and a hairline would vanish. */
+.footer-logo path { stroke-width: 1.15; stroke-linejoin: round; }
+@media (min-width: 640px) { .footer-logo path { stroke-width: 0.7; } }
+@media (min-width: 1280px) { .footer-logo path { stroke-width: 0.5; } }

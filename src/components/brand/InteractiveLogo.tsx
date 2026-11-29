@@ -27,11 +27,13 @@ type Props = {
   explodeOnHover?: boolean;
   /** Play the draw-on intro on mount (default true). */
   intro?: boolean;
+  /** Outline only: the mark is drawn as strokes and never filled (the footer's wordmark). */
+  outline?: boolean;
   /** Receives replay/glitch controls once mounted. */
   onReady?: (handle: InteractiveLogoHandle) => void;
 };
 
-export function InteractiveLogo({ className, explodeOnHover = true, intro = true, onReady }: Props) {
+export function InteractiveLogo({ className, explodeOnHover = true, intro = true, outline = false, onReady }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const scope = useRef<Scope | null>(null);
 
@@ -57,11 +59,20 @@ export function InteractiveLogo({ className, explodeOnHover = true, intro = true
 
       const playIntro = () => {
         utils.set(parts, { x: 0, y: 0, rotate: 0, fillOpacity: 0, strokeOpacity: 1 });
-        createTimeline({ defaults: { ease: "inOutCubic" } })
-          .add(createDrawable(parts), { draw: ["0 0", "0 1"], duration: 900, delay: stagger(55) }, 0)
-          .add(parts, { fillOpacity: [0, 1], duration: 420, delay: stagger(35), ease: "outQuad" }, 650)
-          .add(parts, { strokeOpacity: [1, 0], duration: 300 }, 1100)
-          .add(
+        const tl = createTimeline({ defaults: { ease: "inOutCubic" } }).add(
+          createDrawable(parts),
+          { draw: ["0 0", "0 1"], duration: outline ? 1300 : 900, delay: stagger(55) },
+          0,
+        );
+        // filled mark: the fill arrives and the outline retires. Outline mark: the strokes are the mark.
+        if (!outline) {
+          tl.add(parts, { fillOpacity: [0, 1], duration: 420, delay: stagger(35), ease: "outQuad" }, 650).add(
+            parts,
+            { strokeOpacity: [1, 0], duration: 300 },
+            1100,
+          );
+        }
+        tl.add(
             accents,
             {
               x: perPart((i) => [i % 2 ? 14 : -14, 0]),
@@ -140,7 +151,7 @@ export function InteractiveLogo({ className, explodeOnHover = true, intro = true
     });
 
     return () => scope.current?.revert();
-  }, [explodeOnHover, intro, onReady]);
+  }, [explodeOnHover, intro, outline, onReady]);
 
   return (
     <div ref={root} className={className} style={{ perspective: "900px" }}>
@@ -161,7 +172,8 @@ export function InteractiveLogo({ className, explodeOnHover = true, intro = true
             fill={p.accent ? ACCENT : "currentColor"}
             stroke={p.accent ? ACCENT : "currentColor"}
             strokeWidth={0.5}
-            strokeOpacity={0}
+            strokeOpacity={outline ? 1 : 0}
+            fillOpacity={outline ? 0 : undefined}
             style={{ transformBox: "fill-box", transformOrigin: "center" }}
           />
         ))}
