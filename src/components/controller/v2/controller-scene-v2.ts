@@ -23,10 +23,10 @@ export const PHASES = [0.12, 0.32, 0.52, 0.72, 0.92] as const;
 
 /** Body is matte, controls are glossy: `rough`/`metal` are the body's. */
 export const FINISHES = {
-  black: { label: "Black", body: "#17171b", rough: 0.6, metal: 0, key: "#141418", rubber: "#0c0c0f", accent: MAGENTA, logo: "#f4f4f5" },
-  white: { label: "White", body: "#f3f3f5", rough: 0.66, metal: 0, key: "#141418", rubber: "#1c1c21", accent: MAGENTA, logo: "#f4f4f5" },
-  silver: { label: "Silver", body: "#b9bcc3", rough: 0.42, metal: 0.9, key: "#101014", rubber: "#17171b", accent: MAGENTA, logo: "#f4f4f5" },
-  pink: { label: "Pink", body: MAGENTA, rough: 0.62, metal: 0, key: "#f1f1f4", rubber: "#141418", accent: "#f1f1f4", logo: "#f4f4f5" },
+  black: { label: "Black", body: "#17171b", rough: 0.6, metal: 0, key: "#141418", rubber: "#0c0c0f", accent: MAGENTA },
+  white: { label: "White", body: "#f3f3f5", rough: 0.66, metal: 0, key: "#141418", rubber: "#1c1c21", accent: MAGENTA },
+  silver: { label: "Silver", body: "#b9bcc3", rough: 0.42, metal: 0.9, key: "#101014", rubber: "#17171b", accent: MAGENTA },
+  pink: { label: "Pink", body: MAGENTA, rough: 0.62, metal: 0, key: "#f1f1f4", rubber: "#141418", accent: "#f1f1f4" },
 } as const;
 export type FinishId = keyof typeof FINISHES;
 export type WipeMode = "wire" | "xray";
@@ -107,6 +107,41 @@ function logoGeometry(width: number, depth: number) {
   return geo;
 }
 
+/** The wordmark as a glowing outline (white-hot line, magenta halo), drawn to a texture.
+ *  `width` is the logo's width in scene units; the returned size includes the room the glow needs. */
+function neonLogo(width: number, px: number, anisotropy: number) {
+  const [vx, vy, vw, vh] = LOGO_VIEWBOX.split(" ").map(Number);
+  const pad = px * 0.06;
+  const k = (px - pad * 2) / vw;
+  const c = document.createElement("canvas");
+  c.width = px;
+  c.height = Math.ceil(vh * k + pad * 2);
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#000";
+  g.fillRect(0, 0, c.width, c.height);
+  g.translate(pad, pad);
+  g.scale(k, k);
+  g.translate(-vx, -vy);
+  g.lineJoin = "round";
+  const paths = LOGO_PARTS.map((p) => new Path2D(p.d));
+  const stroke = (color: string, linePx: number, blurPx: number, glow: string) => {
+    g.strokeStyle = color;
+    g.lineWidth = linePx / k;
+    g.shadowColor = glow;
+    g.shadowBlur = blurPx;
+    for (const p of paths) g.stroke(p);
+  };
+  const u = px / 1024;
+  stroke(MAGENTA, 5 * u, 26 * u, MAGENTA); // wide halo
+  stroke(MAGENTA, 3.4 * u, 10 * u, MAGENTA); // tight glow
+  stroke("#fff4fa", 1.5 * u, 3 * u, "#ff8cc6"); // the line itself
+  const texture = new THREE.CanvasTexture(c);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = anisotropy;
+  const full = (width * px) / (px - pad * 2);
+  return { texture, width: full, height: (full * c.height) / c.width };
+}
+
 export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2Options = {}): ControllerV2Handle {
   const second = opts.second;
   const detail = opts.detail ?? (Math.min(window.innerWidth, window.innerHeight) < 700 ? 1 : 2);
@@ -183,7 +218,6 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
     : keyMat;
   const seamMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(MAGENTA).multiplyScalar(1.6) });
   const plateMat = new THREE.MeshPhysicalMaterial({ color: "#0b0b0d", roughness: 0.2, metalness: 0.6, clearcoat: 1 });
-  const logoMat = new THREE.MeshStandardMaterial({ roughness: 0.3, emissive: "#ffffff", emissiveIntensity: 0.15 });
   const pcbMat = new THREE.MeshStandardMaterial({ color: "#101014", roughness: 0.6, metalness: 0.3 });
   const metalMat = new THREE.MeshStandardMaterial({ color: "#8d9099", roughness: 0.35, metalness: 1 });
   const goldMat = new THREE.MeshStandardMaterial({ color: "#d1a52c", roughness: 0.35, metalness: 1 });
@@ -208,7 +242,7 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
     side: THREE.DoubleSide,
   });
   const materials: THREE.Material[] = [
-    bodyMat, keyMat, padMat, capMat, accentMat, seamMat, plateMat, logoMat, pcbMat, metalMat, goldMat, traceMat,
+    bodyMat, keyMat, padMat, capMat, accentMat, seamMat, plateMat, pcbMat, metalMat, goldMat, traceMat,
     edgeMat, fillMat, ghostMat, glowMat, ...Object.values(wireMats),
   ];
   if (second) materials.push(secondMat);
@@ -224,7 +258,6 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
     capMat.color.set(f.rubber);
     accentMat.color.set(f.accent);
     accentMat.emissive.set(f.accent);
-    logoMat.color.set(f.logo);
   };
   applyFinish();
 
@@ -389,8 +422,12 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
   const plateZ = F.faceZ(F.LOGO.x, F.LOGO.y) - 0.075;
   const plate = mesh(new RoundedBoxGeometry(F.LOGO.hx * 2 - 0.03, F.LOGO.hy * 2 - 0.03, 0.07, 4, 0.03), plateMat, "body", [F.LOGO.x, F.LOGO.y, plateZ]);
   add(plate, 4, [0, 0.3, 3.2]);
-  const logo = new THREE.Mesh(logoGeometry(1.42, 0.012), logoMat);
-  logo.position.set(F.LOGO.x, F.LOGO.y, plateZ + 0.035);
+  // the wordmark on it is drawn as a neon outline: light only, so it glows on every finish
+  const neon = neonLogo(1.42, detail === 2 ? 2048 : 1024, renderer.capabilities.getMaxAnisotropy());
+  const logoMat = new THREE.MeshBasicMaterial({ map: neon.texture, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+  materials.push(logoMat);
+  const logo = new THREE.Mesh(new THREE.PlaneGeometry(neon.width, neon.height), logoMat);
+  logo.position.set(F.LOGO.x, F.LOGO.y, plateZ + 0.037);
   add(logo, 4, [0, 0.3, 3.2]);
 
   // --- sizing (same framing rules as v1: worked out from the stage, canvas may overscan it) ---
@@ -640,6 +677,7 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
       materials.forEach((m) => m.dispose());
       glowTex.dispose();
       bumpTex.dispose();
+      neon.texture.dispose();
       envScene.traverse((o) => {
         if (o instanceof THREE.Mesh) {
           o.geometry.dispose();
