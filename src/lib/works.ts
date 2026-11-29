@@ -24,9 +24,9 @@ export const works: Work[] = [
     title: "Toyota Gazoo Racing",
     category: "PlayPod",
     productType: "PlayPod",
-    year: "2026",
+    year: "2025",
     client: "Toyota",
-    content: `<p><strong>Accelerating Fan Experience Through Sim Racing</strong></p><p>Super GT Sepang 2026 roared to life with more than just engines—this year, spectators stepped into the driver’s seat themselves, thanks to KITAMEN’s custom racing simulator experience hosted at the Toyota Gazoo Racing booth.</p><p>Built on Assetto Corsa and featuring exclusive access to the GR Yaris and GR Supra, the installation transformed a section of the circuit into a high-performance virtual grid. From authentic force feedback rigs to crowd-ready screens, every element was designed to replicate the rhythm and rush of GT-class racing.</p><p>Across three days, visitors took their turn on the track—some chasing lap times, others simply soaking in the thrill. The experience struck a chord with fans of all ages, offering a fresh way to engage with the culture of motorsport beyond the grandstands.</p>`,
+    content: `<p><strong>Accelerating Fan Experience Through Sim Racing</strong></p><p>Super GT Sepang 2025 roared to life with more than just engines—this year, spectators stepped into the driver’s seat themselves, thanks to KITAMEN’s custom racing simulator experience hosted at the Toyota Gazoo Racing booth.</p><p>Built on Assetto Corsa and featuring exclusive access to the GR Yaris and GR Supra, the installation transformed a section of the circuit into a high-performance virtual grid. From authentic force feedback rigs to crowd-ready screens, every element was designed to replicate the rhythm and rush of GT-class racing.</p><p>Across three days, visitors took their turn on the track—some chasing lap times, others simply soaking in the thrill. The experience struck a chord with fans of all ages, offering a fresh way to engage with the culture of motorsport beyond the grandstands.</p>`,
     mainImage:
       "https://framerusercontent.com/images/ZMV2sMmF0FMoZArg7GegLWpHI0I.jpg",
     hoverImage:

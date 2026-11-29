@@ -250,7 +250,7 @@ export const services: ServiceDef[] = [
       },
       {
         q: "What activation formats has KITAMEN delivered?",
-        a: "Mall tournaments (Datum Cup at Datum Jelatek), a product-launch tournament with an esports talk (Rhinoshield, 2024), a multi-city festival esports zone (Gegaria Fest, 2018), a nationwide campus circuit (Kejohanan E-Sukan Kampus, 2019) and a sim racing booth (Toyota Gazoo Racing, Super GT Sepang 2026).",
+        a: "Mall tournaments (Datum Cup at Datum Jelatek), a product-launch tournament with an esports talk (Rhinoshield, 2024), a multi-city festival esports zone (Gegaria Fest, 2018), a nationwide campus circuit (Kejohanan E-Sukan Kampus, 2019) and a sim racing booth (Toyota Gazoo Racing, Super GT Sepang 2025).",
       },
       {
         q: "How do you measure whether an activation worked?",
