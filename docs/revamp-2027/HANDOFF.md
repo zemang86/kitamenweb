@@ -49,9 +49,35 @@ All local commits on `redesign-2027`. Each was verified headless (desktop 1440×
 
 **Dev server note:** this session restarted the dev server (stale `globals.css` again, see Gotchas). It runs from the Claude session. If it's gone, use `npm run dev -- -p 3000`.
 
+## Owner feedback round 2 (2026-11-29, after reviewing 1–5): START HERE
+
+Owner verdict on 1–5: "looks cool". **Mission for the next session: make the UI/UX ready for 2027.** Do these five, then step 4 (inner pages) and step 5 (QA). Owner's words are quoted; the notes under each are suggestions, not decisions.
+
+1. **Hero background.** "Having some faint images, like pixelating in the background with some clouds is nice."
+   - Faint real event photos from the gallery (`public/images/works/*`, graded like the match cards) behind the particle logo, dissolving in and out through pixelation (a mosaic/dither shader), with a slow cloud or fog layer (noise).
+   - Must stay *faint*: the hierarchy from feedback #1 (logo → H1 → CTAs → HUD) still holds.
+   - Lite: one static, faint, dithered photo. Load after LCP; the H1 stays painted.
+2. **Scroll transitions between sections.** "Have some scroll effects to next section, treat it as a nice ease in stinger style to next section, have some cool progress bar while it transition."
+   - A broadcast *stinger*: a slanted magenta/black wipe as one section hands over to the next, with an eased entry for the incoming section.
+   - A progress bar shown during the transition (a broadcast timeline or segment bar).
+   - No scroll-jacking. Respect reduced motion and lite. Glitch/flash ≤3 per second (DIRECTION §7).
+3. **Light sections.** "We can have light background on some section to make the uiux more dynamic."
+   - Use the second ground from DIRECTION §2 (fog `#E6E8EA`) on some sections for rhythm. Candidates: score bugs, selected work, Knowledge Hub.
+   - Check contrast. Accent text on light uses `#D60068` (accent-strong), not `#FF007F`.
+4. **Client ticker with real logos.** "The client ticker: check the TachysX repo, should have some actual logos."
+   - Pattern to copy: `~/TachysX/src/components/ClientTicker.tsx`, `src/lib/clients.ts` and `public/clients/`. Its README explains adding a logo: SVG preferred; `-white` variants for dark grounds; fixed-height marks with `w-auto`.
+   - Files there that overlap KITAMEN's clients: `ptptn`, `mediaprima`, `kkmm`, `toyota`, `unifi`, `kbs`. Copy files only; TachysX's client list is not KITAMEN's.
+   - **Guardrail:** only show KITAMEN's delivered clients with a document behind them (`service-facts.md` → Global facts → "Delivered clients"). Confirm BSN, Western Digital and JUPEM with the owner first. Logos the repo lacks (MDEC, University of Cyberjaya, Rhinoshield, Red Bull, PlayStation, Celcom XPAX…) stay as text until real files exist.
+   - Needs light and dark variants if the ticker sits on a light section.
+5. **Standardise UI tokens.** "Let's standardize the uiux token usage, use the 2 corners rounded edge style for buttons, chips etc, where applicable."
+   - Today it's mixed: `rounded-full` pills (CTAs, nav, toggle), square chips, and the clip-path cut corners on `.hud-panel`.
+   - Make one shape token: two opposite corners rounded, two square. Top-left + bottom-right would echo `.hud-panel`'s cut corners; confirm the pair with the owner if unsure.
+   - Apply it to buttons, chips, the toggle, callouts and the segmented controls. Put the radius, borders, label type and accent usage in one place: `@theme` tokens plus a few component classes.
+   - Then sweep `rounded-full`, `text-h6sm` variants and ad-hoc `text-[11px]`/`text-[12px]` sizes into named tokens.
+
 ## Next
 
-1. Owner review of 1–5, then iterate.
+1. Round 2 feedback above (1–5).
 2. **Step 4: inner pages.** The plan is in `tasks/todo.md` ("Step 4 plan"); check in with the owner before building.
 3. **Step 5: QA**, then merge and deploy.
 
