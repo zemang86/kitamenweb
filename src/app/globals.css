@@ -7,6 +7,8 @@
   --color-accent: #ff007f;
   /* Darker magenta for filled buttons: white text on it is 5.2:1 (AA). #ff007f + white is 3.8:1. */
   --color-accent-strong: #d60068;
+  /* Desktop nav from 1120px: below that the logo + six links + FX + CTA don't fit on one line */
+  --breakpoint-nav: 70rem;
 }
 
 /* Ground-aware colours. A section sets data-ground="light" | "dark" and everything inside that
@@ -602,7 +604,19 @@ html[data-mode="full"] .deconstruct[data-active="4"] li[data-step="4"] { opacity
 @media (min-width: 768px) {
   .ticker { --ticker-gap: 2.5rem; --ticker-scale: 1; }
 }
-.ticker-mark { height: calc(var(--mark-h, 32px) * var(--ticker-scale)); }
+/* Marks sit greyscale so eleven brand palettes don't fight the magenta; colour on hover/focus */
+.ticker-mark {
+  height: calc(var(--mark-h, 32px) * var(--ticker-scale));
+  filter: grayscale(1) contrast(1.15);
+  opacity: 0.72;
+  transition:
+    filter 0.4s,
+    opacity 0.4s;
+}
+.ticker-row > li:hover .ticker-mark {
+  filter: none;
+  opacity: 1;
+}
 .ticker-row {
   display: flex;
   flex-wrap: wrap;
@@ -702,3 +716,95 @@ html[data-mode="full"] .stinger-play > :not(.stinger) {
   transform-origin: left;
 }
 .stinger-hud[data-state="live"] .stinger-hud-bar i { transition: transform 0.35s cubic-bezier(0.76, 0, 0.24, 1); }
+
+/* ---------------------------------------------------------------------------
+   Desktop nav: links collapse into a menu button once the logo is showing (Navigation.tsx)
+--------------------------------------------------------------------------- */
+.nav-links {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-right: 0;
+  transition:
+    grid-template-columns 0.6s cubic-bezier(0.76, 0, 0.24, 1),
+    margin-right 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.nav-links > div {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.nav-links a {
+  transition:
+    opacity 0.35s ease-out,
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.2s;
+  /* links arrive right-to-left, out of the menu button */
+  transition-delay: calc((var(--n) - var(--i)) * 40ms + 140ms), calc((var(--n) - var(--i)) * 40ms + 140ms), 0ms;
+}
+.nav-links[data-open="false"] {
+  grid-template-columns: 0fr;
+  margin-right: -1.5rem; /* swallow the parent gap while empty */
+}
+.nav-links[data-open="false"] a {
+  opacity: 0;
+  transform: translateX(18px);
+  transition-delay: 0ms;
+}
+/* Menu button: three HUD bars that fold into a cross */
+.nav-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: calc(var(--shape-r-sm) * var(--shape-a)) calc(var(--shape-r-sm) * var(--shape-b));
+  transition:
+    width 0.6s cubic-bezier(0.76, 0, 0.24, 1),
+    margin 0.6s cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 0.3s,
+    border-color 0.3s,
+    background-color 0.3s;
+  overflow: hidden;
+}
+.nav-toggle:hover,
+.nav-toggle[aria-expanded="true"] { border-color: var(--color-accent); }
+.nav-toggle:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.nav-toggle[data-shown="false"] {
+  width: 0;
+  margin-left: -1.5rem;
+  border-color: transparent;
+  opacity: 0;
+  pointer-events: none;
+}
+.nav-toggle span {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 12px;
+  flex: none;
+}
+.nav-toggle i {
+  position: absolute;
+  right: 0;
+  height: 2px;
+  background: #fff;
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.2s,
+    background-color 0.3s;
+}
+.nav-toggle i:nth-child(1) { top: 0; width: 18px; }
+.nav-toggle i:nth-child(2) { top: 5px; width: 12px; background: var(--color-accent); }
+.nav-toggle i:nth-child(3) { top: 10px; width: 6px; }
+.nav-toggle:hover i:nth-child(2),
+.nav-toggle:hover i:nth-child(3) { width: 18px; }
+.nav-toggle[aria-expanded="true"] i:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] i:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] i:nth-child(3) { width: 18px; transform: translateY(-5px) rotate(-45deg); }
+@media (prefers-reduced-motion: reduce) {
+  .nav-links, .nav-links a, .nav-toggle, .nav-toggle i { transition-duration: 0.01ms; transition-delay: 0ms; }
+}

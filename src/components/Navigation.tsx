@@ -7,12 +7,23 @@ import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
 import { LiteToggle } from "@/components/experience/LiteToggle";
 
+// Desktop (≥1120px, the `nav:` breakpoint):
+//   top of the homepage  → no wordmark (the hero's logo is the brand mark), all links showing.
+//   anywhere else        → wordmark shows and the links collapse; the bar is logo · FX · Talk to us ·
+//                          a menu button that slides the links back out (owner round 3, 2026-11-29).
+// Below 1120px: wordmark, CTA and a burger that opens the full-screen list.
+// Animation lives in globals.css (.nav-links, .nav-toggle).
+
 export function Navigation() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false); // mobile sheet
+  const [expanded, setExpanded] = useState<string | null>(null); // desktop: the path the links were opened on
   // Homepage, top of page: the hero's big logo is the brand mark, so the nav hides its
   // wordmark (and softens its CTA) until the visitor scrolls. One logo on screen, not two.
-  const heroTop = usePathname() === "/" && !scrolled && !open;
+  const heroTop = pathname === "/" && !scrolled && !open;
+  // Opening is remembered per path, so navigating away closes the links without an effect.
+  const linksOpen = heroTop || expanded === pathname;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -28,6 +39,20 @@ export function Navigation() {
       document.body.style.overflow = "";
     };
   }, [open]);
+
+  // Escape closes whichever menu is open
+  useEffect(() => {
+    if (!open && !expanded) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      setExpanded(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, expanded]);
+
+  const linkClass = "text-label text-zinc-300 hover:text-accent";
 
   return (
     <header
@@ -55,40 +80,51 @@ export function Navigation() {
         </Link>
 
         {/* Desktop */}
-        <div className="hidden items-center gap-8 md:flex">
-          {site.nav.map((item) =>
-            item.external ? (
-              <a
-                key={item.href}
-                href={item.href}
-                rel="noreferrer"
-                className="text-label text-zinc-300 transition-colors hover:text-accent"
-              >
-                {item.label}
-              </a>
-            ) : (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-label text-zinc-300 transition-colors hover:text-accent"
-              >
-                {item.label}
-              </Link>
-            ),
-          )}
+        <div className="hidden items-center gap-6 nav:flex">
+          <div id="nav-links" className="nav-links" data-open={linksOpen} inert={!linksOpen}>
+            <div style={{ "--n": site.nav.length - 1 } as React.CSSProperties}>
+              {site.nav.map((item, i) =>
+                item.external ? (
+                  <a key={item.href} href={item.href} rel="noreferrer" className={linkClass} style={{ "--i": i } as React.CSSProperties}>
+                    {item.label}
+                  </a>
+                ) : (
+                  <Link key={item.href} href={item.href} className={linkClass} style={{ "--i": i } as React.CSSProperties}>
+                    {item.label}
+                  </Link>
+                ),
+              )}
+            </div>
+          </div>
           <LiteToggle />
           <a
             href={site.talkToUs}
             target="_blank"
             rel="noreferrer"
-            className="btn btn-sm"
+            className={`btn btn-sm ${heroTop ? "" : "btn-primary"}`}
           >
             Talk To Us
           </a>
+          <button
+            type="button"
+            className="nav-toggle"
+            data-shown={!heroTop}
+            aria-label={linksOpen ? "Hide menu" : "Show menu"}
+            aria-expanded={!heroTop && linksOpen}
+            aria-controls="nav-links"
+            tabIndex={heroTop ? -1 : 0}
+            onClick={() => setExpanded((p) => (p === pathname ? null : pathname))}
+          >
+            <span aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+          </button>
         </div>
 
-        {/* Mobile: compact CTA + menu toggle */}
-        <div className="flex items-center gap-3 md:hidden">
+        {/* Below 1120px: compact CTA + menu toggle */}
+        <div className="flex items-center gap-3 nav:hidden">
           <a
             href={site.talkToUs}
             target="_blank"
@@ -125,7 +161,7 @@ export function Navigation() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="border-t border-zinc-800 bg-black px-6 py-6 md:hidden">
+        <div className="border-t border-zinc-800 bg-black px-6 py-6 nav:hidden">
           <div className="flex flex-col gap-5">
             {site.nav.map((item) =>
               item.external ? (
