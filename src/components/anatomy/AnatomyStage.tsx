@@ -193,6 +193,67 @@ export function AnatomyStage({ children }: { children: React.ReactNode }) {
     );
   };
 
+  // Phones: the legend is a 3×2 grid of tiles with one description line above it. Tap a tile, or a
+  // numbered pin on the diagram, to pick the layer. (Unpicked, layers 5 and 6 sat below the fold.)
+  useEffect(() => {
+    const root = rootRef.current;
+    const list = root?.closest("section")?.querySelector<HTMLElement>(".anatomy-legend");
+    const svg = root?.querySelector<SVGSVGElement>(".anatomy-svg");
+    if (!list || !svg) return;
+    const items = Array.from(list.children) as HTMLElement[];
+    const pins = Array.from(svg.querySelectorAll<SVGGElement>(".anatomy-pin"));
+    const mq = window.matchMedia("(max-width: 639px)");
+    let picked = 0;
+    const pick = (i: number) => {
+      picked = i;
+      items.forEach((li, k) => {
+        li.toggleAttribute("data-on", k === i);
+        li.setAttribute("aria-pressed", String(k === i));
+      });
+      pins.forEach((p) => p.toggleAttribute("data-on", Number(p.dataset.n) === i));
+    };
+    const apply = () => {
+      if (mq.matches) {
+        list.dataset.tabs = "";
+        items.forEach((li) => {
+          li.setAttribute("role", "button");
+          li.tabIndex = 0;
+        });
+        pick(picked);
+      } else {
+        delete list.dataset.tabs;
+        items.forEach((li) => ["role", "tabindex", "aria-pressed", "data-on"].forEach((a) => li.removeAttribute(a)));
+        pins.forEach((p) => p.removeAttribute("data-on"));
+      }
+    };
+    const onList = (e: Event) => {
+      if (!("tabs" in list.dataset)) return;
+      if (e instanceof KeyboardEvent && e.key !== "Enter" && e.key !== " ") return;
+      const li = (e.target as Element).closest("li");
+      const i = li ? items.indexOf(li as HTMLElement) : -1;
+      if (i < 0) return;
+      if (e instanceof KeyboardEvent) e.preventDefault();
+      pick(i);
+    };
+    const onPin = (e: Event) => {
+      const pin = (e.target as Element).closest<SVGGElement>(".anatomy-pin");
+      if (pin && "tabs" in list.dataset) pick(Number(pin.dataset.n));
+    };
+    list.addEventListener("click", onList);
+    list.addEventListener("keydown", onList);
+    svg.addEventListener("click", onPin);
+    mq.addEventListener("change", apply);
+    apply();
+    return () => {
+      list.removeEventListener("click", onList);
+      list.removeEventListener("keydown", onList);
+      svg.removeEventListener("click", onPin);
+      mq.removeEventListener("change", apply);
+      delete list.dataset.tabs;
+      items.forEach((li) => ["role", "tabindex", "aria-pressed", "data-on"].forEach((a) => li.removeAttribute(a)));
+    };
+  }, []);
+
   // Drag a callout: the plate follows the pointer (in SVG units) and its leader is re-routed.
   useEffect(() => {
     const svg = rootRef.current?.querySelector<SVGSVGElement>(".anatomy-svg");

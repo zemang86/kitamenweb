@@ -221,7 +221,10 @@ export function EventAnatomy() {
     <section aria-labelledby="anatomy" data-stinger="02 Anatomy of an event" data-enter="parallax" data-next-at="0.9" className="anatomy overflow-clip border-b border-zinc-800 px-6 py-16 md:px-10 md:py-32">
       <div className="mx-auto grid max-w-[1600px] grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12">
         {/* Below lg this column dissolves (display: contents) so the order can be heading → diagram
-            → legend: on a phone the diagram should come before the list that explains it. */}
+            → legend: on a phone the diagram should come before the list that explains it.
+            Under 640px (with JS) the legend becomes a 3×2 grid of tiles with ONE description line
+            above it; tap a tile or a pin to pick the layer (AnatomyStage + globals.css). Without
+            JS it stays the full list. */}
         <div className="relative z-10 max-lg:contents">
           <div data-depth="1" className="max-lg:order-1">
             <Eyebrow n="02">Anatomy of an event</Eyebrow>
@@ -232,10 +235,10 @@ export function EventAnatomy() {
           <ol data-depth="1" className="anatomy-legend border-t border-zinc-800 max-lg:order-3 lg:mt-8">
             {layers.map((l, i) => (
               <li key={l.title} data-layer={i + 1} className="grid grid-cols-[auto_1fr] gap-x-4 border-b border-zinc-800 py-2.5 transition-opacity duration-300 sm:py-3.5">
-                <span className="text-label pt-0.5 text-accent">{String(i + 1).padStart(2, "0")}</span>
+                <span className="anatomy-num text-label pt-0.5 text-accent">{String(i + 1).padStart(2, "0")}</span>
                 <span>
-                  <span className="display block text-[clamp(14px,1.2vw,17px)] text-white">{l.title}</span>
-                  <span className="text-body-sm mt-1 block text-zinc-400">{l.body}</span>
+                  <span className="anatomy-title display block text-[clamp(14px,1.2vw,17px)] text-white">{l.title}</span>
+                  <span className="anatomy-body text-body-sm mt-1 block text-zinc-400">{l.body}</span>
                 </span>
               </li>
             ))}
@@ -458,7 +461,9 @@ export function EventAnatomy() {
                   <path className="anatomy-leader max-sm:hidden" data-n={i} d={route(ax, ay, c.x, c.y, w)} fill="none" stroke="#b4b4be" strokeWidth={1} />
                   <circle className="max-sm:hidden" cx={ax} cy={ay} r={6} fill="none" stroke={VOLT} strokeOpacity={0.35} strokeWidth={1} />
                   <circle className="max-sm:hidden" cx={ax} cy={ay} r={2.6} fill={VOLT} />
-                  <g className="sm:hidden" aria-hidden="true">
+                  <g className="anatomy-pin sm:hidden" data-n={i} aria-hidden="true">
+                    {/* a bigger invisible target: the visible pin is only about 16px across on a phone */}
+                    <circle cx={ax} cy={ay} r={28} fill="transparent" />
                     <circle cx={ax} cy={ay} r={15} fill="#0d0d10" stroke={VOLT} strokeWidth={1.5} />
                     <text x={ax} y={ay + 5.5} textAnchor="middle" fill="#fafafa" fontSize={15} fontFamily="var(--font-mono)">
                       {i + 1}

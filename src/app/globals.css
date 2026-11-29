@@ -979,3 +979,48 @@ html[data-mode="full"] [data-enter="parallax"] [data-depth="2"] { --travel: 150p
     padding-right: 1.5rem;
   }
 }
+
+/* Anatomy legend on phones (data-tabs is set by AnatomyStage when JS runs): a 3×2 grid of tiles,
+   and the picked layer's description in a reserved line above the grid, so nothing overlaps and
+   nothing jumps. Without JS the legend stays a plain list. */
+.anatomy-legend[data-tabs] {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.375rem;
+  padding-top: 5rem; /* the description line: three rows of body-sm */
+  border: 0;
+}
+.anatomy-legend[data-tabs] > li {
+  display: block;
+  min-height: 4.25rem;
+  padding: 0.5rem 0.5rem 0.625rem;
+  border: 1px solid #2e2e36;
+  border-radius: calc(var(--shape-r-sm) * var(--shape-a)) calc(var(--shape-r-sm) * var(--shape-b));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    opacity 0.3s;
+}
+.anatomy-legend[data-tabs] > li:focus-visible { outline: 2px solid var(--color-volt); outline-offset: 2px; }
+.anatomy-legend[data-tabs] > li[data-on] { border-color: var(--color-volt); background-color: #15151a; }
+.anatomy-legend[data-tabs] .anatomy-num { display: block; padding: 0; font-size: 12px; }
+.anatomy-legend[data-tabs] > li[data-on] .anatomy-num { color: var(--color-volt); }
+/* normal width instead of the expanded display cut, so "BROADCAST" fits a 100px tile unbroken */
+.anatomy-legend[data-tabs] .anatomy-title { margin-top: 0.25rem; font-size: 12.5px; font-stretch: 100%; line-height: 1.15; letter-spacing: 0; }
+.anatomy-legend[data-tabs] .anatomy-body {
+  position: absolute;
+  inset: 0 0 auto 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.anatomy-legend[data-tabs] > li[data-on] .anatomy-body { opacity: 1; }
+.anatomy-pin { cursor: pointer; }
+.anatomy-pin circle, .anatomy-pin text { transition: fill 0.2s; }
+.anatomy-pin[data-on] circle:nth-of-type(2) { fill: var(--color-volt); }
+.anatomy-pin[data-on] text { fill: #0a0a0b; }
+.anatomy-legend[data-tabs] > li > span:last-child { display: block; }
