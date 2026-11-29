@@ -84,8 +84,21 @@ const reshape = (geo: THREE.BufferGeometry, fn: (p: THREE.Vector3) => void) => {
   return resmooth(geo);
 };
 
-/** Trigger: a pill-section paddle that narrows downwards, with a finger scoop. y = outwards. */
-export const trigger = (detail: number) =>
+/** Trigger: a pill-section paddle that narrows downwards, with a finger scoop. y = outwards.
+ *  Its UVs run v = z - y, so a ribbed texture wraps from the top, over the finger face, to the lip
+ *  as unbroken horizontal ribs. */
+export const trigger = (detail: number) => {
+  const geo = triggerBody(detail);
+  const pos = geo.getAttribute("position");
+  const uv = new Float32Array(pos.count * 2);
+  for (let i = 0; i < pos.count; i++) {
+    uv[i * 2] = pos.getX(i);
+    uv[i * 2 + 1] = pos.getZ(i) - pos.getY(i);
+  }
+  geo.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+  return geo;
+};
+const triggerBody = (detail: number) =>
   reshape(new RoundedBoxGeometry(1.04, 0.4, 0.62, Math.round(7 * detail), 0.195), (p) => {
     const down = Math.min(1, Math.max(0, -p.z / 0.31)); // 0 at the middle, 1 at the lower end
     p.x *= 1 - 0.16 * down;
@@ -120,6 +133,24 @@ export const post = (h: number) => {
     24,
   );
 };
+
+/** Trigger texture: horizontal ribs (flat-topped ridges, narrow grooves), used as a bump map. */
+export function ribBump(ribsPerUnit: number) {
+  const c = document.createElement("canvas");
+  c.width = 4;
+  c.height = 64;
+  const g = c.getContext("2d")!;
+  for (let y = 0; y < 64; y++) {
+    const h = Math.pow(0.5 - 0.5 * Math.cos((y / 64) * Math.PI * 2), 0.55);
+    const v = Math.round(h * 255);
+    g.fillStyle = `rgb(${v},${v},${v})`;
+    g.fillRect(0, y, 4, 1);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(1, ribsPerUnit);
+  return t;
+}
 
 /** Rubber grip texture: a fine dot grid, used as a bump map. */
 export function dotBump() {

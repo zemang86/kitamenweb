@@ -213,6 +213,10 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
   const padMat = new THREE.MeshStandardMaterial({ roughness: 0.92, bumpMap: bumpTex, bumpScale: 1.4 });
   const capMat = new THREE.MeshStandardMaterial({ roughness: 0.85 });
   const accentMat = new THREE.MeshPhysicalMaterial({ roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.06, emissiveIntensity: 0.35 });
+  // triggers: ribbed, so less lacquer than the buttons or the ribs would not catch the light
+  const ribTex = P.ribBump(17);
+  ribTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const triggerMat = new THREE.MeshPhysicalMaterial({ roughness: 0.36, clearcoat: 0.2, clearcoatRoughness: 0.3, bumpMap: ribTex, bumpScale: 3, emissiveIntensity: 0.12 });
   const secondMat = second
     ? new THREE.MeshPhysicalMaterial({ color: second, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.06, emissive: second, emissiveIntensity: 0.25 })
     : keyMat;
@@ -242,7 +246,7 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
     side: THREE.DoubleSide,
   });
   const materials: THREE.Material[] = [
-    bodyMat, keyMat, padMat, capMat, accentMat, seamMat, plateMat, pcbMat, metalMat, goldMat, traceMat,
+    bodyMat, keyMat, padMat, capMat, accentMat, triggerMat, seamMat, plateMat, pcbMat, metalMat, goldMat, traceMat,
     edgeMat, fillMat, ghostMat, glowMat, ...Object.values(wireMats),
   ];
   if (second) materials.push(secondMat);
@@ -258,6 +262,8 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
     capMat.color.set(f.rubber);
     accentMat.color.set(f.accent);
     accentMat.emissive.set(f.accent);
+    triggerMat.color.set(f.accent);
+    triggerMat.emissive.set(f.accent);
   };
   applyFinish();
 
@@ -362,7 +368,7 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
 
   // --- 1 · triggers + bumpers (broadcast) ---
   for (const sx of [-1, 1]) {
-    add(mesh(P.trigger(detail), accentMat, "control", [sx * F.SHOULDER.x, 1.16, -0.34], P.trigger(0.5)), 1, [sx * 0.4, 1.3, 0.3]);
+    add(mesh(P.trigger(detail), triggerMat, "control", [sx * F.SHOULDER.x, 1.16, -0.34], P.trigger(0.5)), 1, [sx * 0.4, 1.3, 0.3]);
     add(mesh(P.bumper(detail), keyMat, "control", [sx * F.SHOULDER.x, 1.14, 0.17], P.bumper(0.6)), 1, [sx * 0.25, 0.8, 0.6]);
   }
 
@@ -677,6 +683,7 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
       materials.forEach((m) => m.dispose());
       glowTex.dispose();
       bumpTex.dispose();
+      ribTex.dispose();
       neon.texture.dispose();
       envScene.traverse((o) => {
         if (o instanceof THREE.Mesh) {
