@@ -11,9 +11,9 @@ import { works } from "@/lib/works";
 import { services } from "@/lib/site";
 
 const aboutImages = [
-  "https://framerusercontent.com/images/aBIkjM9CWNyUGolRVq5Ppbad7s.jpg",
-  "https://framerusercontent.com/images/ZMV2sMmF0FMoZArg7GegLWpHI0I.jpg",
-  "https://framerusercontent.com/images/EJMgzshMWaZFGRSJc4jXZjA5ZkU.png",
+  "/images/site/abikjm9cwn.jpg",
+  "/images/works/tgr/tgr-6.jpg",
+  "/images/site/ejmgzshmwa.jpg",
 ];
 
 // Root layout no longer sets a canonical (it leaked "/" onto every page that

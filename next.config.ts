@@ -4,14 +4,6 @@ import createMDX from "@next/mdx";
 const nextConfig: NextConfig = {
   // Allow MDX files to be imported as components / collections.
   pageExtensions: ["ts", "tsx", "js", "jsx", "md", "mdx"],
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "framerusercontent.com",
-      },
-    ],
-  },
 };
 
 const withMDX = createMDX({

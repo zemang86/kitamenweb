@@ -17,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${site.url}/projects/${w.slug}`,
     changeFrequency: "yearly",
     priority: 0.8,
-    images: [w.mainImage],
+    images: [`${site.url}${w.mainImage}`],
   }));
 
   const serviceRoutes: MetadataRoute.Sitemap = services.map((s) => ({

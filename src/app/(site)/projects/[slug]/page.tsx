@@ -68,7 +68,7 @@ export default async function ProjectDetailPage({
         name: work.title,
         description: workSummary(work.content),
         url,
-        image: [work.mainImage, work.hoverImage, ...work.gallery],
+        image: [work.mainImage, work.hoverImage, ...work.gallery].map((src) => `${site.url}${src}`),
         dateCreated: work.year,
         genre: work.category,
         creator: { "@type": "Organization", name: site.name, url: site.url },

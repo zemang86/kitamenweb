@@ -4,15 +4,15 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 
 const leftImages = [
-  "https://framerusercontent.com/images/Gs51g8osNOjNaUNxkbEKjljvFA.jpg",
-  "https://framerusercontent.com/images/78m20wE0NMBRw7rvVj5vzAF5GJk.jpg",
-  "https://framerusercontent.com/images/S7RZ0DFJLv4RUFD7U4rpQLkwec.jpg",
+  "/images/works/utopia/utopia-3.jpg",
+  "/images/works/kek/kek-1.jpg",
+  "/images/works/mcg/mcg-3.jpg",
 ];
 
 const rightImages = [
-  "https://framerusercontent.com/images/awQjP5N7r0W7d6MCbmd3X36Kc.jpg",
-  "https://framerusercontent.com/images/mwNHvvN3hfzam4dJJPY5ZDDvjk.jpeg",
-  "https://framerusercontent.com/images/ZMV2sMmF0FMoZArg7GegLWpHI0I.jpg",
+  "/images/works/gegaria/gegaria-4.jpg",
+  "/images/works/ptptn/ptptn-4.jpg",
+  "/images/works/tgr/tgr-6.jpg",
 ];
 
 const clamp = (v: number, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));

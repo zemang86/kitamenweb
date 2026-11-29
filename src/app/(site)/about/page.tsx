@@ -22,7 +22,7 @@ const stats = [
 ];
 
 const teamImage =
-  "https://framerusercontent.com/images/aBIkjM9CWNyUGolRVq5Ppbad7s.jpg";
+  "/images/site/abikjm9cwn.jpg";
 
 export default function AboutPage() {
   return (
