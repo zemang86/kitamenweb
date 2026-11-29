@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seo:sitemap": "node scripts/submit-sitemap.mjs",
+    "seo:sitemap:check": "node scripts/submit-sitemap.mjs --check",
+    "seo:indexnow": "node scripts/submit-indexnow.mjs",
+    "seo:indexnow:check": "node scripts/submit-indexnow.mjs --check"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
