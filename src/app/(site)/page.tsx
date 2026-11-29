@@ -4,12 +4,10 @@ import { ControllerSection } from "@/components/controller/ControllerSection";
 import { OpsLog } from "@/components/ops/OpsLog";
 import { EventAnatomy } from "@/components/anatomy/EventAnatomy";
 import { ClientTicker, ScoreBugs } from "@/components/proof/BroadcastProof";
+import { SelectedWork } from "@/components/proof/MatchCards";
 import { HeadingTitle } from "@/components/HeadingTitle";
 import { Button } from "@/components/Button";
-import { ProjectCard } from "@/components/ProjectCard";
 import { EnquiryCTA } from "@/components/EnquiryCTA";
-import { FadeIn } from "@/components/home2/FadeIn";
-import { works } from "@/lib/works";
 import { servicesHub } from "@/lib/services";
 
 // Root layout no longer sets a canonical (it leaked "/" onto every page that
@@ -43,29 +41,9 @@ export default function Home() {
       <ControllerSection />
       <EventAnatomy />
       <ScoreBugs />
+      <SelectedWork />
 
       <div className="mx-auto w-full max-w-[1600px]">
-        {/* Selected work */}
-        <section className="border-b border-zinc-800 px-6 py-24 md:px-10 md:py-32">
-          <FadeIn className="mx-auto max-w-[800px] text-center">
-            <HeadingTitle title="Selected Work" index="03" />
-            <p className="text-body mt-8 text-zinc-300">
-              Tournaments, campus circuits and brand activations we&rsquo;ve
-              built for agencies, media groups and brands.
-            </p>
-          </FadeIn>
-          <div className="mt-16 grid grid-cols-1 gap-10 md:grid-cols-2">
-            {works.slice(0, 4).map((w, i) => (
-              <FadeIn key={w.slug} delay={(i % 2) * 0.1}>
-                <ProjectCard work={w} />
-              </FadeIn>
-            ))}
-          </div>
-          <div className="mt-16 flex justify-center">
-            <Button label="All Work" href="/projects" />
-          </div>
-        </section>
-
         {/* From the Knowledge Hub */}
         <section className="px-6 py-24 md:px-10 md:py-32">
           <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-12 md:grid-cols-2">
