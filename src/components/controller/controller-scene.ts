@@ -399,11 +399,52 @@ export function createControllerScene(
   const ro = new ResizeObserver(resize);
   ro.observe(canvas);
 
-  // --- pointer tilt ---
+  // --- pointer: hover tilts, drag orbits ---
+  // Drag (mouse, pen, or a sideways touch drag: the host is touch-action: pan-y, so a vertical
+  // swipe still scrolls the page) adds a yaw/pitch offset on top of the scripted pose. A beat
+  // after release the offset eases back to zero, so the scroll choreography always reads right.
   const tilt = new THREE.Vector2();
   const tiltNow = new THREE.Vector2();
+  const orbit = new THREE.Vector2(); // x = yaw, y = pitch (radians)
+  const orbitNow = new THREE.Vector2();
+  const ORBIT_REST_MS = 1600;
+  let dragging = false;
+  let lastX = 0;
+  let lastY = 0;
+  let releasedAt = 0;
   const host = canvas.parentElement ?? canvas;
+  const onDown = (e: PointerEvent) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    dragging = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    host.setPointerCapture(e.pointerId);
+    host.dataset.dragging = "";
+    host.dataset.orbited = "";
+    if (e.pointerType === "mouse") e.preventDefault(); // no text selection while dragging
+    kick();
+  };
+  const onUp = (e: PointerEvent) => {
+    if (!dragging) return;
+    dragging = false;
+    releasedAt = performance.now();
+    if (host.hasPointerCapture(e.pointerId)) host.releasePointerCapture(e.pointerId);
+    delete host.dataset.dragging;
+    // come home the short way round, however many turns were made
+    const turns = Math.round(orbit.x / (Math.PI * 2)) * Math.PI * 2;
+    orbit.x -= turns;
+    orbitNow.x -= turns;
+    kick();
+  };
   const onMove = (e: PointerEvent) => {
+    if (dragging) {
+      orbit.x += (e.clientX - lastX) * 0.008;
+      orbit.y = Math.min(0.9, Math.max(-0.9, orbit.y + (e.clientY - lastY) * 0.006));
+      lastX = e.clientX;
+      lastY = e.clientY;
+      kick();
+      return;
+    }
     const r = host.getBoundingClientRect();
     tilt.set(
       ((e.clientX - r.left) / r.width) * 2 - 1,
@@ -417,6 +458,9 @@ export function createControllerScene(
   };
   host.addEventListener("pointermove", onMove, { passive: true });
   host.addEventListener("pointerleave", onLeave);
+  host.addEventListener("pointerdown", onDown);
+  host.addEventListener("pointerup", onUp);
+  host.addEventListener("pointercancel", onUp);
 
   // --- state → pose ---
   let progress = 0;
@@ -424,9 +468,9 @@ export function createControllerScene(
   let dirty = true;
   const pose = (p: number) => {
     root.rotation.y =
-      -0.6 + window01(p, 0, PHASES[0]) * 0.35 + p * 0.25 + tiltNow.x * 0.12;
+      -0.6 + window01(p, 0, PHASES[0]) * 0.35 + p * 0.25 + tiltNow.x * 0.12 + orbitNow.x;
     root.rotation.x =
-      -0.95 + tiltNow.y * 0.08 + window01(p, PHASES[3], PHASES[4]) * 0.15;
+      -0.95 + tiltNow.y * 0.08 + window01(p, PHASES[3], PHASES[4]) * 0.15 + orbitNow.y;
     for (const { obj, offset, phase } of parts) {
       const k = window01(p, PHASES[phase - 1], PHASES[phase]);
       obj.position
@@ -449,10 +493,19 @@ export function createControllerScene(
     if (!visible || document.hidden) return;
     shown += (progress - shown) * 0.18;
     tiltNow.lerp(tilt, 0.12);
+    if (!dragging && performance.now() - releasedAt > ORBIT_REST_MS) {
+      orbit.multiplyScalar(0.93);
+      if (orbit.lengthSq() < 1e-6) orbit.set(0, 0);
+    }
+    orbitNow.lerp(orbit, dragging ? 0.35 : 0.14);
     pose(shown);
     renderer.render(scene, camera);
     const moving =
-      Math.abs(progress - shown) > 0.0005 || tiltNow.distanceTo(tilt) > 0.001;
+      Math.abs(progress - shown) > 0.0005 ||
+      tiltNow.distanceTo(tilt) > 0.001 ||
+      dragging ||
+      orbit.lengthSq() > 0 ||
+      orbitNow.lengthSq() > 1e-6;
     if (moving || dirty) {
       dirty = false;
       raf = requestAnimationFrame(frame);
@@ -482,6 +535,11 @@ export function createControllerScene(
       ro.disconnect();
       host.removeEventListener("pointermove", onMove);
       host.removeEventListener("pointerleave", onLeave);
+      host.removeEventListener("pointerdown", onDown);
+      host.removeEventListener("pointerup", onUp);
+      host.removeEventListener("pointercancel", onUp);
+      delete host.dataset.dragging;
+      delete host.dataset.orbited;
       scene.traverse((o) => {
         if (o instanceof THREE.Mesh || o instanceof THREE.LineSegments)
           o.geometry.dispose();

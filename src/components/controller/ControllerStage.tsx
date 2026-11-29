@@ -60,12 +60,19 @@ export function ControllerStage() {
 
   if (mode !== "full") return null;
   return (
-    <div className="relative h-[52vh] lg:h-[86vh]">
+    // The scene listens on this wrapper: hover tilts, drag orbits (data-dragging / data-orbited are set there).
+    <div className="group relative h-[52vh] cursor-grab touch-pan-y select-none data-[dragging]:cursor-grabbing lg:h-[86vh]">
       <canvas
         ref={canvasRef}
         aria-hidden="true"
         className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-700 [&.is-live]:opacity-100"
       />
+      <p
+        aria-hidden="true"
+        className="chip pointer-events-none absolute bottom-3 right-3 transition-opacity duration-500 group-data-[orbited]:opacity-0"
+      >
+        <span className="text-accent">↔</span> Drag to orbit
+      </p>
     </div>
   );
 }
