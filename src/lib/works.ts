@@ -45,8 +45,8 @@ export const works: Work[] = [
     title: "PTPTN Esports Challenge",
     category: "PlaySuite",
     productType: "PlaySuite",
-    year: "2024",
-    client: "Ministry of Higher Education, Malaysia",
+    year: "2023",
+    client: "PTPTN",
     content: `<h2>A Savings Campaign Like Never Before</h2><p>When most people think of student savings, they think banks and boring booths. But in 2024, PTPTN flipped the script. <br><br>As part of its <em>Bulan Menabung SSPN (BMS)</em> campaign, PTPTN launched the <strong>Esports Challenge</strong>, with <em>Mobile Legends</em> as its crown jewel—a bold move to connect with Gen Z where they live: in the digital arena.<br><br>The Bigger Impact</p><ul><li><p><strong>Engagement Strategy</strong>: PTPTN used gaming to turn <em>saving money</em> into <em>earning respect</em>.</p></li><li><p><strong>Cultural Relevance</strong>: Mobile Legends wasn’t a random choice—it’s the most played mobile game in Malaysia.</p></li><li><p><strong>Incentivised Behavior</strong>: The RM50 deposit requirement ensured that every match helped build real-world habits.</p></li><li><p><strong>Government-Grade Execution</strong>: Official coverage, branded stage setup, and high production value.</p></li></ul>`,
     mainImage:
       "/images/works/ptptn/ptptn-4.jpg",
