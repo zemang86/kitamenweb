@@ -4,7 +4,6 @@ import { HeadingTitle } from "@/components/HeadingTitle";
 import { Button } from "@/components/Button";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ServiceCard } from "@/components/ServiceCard";
-import { Testimonials } from "@/components/Testimonials";
 import { CTASection } from "@/components/CTASection";
 import { FadeIn } from "@/components/home2/FadeIn";
 import { works } from "@/lib/works";
@@ -103,16 +102,6 @@ export default function Home() {
               <ServiceCard key={service.title} service={service} index={i} />
             ))}
           </div>
-        </section>
-
-        {/* Chosen by Leaders — Testimonials */}
-        <section className="border-b border-zinc-800 px-6 py-24 md:px-10 md:py-32">
-          <FadeIn className="mb-16 text-center">
-            <HeadingTitle title="Chosen by Leaders." index="04" />
-          </FadeIn>
-          <FadeIn delay={0.1}>
-            <Testimonials />
-          </FadeIn>
         </section>
       </div>
 

@@ -75,30 +75,3 @@ export const services: Service[] = [
   },
 ];
 
-export type Testimonial = {
-  quote: string;
-  name: string;
-  role: string;
-};
-
-// Placeholder testimonials — refine with the real quotes from the Framer file.
-export const testimonials: Testimonial[] = [
-  {
-    quote:
-      "KITAMEN didn't just run our tournament—they engineered an experience our audience still talks about. Precision from brief to broadcast.",
-    name: "Media Prima",
-    role: "Campaign Partner",
-  },
-  {
-    quote:
-      "From hardware to hosting, everything was tested and tuned. The KITAMEN team set a standard the rest of the industry is still chasing.",
-    name: "UNIFI",
-    role: "Brand Partner",
-  },
-  {
-    quote:
-      "They understood our audience because they are the audience. Gamers building for gamers—it shows in every detail.",
-    name: "Toyota Gazoo Racing",
-    role: "Activation Client",
-  },
-];
