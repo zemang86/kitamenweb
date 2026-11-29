@@ -50,10 +50,9 @@ export default function Home() {
       </div>
 
       {/* From the Knowledge Hub */}
-      <section aria-labelledby="knowledge-hub" data-stinger="04 Knowledge Hub" className="px-6 py-24 md:px-10 md:py-32">
-        <StingerBand />
+      <section aria-labelledby="knowledge-hub" data-stinger="04 Knowledge Hub" data-enter="parallax" className="px-6 py-24 md:px-10 md:py-32">
         <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-          <div>
+          <div data-depth="1">
             <Eyebrow n="04">Knowledge Hub</Eyebrow>
             <h2 id="knowledge-hub" className="display mt-4 text-[clamp(26px,2.7vw,42px)] leading-[1.02] text-white">
               Guides &amp; the wiki.
@@ -66,7 +65,7 @@ export default function Home() {
               <Button label="Esports Wiki" href="/wiki" />
             </div>
           </div>
-          <div>
+          <div data-depth="2">
             <ul className="divide-y divide-zinc-800 border-y border-zinc-800">
               {reading.map((r) => (
                 <li key={r.href}>

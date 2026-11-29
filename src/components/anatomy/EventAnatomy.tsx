@@ -1,6 +1,5 @@
 import { AnatomyStage } from "@/components/anatomy/AnatomyStage";
 import { Eyebrow } from "@/components/Eyebrow";
-import { StingerBand } from "@/components/stinger/StingerBand";
 import { NAME_X, P, PLATE_H, VB_H, VB_W, plateWidth, platePath, pts, route, type V3 } from "@/components/anatomy/anatomy-geometry";
 
 // "Anatomy of an event" (DIRECTION.md §3 row 4). A generated isometric SVG of a typical
@@ -219,10 +218,9 @@ export function EventAnatomy() {
   const [fx, fy] = P([FLOOR.w / 2, FLOOR.d / 2, 0]);
 
   return (
-    <section aria-labelledby="anatomy" data-stinger="02 Anatomy of an event" className="anatomy overflow-clip border-b border-zinc-800 px-6 py-24 md:px-10 md:py-32">
-      <StingerBand />
+    <section aria-labelledby="anatomy" data-stinger="02 Anatomy of an event" data-enter="parallax" className="anatomy overflow-clip border-b border-zinc-800 px-6 py-24 md:px-10 md:py-32">
       <div className="mx-auto grid max-w-[1600px] grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-        <div className="relative z-10">
+        <div data-depth="1" className="relative z-10">
           <Eyebrow n="02">Anatomy of an event</Eyebrow>
           <h2 id="anatomy" className="display mt-4 text-[clamp(26px,2.7vw,42px)] leading-[1.02] text-white">
             Six layers. One crew.
@@ -240,6 +238,7 @@ export function EventAnatomy() {
           </ol>
         </div>
 
+        <div data-depth="2">
         <AnatomyStage>
           <svg viewBox={`0 0 ${VB_W} ${VB_H}`} role="img" aria-labelledby="anatomy-svg-title" className="anatomy-svg h-auto w-full overflow-visible">
             <title id="anatomy-svg-title">Isometric diagram of an esports event: stage and LED wall, player stations, referee desk, caster desk, broadcast rack, crowd and brand zone</title>
@@ -484,6 +483,7 @@ export function EventAnatomy() {
             })}
           </svg>
         </AnatomyStage>
+        </div>
       </div>
     </section>
   );

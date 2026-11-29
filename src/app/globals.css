@@ -882,3 +882,14 @@ html[data-mode="full"] [data-phase="torn"] .anatomy-signal { opacity: 0.25; }
   html[data-mode="full"] [data-phase="torn"] .anatomy-mark,
   html[data-mode="full"] [data-phase="torn"] .anatomy-scan { animation: none; }
 }
+
+/* Parallax entrance (Stingers.tsx): a section with data-enter="parallax" gets --enter 0 → 1 as it
+   rises into view; its [data-depth] layers travel different distances, so the nearer one settles
+   first. Without the script (LITE, no JS) --enter is unset and nothing moves. */
+html[data-mode="full"] [data-enter="parallax"] [data-depth] {
+  --travel: 56px;
+  transform: translate3d(0, calc((1 - var(--enter, 1)) * var(--travel)), 0);
+  opacity: calc(0.15 + var(--enter, 1) * 1.4);
+  will-change: transform;
+}
+html[data-mode="full"] [data-enter="parallax"] [data-depth="2"] { --travel: 150px; }
