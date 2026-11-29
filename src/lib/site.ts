@@ -16,10 +16,11 @@ export const site = {
     "KITAMEN is a boutique esports agency in Malaysia designing structured esports experiences through PlayPod (console & sim setups), PlaySuite (fully managed tournaments), and PlayLab (bespoke co-creations). Trusted by brands, agencies, and institutions seeking precision in play.",
   talkToUs: "https://wa.me/60122847011?text=Hi%20Kitamen!",
   nav: [
+    { label: "Services", href: "/services" },
     { label: "Works", href: "/projects" },
     { label: "About", href: "/about" },
     { label: "Wiki", href: "/wiki" },
-    { label: "Knowledgebase", href: "https://kitamen.my/blog", external: true },
+    { label: "Knowledgebase", href: "https://kitamen.my/blog/", external: true },
     { label: "Contact", href: "/contact" },
   ] as { label: string; href: string; external?: boolean }[],
   social: [

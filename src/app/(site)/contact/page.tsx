@@ -24,7 +24,7 @@ const faqs = [
   },
   {
     q: "Who does KITAMEN work with?",
-    a: "Brands, agencies, and institutions. We've partnered with the likes of Media Prima, UNIFI, and Toyota, alongside Malaysian ministries and agencies — delivering 220+ national esports events since 2015.",
+    a: "Brands, agencies, and institutions. We've partnered with the likes of Media Prima, UNIFI, and Toyota, alongside Malaysian ministries and agencies — delivering 220+ esports events since 2015.",
   },
   {
     q: "What are PlayPod, PlaySuite, and PlayLab?",
@@ -32,7 +32,7 @@ const faqs = [
   },
   {
     q: "Where is KITAMEN based?",
-    a: "We're based in Malaysia and operate nationwide, with experience producing events across the country.",
+    a: "We're based at 7A, Jalan Kristal K7/K, Seksyen 7, 40000 Shah Alam, Selangor, and run events nationwide across Malaysia.",
   },
   {
     q: "How do I start a project with KITAMEN?",

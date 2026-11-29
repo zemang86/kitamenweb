@@ -7,7 +7,7 @@ import { FadeIn } from "@/components/home2/FadeIn";
 import { team } from "@/lib/site";
 
 const aboutDescription =
-  "Since 2015, KITAMEN has produced 220+ national esports events and distributed over RM1 million in prize pools. Gamers first, founders second.";
+  "Since 2015, KITAMEN has produced 220+ esports events and distributed over RM1 million in prize pools. Gamers first, founders second.";
 
 export const metadata: Metadata = pageMeta({
   title: "About",
@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 const stats = [
-  { value: "220+", label: "National events produced" },
+  { value: "220+", label: "Esports events produced" },
   { value: "RM1M+", label: "Distributed in prize pools" },
   { value: "2015", label: "Building esports culture since" },
 ];
@@ -37,7 +37,7 @@ export default function AboutPage() {
             className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-2"
           >
             <p className="text-body-lg text-zinc-300">
-              Since 2015, we&rsquo;ve produced 220+ national events and
+              Since 2015, we&rsquo;ve produced 220+ esports events and
               distributed over RM1 million in prize pools, partnering with Media
               Prima, TM, MDEC, and KBS along the way&mdash;and earning
               TERAJU&rsquo;s SUPERB grant.
