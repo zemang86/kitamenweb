@@ -248,7 +248,7 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
   ];
   if (second) materials.push(secondMat);
 
-  let finish: FinishId = opts.finish ?? "black";
+  let finish: FinishId = opts.finish ?? "white";
   const applyFinish = () => {
     const f = FINISHES[finish];
     bodyMat.color.set(f.body);

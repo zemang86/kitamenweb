@@ -16,7 +16,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ [
     const v = Number(q[key]);
     return typeof q[key] === "string" && Number.isFinite(v) ? v : fallback;
   };
-  const finish = FINISHES.find((f) => f === q.finish) ?? "black";
+  const finish = FINISHES.find((f) => f === q.finish) ?? "white";
   const initial: LabState = {
     finish,
     progress: num("p", 0),

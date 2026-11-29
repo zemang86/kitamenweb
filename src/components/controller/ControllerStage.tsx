@@ -12,9 +12,9 @@ import type { ControllerV2Handle, FinishId } from "./v2/controller-scene-v2";
 const MAGENTA = "#ff007f";
 const VOLT = "#c6ff00";
 const FINISHES: { id: FinishId; label: string; hex: string }[] = [
-  { id: "black", label: "Black", hex: "#17171b" },
   { id: "white", label: "White", hex: "#f3f3f5" },
   { id: "silver", label: "Silver", hex: "#b9bcc3" },
+  { id: "black", label: "Black", hex: "#17171b" },
   { id: "pink", label: "Pink", hex: MAGENTA },
 ];
 export function ControllerStage() {
@@ -22,7 +22,7 @@ export function ControllerStage() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const mistRef = useRef<HTMLCanvasElement>(null);
   const sceneRef = useRef<ControllerV2Handle | null>(null);
-  const [finish, setFinish] = useState<FinishId>("black");
+  const [finish, setFinish] = useState<FinishId>("white");
   const [wire, setWire] = useState(false);
   const [live, setLive] = useState(false);
   // the scene is built later, from inside an effect: it must start from whatever is chosen by then

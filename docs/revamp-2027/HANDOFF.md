@@ -66,10 +66,10 @@ Owner's brief: ergonomic form; a hollow body "like an actual case in a mould"; h
   - **Wireframe (`setWire(0..1)`, eased):** the solid is drawn, a full-screen quad fades that picture to a 14% ghost, then every part's wireframe is drawn with the depth buffer cleared, so the inside shows through. At 0 it is a single ordinary pass.
   - **Layers:** 0 solids, 1 wireframe lines, 2 blueprint edges, 3 backdrop glow.
   - A press that starts on a `button` / `a` / `input` / `[data-no-orbit]` inside the stage does not start an orbit (the stage captures the pointer, which would swallow the click).
-- **Homepage (`ControllerStage.tsx`):** v2 with `zoom: 1.08, zoomOpen: 0.8` (it pulls back as it opens: fully open it spans about twice the closed controller). On the stage: four finish swatches (default black) and a Wireframe toggle, 44px targets, shown once the model is built. "Drag to orbit" moved to the top-right.
+- **Homepage (`ControllerStage.tsx`):** v2 with `zoom: 1.08, zoomOpen: 0.8` (it pulls back as it opens: fully open it spans about twice the closed controller). On the stage: four finish swatches (default white, the owner's choice: more contrast on the dark ground) and a Wireframe toggle, 44px targets, shown once the model is built. "Drag to orbit" moved to the top-right.
 - **Lab (`/lab/controller`):** free orbit, scroll to zoom, every control, state in the URL: `?finish=white&p=1&wire=1&yaw=0.6&pitch=0.95&zoom=2`. `/lab/colour` now uses v2 as well.
 - Size: 216,400 triangles at desktop detail, 98,812 at phone detail. Frame time on real hardware not measured (headless is software rendering): the lab shows ms/frame live.
-- **Open:** real-phone check of frame rate; the core/board is only lightly designed; the default finish (black) is my choice, not the owner's.
+- **Open:** real-phone check of frame rate; the core/board is only lightly designed.
 
 Weak points of v1 (what v2 set out to fix): the silhouette is a flat extrusion (no sculpted grips or shoulder curvature); the sticks, d-pad and buttons are primitives; the core is a plate with random lines rather than a designed board; there is no surface detail (panel lines, texture, screws, ports, LEDs); the bottom shell is the same outline as the top.
 
