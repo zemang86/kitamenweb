@@ -71,7 +71,7 @@ Owner's brief: ergonomic form; a hollow body "like an actual case in a mould"; h
   - **Layers:** 0 solids, 1 wireframe lines, 2 blueprint edges, 3 backdrop glow.
   - A press that starts on a `button` / `a` / `input` / `[data-no-orbit]` inside the stage does not start an orbit (the stage captures the pointer, which would swallow the click).
 - **Homepage (`ControllerStage.tsx`):** v2 with `zoom: 1.08, zoomOpen: 0.8` (it pulls back as it opens: fully open it spans about twice the closed controller). On the stage: four finish swatches (default white, the owner's choice: more contrast on the dark ground) and a Wireframe toggle, 44px targets, shown once the model is built. "Drag to orbit" moved to the top-right.
-- **Lab (`/lab/controller`):** free orbit, scroll to zoom, every control, state in the URL: `?finish=white&p=1&wire=1&yaw=0.6&pitch=0.95&zoom=2`. `/lab/colour` now uses v2 as well.
+- **Lab (`/lab/controller`, local only: `src/app/lab/` is git-ignored since 2026-11-30):** free orbit, scroll to zoom, every control, state in the URL: `?finish=white&p=1&wire=1&yaw=0.6&pitch=0.95&zoom=2`. `/lab/colour` now uses v2 as well.
 - Size: 216,400 triangles at desktop detail, 98,812 at phone detail. Frame time on real hardware not measured (headless is software rendering): the lab shows ms/frame live.
 - **Open:** real-phone check of frame rate; the core/board is only lightly designed.
 - **More devices** (owner wants a sim wheel, mouse, keyboard, monitors for inner pages): use the project skill `.claude/skills/device-3d/` (method, technique reference, per-device starting plans, a contact-sheet script). Its first instruction for a second device is to extract the generic scene runtime out of `controller-scene-v2.ts` before building.

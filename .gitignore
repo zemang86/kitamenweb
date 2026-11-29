@@ -40,3 +40,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local-only experiments and review pages (owner, 2026-11-30: "just gitignore it, dont ship").
+# Kept on disk so `next dev` still serves them; never committed, so never built or deployed.
+# A template of the 3D lab page lives in .claude/skills/device-3d/assets/lab-page/.
+/src/app/lab/
+/src/app/home2/
+/src/components/home2/

@@ -45,10 +45,12 @@ Work in this order. Each step has a reason; skipping one is how the earlier roun
 ### 1. Say what you are building, then build in the lab
 
 Start every new device or redesign on its own review page, `/lab/<device>`, never straight on a real
-page. The page that visitors see keeps what it has until the owner approves the new model. Copy
-`src/app/lab/controller/` (page + client component): it gives free orbit, scroll zoom, every control,
-and **state in the URL** (`?finish=white&p=1&wire=1&yaw=0.6&pitch=0.95&zoom=2`), which is what makes
-headless screenshots of any state possible.
+page. The page that visitors see keeps what it has until the owner approves the new model. Copy the
+template in this skill's `assets/lab-page/` (page + client component, taken from the controller's lab)
+into `src/app/lab/<device>/`: it gives free orbit, scroll zoom, every control, and **state in the URL**
+(`?finish=white&p=1&wire=1&yaw=0.6&pitch=0.95&zoom=2`), which is what makes headless screenshots of
+any state possible. **`src/app/lab/` is git-ignored** (owner, 2026-11-30): lab pages live on this
+machine for `next dev` only and are never committed or deployed. Do not un-ignore them.
 
 If a request could mean two different interactions, state your reading in one line and carry on
 (do not stop to ask). "A slider to showcase wireframe" was built as a before/after split; the owner
