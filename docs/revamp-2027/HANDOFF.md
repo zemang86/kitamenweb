@@ -77,6 +77,8 @@ The performance score swings between runs because the test machine was busy (loa
 - Footer, mobile menu and the sticky WhatsApp bar use `#0a0a0b`, not `#000`. (The OG image is still `#000`; `CTASection.tsx` is unused.)
 - Phones: 10.1 screens at 390 wide (was 11.9), 11.9 at 360 (was 14.0). Section padding 64 px; selected-work compact cards are thumbnail rows; anatomy order is heading → diagram → legend with a larger diagram; lite ticker is one swipeable row; no text under 12 px; footer links are 32 px+ targets.
 
+**After the audit (`e23857a`): the controller section is pinned below 1024px too.** FULL mode: sticky for 380svh, heading → controller → one card; the intro and the four services are stacked in the card's spot and swap with `data-active` (CSS in `globals.css`, "Controller deconstruct"; `.deconstruct-copy` is `display: contents` there). The anatomy section carries `data-next-at="0.9"` so its NEXT bar waits for the deconstruct to finish. Lite and desktop unchanged. In FX the phone page is longer again by design (that section is 3.8 screens of pinned scroll).
+
 **Still open after the audit (not done, owner to decide):**
 - JS: ~580 KiB transferred in FX, of which Google Analytics is 179 KiB and three.js 145 KiB; DIRECTION §7's 120 KiB critical-JS budget has not been checked chunk by chunk.
 - Fonts 151 KiB (Archivo variable is 88 KiB).
