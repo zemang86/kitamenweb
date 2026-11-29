@@ -627,13 +627,23 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
   };
 
   // --- loop: only on screen, only while settling ---
+  // "On screen" is measured, not observed: an IntersectionObserver set up while the page is busy
+  // can report late and then stay silent, which left the stage blank (see tasks/lessons.md).
   let raf = 0;
-  let visible = false;
+  let owed = true; // a frame was wanted while off screen: draw as soon as it scrolls into view
   let lastFrame = 0;
   let frameMs = 0;
+  const onScreen = () => {
+    const r = canvas.getBoundingClientRect();
+    return r.bottom > 0 && r.top < window.innerHeight && r.width > 0;
+  };
   const frame = (now: number) => {
     raf = 0;
-    if (!visible || document.hidden) return;
+    if (document.hidden || !onScreen()) {
+      owed = true;
+      return;
+    }
+    owed = false;
     if (lastFrame && now - lastFrame < 200) frameMs += (now - lastFrame - frameMs) * 0.15;
     lastFrame = now;
     shown += (progress - shown) * 0.18;
@@ -660,16 +670,13 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
     } else lastFrame = 0;
   };
   const kick = () => {
-    if (!raf && visible) raf = requestAnimationFrame(frame);
+    if (!raf) raf = requestAnimationFrame(frame);
   };
-  const io = new IntersectionObserver(([en]) => {
-    visible = en.isIntersecting;
-    if (visible) {
-      dirty = true;
-      kick();
-    }
-  });
-  io.observe(canvas);
+  const onView = () => {
+    if (owed) kick();
+  };
+  window.addEventListener("scroll", onView, { passive: true });
+  document.addEventListener("visibilitychange", onView);
   resize();
 
   // run the build: one step per task; `ready` resolves when the last part is in
@@ -728,7 +735,8 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
     dispose: () => {
       disposed = true;
       cancelAnimationFrame(raf);
-      io.disconnect();
+      window.removeEventListener("scroll", onView);
+      document.removeEventListener("visibilitychange", onView);
       ro.disconnect();
       host.removeEventListener("pointermove", onMove);
       host.removeEventListener("pointerleave", onLeave);

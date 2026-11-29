@@ -55,13 +55,6 @@ export function ControllerSection() {
             </h2>
           </div>
           <div data-depth="1" className="deconstruct-body">
-          {/* phones, pinned: which of the four is showing */}
-          <div aria-hidden="true" className="deconstruct-pips">
-            <i />
-            <i />
-            <i />
-            <i />
-          </div>
           <p className="deconstruct-intro text-body mt-4 max-w-[520px] text-zinc-300">
             Pull an event apart and it&rsquo;s four jobs. We do all four — on
             their own or together.

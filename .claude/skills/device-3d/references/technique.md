@@ -149,7 +149,10 @@ stats, dispose }`. The generic parts, to extract when a second device exists:
 - **Orbit:** drag adds yaw and pitch on top of the scripted pose; on a page it eases home after a
   rest, in the lab it stays. A press that starts on a control is ignored.
 - **Render on demand:** the loop runs only while something is changing and the canvas is on screen.
-  `resize()` must request a frame: `setSize` clears the canvas.
+  `resize()` must request a frame: `setSize` clears the canvas. "On screen" is measured with
+  `getBoundingClientRect` each frame, and a frame that was wanted while off screen is drawn on the
+  next scroll. Do not use an `IntersectionObserver` for this: set up during a busy load it stayed
+  silent and the stage was blank although the model was built.
 - **Stepped build:** parts are built by a queue of steps, one per task; `ready` resolves at the end.
 - **Layers:** 0 solids, 1 wireframe, 2 blueprint edges, 3 backdrop.
 - **`PHASES`** is the contract with the page: progress thresholds for each deconstruct group.
@@ -183,6 +186,7 @@ stats, dispose }`. The generic parts, to extract when a second device exists:
 - A matte white body needs about three times the light a glossy black one did.
 - A post on a sloped wall pokes through unless measured around its footprint.
 - After a resize nothing redraws unless a frame is requested.
+- An `IntersectionObserver` deciding whether to render can stay silent after a busy load: measure instead.
 - An overlay button inside the orbit area gets no click if the stage captures the pointer first.
 - A wireframe of a 64-segment lathe is a blob: give it a coarse copy for lines.
 - The fully open object is about twice the size of the closed one: check the stage edges and use

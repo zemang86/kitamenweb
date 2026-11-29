@@ -597,7 +597,6 @@ html[data-mode="full"] .live-dot {
 html[data-boot] .boot-overlay { display: block; }
 
 /* Controller deconstruct (FULL mode = tall sticky stage scrubbed by scroll) */
-.deconstruct-pips { display: none; }
 @media (min-width: 1024px) {
   html[data-mode="full"] .deconstruct { height: 420vh; }
   html[data-mode="full"] .deconstruct-stage { position: sticky; top: 0; min-height: 100vh; padding-top: 5rem; padding-bottom: 2rem; }
@@ -630,12 +629,6 @@ html[data-boot] .boot-overlay { display: block; }
   html[data-mode="full"] .deconstruct-visual { order: 2; flex: 1 1 0; min-height: 0; }
   html[data-mode="full"] .deconstruct-body { order: 3; position: relative; z-index: 10; min-height: 10.25rem; }
   html[data-mode="full"] .deconstruct-rentals { display: none; }
-  html[data-mode="full"] .deconstruct-pips { display: flex; gap: 0.375rem; }
-  html[data-mode="full"] .deconstruct-pips i { height: 3px; flex: 1; background: #27272a; transition: background-color 0.3s; }
-  html[data-mode="full"] .deconstruct[data-active="1"] .deconstruct-pips i:nth-child(-n + 1),
-  html[data-mode="full"] .deconstruct[data-active="2"] .deconstruct-pips i:nth-child(-n + 2),
-  html[data-mode="full"] .deconstruct[data-active="3"] .deconstruct-pips i:nth-child(-n + 3),
-  html[data-mode="full"] .deconstruct[data-active="4"] .deconstruct-pips i:nth-child(-n + 4) { background: var(--color-accent); }
   html[data-mode="full"] .deconstruct-list { margin: 0; border: 0; }
   html[data-mode="full"] .deconstruct-intro,
   html[data-mode="full"] .deconstruct-list li {
