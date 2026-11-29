@@ -13,6 +13,8 @@ import { NAME_X, P, PLATE_H, VB_H, VB_W, plateWidth, platePath, pts, route, type
 // be dragged (AnatomyStage re-routes the line). Magenta = the things people look at (LED wall,
 // brand booth); volt = signal, data and power.
 //
+// Tear down leaves a blueprint behind: every footprint as a floor marking (MARKS), looping.
+//
 // FULL mode (AnatomyStage) builds it layer by layer and adds Tear down / Construct / Action. The
 // Action-only parts (.anatomy-fx, .led-frame, .anatomy-ring, .crew-dot) start hidden and are decorative.
 
@@ -126,6 +128,40 @@ function backgroundTraces() {
   }
   return out;
 }
+
+// ---------------------------------------------------------------------------
+// Blueprint: the setup as flat floor markings, shown while the event is torn down
+// ---------------------------------------------------------------------------
+// Each mark is the footprint [x, y, w, d] of something that stands on the board. Labels lie flat on
+// the floor, reading along the board's x or y axis. No dimensions: the diagram is a typical event,
+// not a measured plan, so it carries names only.
+const MARKS: { r: [number, number, number, number]; label?: string; at?: V2; along?: "x" | "y"; zone?: boolean }[] = [
+  { r: [0.5, 1, 4, 12], label: "01 STAGE", at: [0.6, 0.78], along: "x" },
+  { r: [0.5, 3, 0.5, 8], label: "LED WALL", at: [1.45, 10.8], along: "y" },
+  { r: [2, 1.8, 1.4, 3.6], label: "02 STATIONS", at: [3.95, 5.35], along: "y" },
+  { r: [2, 8.6, 1.4, 3.6], label: "02 STATIONS", at: [3.95, 12.15], along: "y" },
+  { r: [6.6, 5.6, 1.5, 2.8], label: "03 REFEREES", at: [8.6, 8.35], along: "y" },
+  { r: [6, 11, 1.5, 2.5], label: "04 CASTERS", at: [6, 10.7], along: "x" },
+  { r: [9.2, 12.4, 1.4, 1.2], label: "05 RACK", at: [10.9, 13.55], along: "x" },
+  { r: [15, 0.6, 3, 1.8], label: "06 BRAND BOOTH", at: [15, 2.95], along: "x" },
+  { r: [12.2, 3.3, 6.8, 8.5], label: "06 CROWD", at: [12.5, 11.45], along: "x", zone: true },
+];
+/** SVG matrix that lays text flat on the floor, along world +x, or along world -y (reads up-right). */
+const flat = (at: V2, along: "x" | "y" = "x") => {
+  const [px, py] = P([at[0], at[1], 0]);
+  const c = Math.cos(Math.PI / 6).toFixed(4);
+  return along === "x" ? `matrix(${c},0.5,-${c},0.5,${px.toFixed(1)},${py.toFixed(1)})` : `matrix(${c},-0.5,${c},0.5,${px.toFixed(1)},${py.toFixed(1)})`;
+};
+/** Solid corner brackets for a footprint: the tape marks a crew lays down first. */
+const corners = ([x, y, w, d]: [number, number, number, number]) => {
+  const t = Math.min(0.45, w / 3, d / 3);
+  return [
+    [[x + t, y], [x, y], [x, y + t]],
+    [[x + w - t, y], [x + w, y], [x + w, y + t]],
+    [[x + w, y + d - t], [x + w, y + d], [x + w - t, y + d]],
+    [[x + t, y + d], [x, y + d], [x, y + d - t]],
+  ].map((c) => line2(c as V2[]));
+};
 
 // ---------------------------------------------------------------------------
 // Callouts: anchor on the model (world), plate position on the sheet (screen)
@@ -280,9 +316,44 @@ export function EventAnatomy() {
                 const [cx, cy] = P([f[f.length - 1][0], f[f.length - 1][1], 0]);
                 return <rect key={i} x={cx - 2.5} y={cy - 2.5} width={5} height={5} fill={VOLT} opacity={0.85} />;
               })}
+              {/* Blueprint (Tear down only, FULL mode): every footprint as a floor marking with marching
+                  dashes, flat labels, and a scan line that keeps sweeping the board */}
+              <g className="anatomy-blueprint" aria-hidden="true" fill="none">
+                {MARKS.map((m, i) => {
+                  const [x, y, w, d] = m.r;
+                  return (
+                    <g key={i}>
+                      <polygon
+                        className="anatomy-mark"
+                        points={pts([[x, y, 0], [x + w, y, 0], [x + w, y + d, 0], [x, y + d, 0]])}
+                        fill={VOLT}
+                        fillOpacity={m.zone ? 0.03 : 0.06}
+                        stroke={VOLT}
+                        strokeOpacity={m.zone ? 0.55 : 0.9}
+                        strokeWidth={1}
+                        strokeDasharray={m.zone ? "2 5" : "5 4"}
+                      />
+                      {m.zone && <path d={`${line2([[x, y], [x + w, y + d]])} ${line2([[x + w, y], [x, y + d]])}`} stroke={VOLT} strokeOpacity={0.18} strokeWidth={0.8} />}
+                      {corners(m.r).map((c, k) => (
+                        <path key={k} d={c} stroke={VOLT} strokeWidth={1.6} strokeLinecap="square" />
+                      ))}
+                      {m.label && m.at && (
+                        <text transform={flat(m.at, m.along)} fill={VOLT} fillOpacity={0.9} fontSize={7.5} fontFamily="var(--font-mono)" letterSpacing="0.1em">
+                          {m.label}
+                        </text>
+                      )}
+                    </g>
+                  );
+                })}
+                <g className="anatomy-scan" style={{ "--sx": `${(P([FLOOR.w, 0, 0])[0] - P([0, 0, 0])[0]).toFixed(1)}px`, "--sy": `${(P([FLOOR.w, 0, 0])[1] - P([0, 0, 0])[1]).toFixed(1)}px` } as React.CSSProperties}>
+                  <path d={line2([[0, 0], [0, FLOOR.d]])} stroke={VOLT} strokeWidth={1.6} />
+                  <path d={line2([[-0.5, 0], [-0.5, FLOOR.d]])} stroke={VOLT} strokeOpacity={0.35} strokeWidth={1} />
+                  <path d={line2([[-1.1, 0], [-1.1, FLOOR.d]])} stroke={VOLT} strokeOpacity={0.14} strokeWidth={1} />
+                </g>
+              </g>
               {/* signal runs on the board: broadcast rack → stage, rack → caster desk */}
               {SIGNALS.map((sg, i) => (
-                <g key={i} aria-hidden="true" fill="none" strokeLinejoin="round">
+                <g key={i} className="anatomy-signal" aria-hidden="true" fill="none" strokeLinejoin="round">
                   <path d={line2(sg)} stroke={VOLT} strokeOpacity={0.3} strokeWidth={1.2} />
                   <path className="anatomy-pulse" d={line2(sg)} pathLength={100} stroke={VOLT} strokeWidth={1.8} strokeLinecap="round" style={{ animationDelay: `${-i * 1.3}s` }} />
                 </g>

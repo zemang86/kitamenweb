@@ -855,3 +855,30 @@ html[data-mode="full"] [data-phase="torn"] .anatomy-pulse { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   html[data-mode="full"] .anatomy-pulse { animation: none; opacity: 0; }
 }
+
+/* Blueprint: floor markings left behind by Tear down (FULL mode). Dashes march, a scan line sweeps. */
+.anatomy-blueprint {
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.anatomy-scan { opacity: 0; }
+html[data-mode="full"] [data-phase="torn"] .anatomy-blueprint {
+  opacity: 1;
+  transition: opacity 0.7s 0.9s; /* after the layers have lifted away */
+}
+html[data-mode="full"] [data-phase="torn"] .anatomy-mark { animation: anatomy-march 1.1s linear infinite; }
+html[data-mode="full"] [data-phase="torn"] .anatomy-scan { animation: anatomy-scan 4.6s cubic-bezier(0.45, 0, 0.55, 1) 1.2s infinite; }
+/* the signal runs belong to the live event, not the plan */
+html[data-mode="full"] [data-phase="torn"] .anatomy-signal { opacity: 0.25; }
+@keyframes anatomy-march {
+  to { stroke-dashoffset: -18; }
+}
+@keyframes anatomy-scan {
+  0% { transform: translate(0, 0); opacity: 0; }
+  8%, 90% { opacity: 1; }
+  100% { transform: translate(var(--sx), var(--sy)); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-mode="full"] [data-phase="torn"] .anatomy-mark,
+  html[data-mode="full"] [data-phase="torn"] .anatomy-scan { animation: none; }
+}
