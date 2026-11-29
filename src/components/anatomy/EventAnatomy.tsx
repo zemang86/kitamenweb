@@ -218,16 +218,20 @@ export function EventAnatomy() {
   const [fx, fy] = P([FLOOR.w / 2, FLOOR.d / 2, 0]);
 
   return (
-    <section aria-labelledby="anatomy" data-stinger="02 Anatomy of an event" data-enter="parallax" className="anatomy overflow-clip border-b border-zinc-800 px-6 py-24 md:px-10 md:py-32">
-      <div className="mx-auto grid max-w-[1600px] grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-        <div data-depth="1" className="relative z-10">
-          <Eyebrow n="02">Anatomy of an event</Eyebrow>
-          <h2 id="anatomy" className="display mt-4 text-[clamp(26px,2.7vw,42px)] leading-[1.02] text-white">
-            Six layers. One crew.
-          </h2>
-          <ol className="anatomy-legend mt-8 border-t border-zinc-800">
+    <section aria-labelledby="anatomy" data-stinger="02 Anatomy of an event" data-enter="parallax" className="anatomy overflow-clip border-b border-zinc-800 px-6 py-16 md:px-10 md:py-32">
+      <div className="mx-auto grid max-w-[1600px] grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12">
+        {/* Below lg this column dissolves (display: contents) so the order can be heading → diagram
+            → legend: on a phone the diagram should come before the list that explains it. */}
+        <div className="relative z-10 max-lg:contents">
+          <div data-depth="1" className="max-lg:order-1">
+            <Eyebrow n="02">Anatomy of an event</Eyebrow>
+            <h2 id="anatomy" className="display mt-4 text-[clamp(26px,2.7vw,42px)] leading-[1.02] text-white">
+              Six layers. One crew.
+            </h2>
+          </div>
+          <ol data-depth="1" className="anatomy-legend border-t border-zinc-800 max-lg:order-3 lg:mt-8">
             {layers.map((l, i) => (
-              <li key={l.title} data-layer={i + 1} className="grid grid-cols-[auto_1fr] gap-x-4 border-b border-zinc-800 py-3.5 transition-opacity duration-300">
+              <li key={l.title} data-layer={i + 1} className="grid grid-cols-[auto_1fr] gap-x-4 border-b border-zinc-800 py-2.5 transition-opacity duration-300 sm:py-3.5">
                 <span className="text-label pt-0.5 text-accent">{String(i + 1).padStart(2, "0")}</span>
                 <span>
                   <span className="display block text-[clamp(14px,1.2vw,17px)] text-white">{l.title}</span>
@@ -238,9 +242,9 @@ export function EventAnatomy() {
           </ol>
         </div>
 
-        <div data-depth="2">
+        <div data-depth="2" className="max-lg:order-2">
         <AnatomyStage>
-          <svg viewBox={`0 0 ${VB_W} ${VB_H}`} role="img" aria-labelledby="anatomy-svg-title" className="anatomy-svg h-auto w-full overflow-visible">
+          <svg viewBox={`0 0 ${VB_W} ${VB_H}`} role="img" aria-labelledby="anatomy-svg-title" className="anatomy-svg h-auto w-full overflow-visible max-sm:-mx-[13%] max-sm:w-[126%] max-sm:max-w-none">
             <title id="anatomy-svg-title">Isometric diagram of an esports event: stage and LED wall, player stations, referee desk, caster desk, broadcast rack, crowd and brand zone</title>
             <defs>
               <radialGradient id="anatomy-fade" gradientUnits="userSpaceOnUse" cx={fx} cy={fy} r={620}>

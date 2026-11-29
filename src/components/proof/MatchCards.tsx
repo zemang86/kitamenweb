@@ -88,19 +88,23 @@ function Compact({ m, n }: { m: Match; n: number }) {
     <Link
       href={`/projects/${m.slug}`}
       data-ground="dark"
-      className="shape-lg group grid h-full grid-cols-1 overflow-hidden border border-zinc-800 bg-zinc-950 transition-colors hover:border-zinc-600 focus-visible:border-accent focus-visible:outline-none sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+      // Phones: a thumbnail row (photo left, the result beside it) instead of a full photo card each,
+      // which made this section nearly three screens tall. The format line shows from sm up.
+      className="shape-lg group grid h-full grid-cols-[104px_minmax(0,1fr)] overflow-hidden border border-zinc-800 bg-zinc-950 transition-colors hover:border-zinc-600 focus-visible:border-accent focus-visible:outline-none sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
     >
-      <div className="relative aspect-[16/9] overflow-hidden sm:aspect-auto sm:min-h-[200px]">
-        <Photo m={m} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 40vw, 17vw" />
-        <Chips n={n} />
+      <div className="relative overflow-hidden sm:min-h-[200px]">
+        <Photo m={m} sizes="(max-width: 640px) 104px, (max-width: 1024px) 40vw, 17vw" />
+        <div className="max-sm:hidden">
+          <Chips n={n} />
+        </div>
       </div>
-      <div className="flex flex-col p-5">
+      <div className="flex flex-col p-4 sm:p-5">
         <Meta m={m} />
         <h3 className="display mt-2 text-[clamp(16px,1.3vw,20px)] leading-[1.08] text-white">{m.event}</h3>
-        <dl className="mt-4 grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-3 gap-y-2 border-t border-zinc-800 pt-3.5">
-          <dt className="text-label-xs pt-0.5 text-zinc-500">Format</dt>
-          <dd className="text-body-sm text-zinc-300">{m.format}</dd>
-          <dt className="text-label-xs pt-0.5 text-zinc-500">Result</dt>
+        <dl className="mt-3 grid grid-cols-1 gap-x-3 gap-y-2 border-t border-zinc-800 pt-3 sm:mt-4 sm:grid-cols-[4.25rem_minmax(0,1fr)] sm:pt-3.5">
+          <dt className="text-label-xs pt-0.5 text-zinc-500 max-sm:hidden">Format</dt>
+          <dd className="text-body-sm text-zinc-300 max-sm:hidden">{m.format}</dd>
+          <dt className="text-label-xs pt-0.5 text-zinc-500 max-sm:sr-only">Result</dt>
           <dd className="text-body-sm text-white">{m.result}</dd>
         </dl>
       </div>
@@ -111,7 +115,7 @@ function Compact({ m, n }: { m: Match; n: number }) {
 export function SelectedWork() {
   const [lead, ...rest] = homeMatches;
   return (
-    <section aria-labelledby="selected-work" data-ground="light" className="px-6 pb-24 pt-16 md:px-10 md:pb-32 md:pt-20">
+    <section aria-labelledby="selected-work" data-ground="light" className="px-6 pb-16 pt-12 md:px-10 md:pb-32 md:pt-20">
       <div className="mx-auto max-w-[1600px]">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
@@ -132,11 +136,11 @@ export function SelectedWork() {
           </Link>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div className="mt-8 grid grid-cols-1 gap-4 md:mt-12 md:gap-5 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <Featured m={lead} />
           </div>
-          <div className="grid gap-5 lg:col-span-5 lg:grid-rows-3">
+          <div className="grid gap-4 md:gap-5 lg:col-span-5 lg:grid-rows-3">
             {rest.map((m, i) => (
               <Compact key={m.slug} m={m} n={i + 2} />
             ))}

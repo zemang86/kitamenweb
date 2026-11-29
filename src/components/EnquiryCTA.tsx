@@ -47,7 +47,7 @@ export function EnquiryCTA({
 
   return (
     <>
-      <section data-stinger="05 Start a project" className="border-t border-zinc-800 px-6 py-24 md:px-10 md:py-32">
+      <section data-stinger="05 Start a project" className="border-t border-zinc-800 px-6 py-16 md:px-10 md:py-32">
         <StingerBand />
         <div className="mx-auto max-w-[900px] text-center">
           <h2 className="text-h2 text-zinc-100">

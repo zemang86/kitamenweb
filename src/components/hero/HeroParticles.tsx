@@ -16,7 +16,10 @@ export function HeroParticles() {
     let disposed = false;
     let cleanup = () => {};
 
-    import("./particle-logo").then(({ createParticleLogo }) => {
+    // Start after the page has loaded and the main thread has a gap: the static poster logo is already
+    // on screen, and three.js parsing then never sits in front of the first paint (audit 2026-11-29).
+    let idle = 0;
+    const begin = () => import("./particle-logo").then(({ createParticleLogo }) => {
       const canvas = canvasRef.current;
       if (disposed || !canvas) return;
       const logo = createParticleLogo(canvas, { lift: [0, 0] });
@@ -44,8 +47,18 @@ export function HeroParticles() {
       };
     });
 
+    const whenIdle = () => {
+      const ric = window.requestIdleCallback;
+      idle = ric ? ric(begin, { timeout: 700 }) : window.setTimeout(begin, 200);
+    };
+    if (document.readyState === "complete") whenIdle();
+    else window.addEventListener("load", whenIdle, { once: true });
+
     return () => {
       disposed = true;
+      window.removeEventListener("load", whenIdle);
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      clearTimeout(idle);
       cleanup();
     };
   }, [mode]);

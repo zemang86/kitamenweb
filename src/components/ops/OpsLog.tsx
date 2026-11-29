@@ -8,7 +8,7 @@ import { StingerBand } from "@/components/stinger/StingerBand";
 // Light ground (owner round 2 #3); the terminal panel itself stays dark, like a monitor on a desk.
 export function OpsLog() {
   return (
-    <section aria-labelledby="ops-log" data-ground="light" data-stinger="00 Ops log" className="ops-log border-b border-line px-6 py-24 md:px-10 md:py-32">
+    <section aria-labelledby="ops-log" data-ground="light" data-stinger="00 Ops log" className="ops-log border-b border-line px-6 py-16 md:px-10 md:py-32">
       <StingerBand />
       <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
         <div>

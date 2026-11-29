@@ -38,7 +38,7 @@ export function ControllerSection() {
       data-enter="parallax"
       className="deconstruct relative overflow-x-clip border-b border-zinc-800"
     >
-      <div className="deconstruct-stage mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-8 px-6 py-24 md:px-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className="deconstruct-stage mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-8 px-6 py-16 md:px-10 md:py-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div data-depth="1" className="relative z-10">
           <Eyebrow n="01">What we do</Eyebrow>
           <h2
@@ -94,7 +94,8 @@ export function ControllerSection() {
             .
           </p>
         </div>
-        <div data-depth="2">
+        {/* empty in LITE (no stage): hidden so it leaves no gap */}
+        <div data-depth="2" className="empty:hidden">
           <ControllerStage />
         </div>
       </div>

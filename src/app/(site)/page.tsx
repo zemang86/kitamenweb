@@ -50,7 +50,7 @@ export default function Home() {
       </div>
 
       {/* From the Knowledge Hub */}
-      <section aria-labelledby="knowledge-hub" data-stinger="04 Knowledge Hub" data-enter="parallax" className="px-6 py-24 md:px-10 md:py-32">
+      <section aria-labelledby="knowledge-hub" data-stinger="04 Knowledge Hub" data-enter="parallax" className="px-6 py-16 md:px-10 md:py-32">
         <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
           <div data-depth="1">
             <Eyebrow n="04">Knowledge Hub</Eyebrow>
@@ -71,7 +71,7 @@ export default function Home() {
                 <li key={r.href}>
                   <a
                     href={r.href}
-                    className="text-h5 flex items-center justify-between gap-6 py-6 text-zinc-200 hover:text-white"
+                    className="text-h5 flex items-center justify-between gap-6 py-4 text-zinc-200 hover:text-white md:py-6"
                   >
                     {r.title}
                     <span aria-hidden="true" className="text-accent">

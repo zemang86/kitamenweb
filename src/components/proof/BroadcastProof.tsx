@@ -91,7 +91,7 @@ export function ScoreBugs() {
     <section
       aria-label="KITAMEN in numbers"
       data-ground="light"
-      className="px-6 pb-4 pt-20 md:px-10 md:pt-24"
+      className="px-6 pb-4 pt-14 md:px-10 md:pt-24"
     >
       <dl className="mx-auto grid max-w-[1600px] grid-cols-2 gap-4 md:grid-cols-4">
         {stats.map((s) => (

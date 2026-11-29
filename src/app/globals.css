@@ -902,3 +902,26 @@ html[data-mode="full"] [data-enter="parallax"] [data-depth="2"] { --travel: 150p
 .footer-logo path { stroke-width: 1.15; stroke-linejoin: round; }
 @media (min-width: 640px) { .footer-logo path { stroke-width: 0.7; } }
 @media (min-width: 1280px) { .footer-logo path { stroke-width: 0.5; } }
+
+/* ---------------------------------------------------------------------------
+   Phones (audit 2026-11-29)
+--------------------------------------------------------------------------- */
+@media (max-width: 639px) {
+  /* 11px mono labels are too small to read on a phone */
+  .text-label-xs,
+  .chip-plate { font-size: 12px; }
+}
+@media (max-width: 767px) {
+  /* LITE ticker: one row you can swipe, not five wrapped rows (it took 40% of a screen) */
+  html:not([data-mode="full"]) .ticker-track {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  html:not([data-mode="full"]) .ticker-track::-webkit-scrollbar { display: none; }
+  html:not([data-mode="full"]) .ticker-row {
+    flex: none;
+    flex-wrap: nowrap;
+    padding-right: 1.5rem;
+  }
+}

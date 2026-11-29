@@ -107,7 +107,7 @@ export function ControlRoomHero({ rentalsHref }: { rentalsHref: string }) {
       <div className="relative z-10 mx-auto flex w-full max-w-[1600px] items-center justify-between gap-6 px-6 pb-6 pt-6 md:px-10 md:pb-10 md:pt-10">
         <a
           href={rentalsHref}
-          className="text-body-sm text-zinc-500 underline decoration-zinc-700 underline-offset-4 transition-colors hover:text-white"
+          className="text-body-sm -my-2 py-2 text-zinc-500 underline decoration-zinc-700 underline-offset-4 transition-colors hover:text-white"
         >
           Renting a PS5 or sim rig? →
         </a>
