@@ -79,6 +79,8 @@ The performance score swings between runs because the test machine was busy (loa
 
 **After the audit (`e23857a`): the controller section is pinned below 1024px too.** FULL mode: sticky for 380svh, heading → controller → one card; the intro and the four services are stacked in the card's spot and swap with `data-active` (CSS in `globals.css`, "Controller deconstruct"; `.deconstruct-copy` is `display: contents` there). The anatomy section carries `data-next-at="0.9"` so its NEXT bar waits for the deconstruct to finish. Lite and desktop unchanged. In FX the phone page is longer again by design (that section is 3.8 screens of pinned scroll).
 
+**Anatomy legend on phones (`64616bf`):** under 640px the legend is a 3×2 grid of tiles with one description line above it; tapping a tile or a diagram pin picks the layer (`AnatomyStage.tsx` sets `data-tabs` / `data-on`; CSS at the end of `globals.css`). The owner asked whether to use tooltips; a fixed line was chosen because touch tooltips cover what was tapped. Full list without JS and from 640px up.
+
 **Still open after the audit (not done, owner to decide):**
 - JS: ~580 KiB transferred in FX, of which Google Analytics is 179 KiB and three.js 145 KiB; DIRECTION §7's 120 KiB critical-JS budget has not been checked chunk by chunk.
 - Fonts 151 KiB (Archivo variable is 88 KiB).
