@@ -1,6 +1,6 @@
 # KITAMEN 2027: the system as built, and how to extend it
 
-Written 2026-11-29 at the end of the landing-page work. This is the reference for anyone (human or model) taking the 2027 redesign onto the inner pages. Read `HANDOFF.md` first for the current state and the next task; read this for **how things are built and the rules to follow**. `DIRECTION.md` is the original concept and is still right about intent, but where it and this file disagree, this file describes what exists.
+Written 2026-11-29 at the end of the landing-page work; updated 2026-11-30 (controller v2, mobile menu, audit 2). This is the reference for anyone (human or model) taking the 2027 redesign onto the inner pages. Read `HANDOFF.md` first for the current state and the next task; read this for **how things are built and the rules to follow**. `DIRECTION.md` is the original concept and is still right about intent, but where it and this file disagree, this file describes what exists.
 
 ---
 
@@ -112,7 +112,7 @@ Padding is `py-16` on phones and `md:py-32` up. Max width 1600. Text column 4fr,
   - *Stinger* (default; add `<StingerBand />`): three slanted bars sweep, content eases in. For chapter breaks only. On the homepage: 00 Ops log, 03 Selected work, 05 Start a project.
   - *Parallax* (`data-enter="parallax"`, children tagged `data-depth="1"` / `"2"`): nothing hidden; layers travel and fade, scrubbed by scroll. For everything else.
   - `<Stingers />` must be mounted once on the page (it is in `app/(site)/page.tsx`; move it to `app/(site)/layout.tsx` when inner pages use it).
-  - `data-next-at="0.9"` on a section delays its NEXT bar (used after a pinned section).
+  - `data-next-at="0.9"` on a section delays its NEXT bar until that section is nearly on screen. The bar is fixed over the bottom 80px of the viewport and by default appears while the section before is still being read. Set it on any section that follows (a) a pinned section, or (b) a section about one screen tall whose bottom edge holds something to read or tap (the anatomy's legend was covered until "03 Selected work" got it). Check this on every inner page that uses stingers.
 - **No scroll-jacking.** Pinning with `position: sticky` is fine; intercepting the wheel is not.
 - **Accessibility:** reduced motion resolves to lite. Any loop longer than 5s must stop in lite and have a control (the FX toggle counts). No more than 3 flashes a second.
 - **In-view triggers:** use a rAF-throttled scroll check, not `IntersectionObserver`, for "play once when it scrolls in" (see `FooterLogo`, `AnatomyStage`). An observer created during a busy load reported its pre-scroll state late and then stayed silent in headless Chrome.
@@ -126,13 +126,13 @@ Padding is `py-16` on phones and `md:py-32` up. Max width 1600. Text column 4fr,
 | Hero | `components/hero/*` | Viewfinder corners; top/bottom rails; H1 always painted; poster → particles crossfade; faint photo backdrop. |
 | Client ticker | `components/proof/BroadcastProof.tsx`, `lib/clients.ts` | Logo bar with a rule for who may appear; greyscale until hover; lite = swipeable row. |
 | Ops log | `components/ops/*` | A dark terminal panel on a light section; rows with status dots; hover/tap spec callout; "replay" clearly labelled as past events. |
-| Controller | `components/controller/*` | Pinned stage scrubbed by scroll; list ↔ visual linked by `data-active`; on phones the list is stacked into one card. |
+| Controller | `components/controller/*`, model in `controller/v2/` | Pinned stage scrubbed by scroll; list ↔ visual linked by `data-active`; on phones the list is stacked into one card. The model is a procedural hollow case (v2). Two controls sit on the stage: four finish swatches (white is the default) and a Wireframe toggle. Review page: `/lab/controller`. How it is built, and how to build another device: the `device-3d` project skill. |
 | Anatomy | `components/anatomy/*` | Server-rendered isometric SVG; draggable callouts; phase control (`.seg`); phones get a tile grid + one description line. |
 | Score bugs | `BroadcastProof.tsx` (`ScoreBugs`) | Stat tiles as a valid `<dl>`. |
 | Selected work | `components/proof/MatchCards.tsx`, `lib/match-cards.ts` | "Match cards": event · client · year · service · format · result over a graded photo (B&W + magenta wash, colour on hover). Phones: thumbnail rows. |
 | Knowledge Hub | `app/(site)/page.tsx` | Eyebrow + heading + link list. |
 | Enquiry | `components/EnquiryCTA.tsx` | WhatsApp primary, email secondary, GA events. |
-| Nav | `components/Navigation.tsx` | Desktop (≥1120px, the `nav:` breakpoint) collapses to logo · FX · Talk to us · menu button whenever the logo shows, which on inner pages is always. |
+| Nav | `components/Navigation.tsx` | Desktop (≥1120px, the `nav:` breakpoint) collapses to logo · FX · Talk to us · menu button whenever the logo shows, which on inner pages is always. Below 1120px: the same menu button (`.nav-toggle`) opens a full-screen sheet (`.nav-sheet`) of numbered display links, with the current section in magenta. It is shared by every page: inner pages get it for free, do not build page-level menus. |
 | Footer | `components/Footer.tsx`, `FooterLogo.tsx` | Status rail, directory, white outline wordmark, bottom rail. |
 
 ---
@@ -146,6 +146,8 @@ These came from direct corrections. Treat them as requirements for every inner p
 3. **No floating tooltips on touch.** Use a fixed line or panel that never covers what was tapped.
 4. **Targets and type.** Links and buttons 32px or taller (40px for primary actions); no text under 12px; no horizontal overflow at 360px.
 5. **Test interactions at their extremes** (orbit all the way round, drag a callout to the edge, scroll fast, jump to the end of the page).
+6. **Nothing fixed may sit on top of what the visitor is reading or tapping.** The NEXT bar did (see `data-next-at` in §5). After building a page, stop at each section's natural resting position on a phone and check the bottom 80px.
+7. **Controls laid over a visual are real buttons with 44px targets** (the controller's swatches and toggle), and the menu button is 44px. Lighthouse's list check also fails if tappable tiles are `role="button"` inside an `<ol>`/`<ul>`: make the list a `role="group"` while its items are buttons (see `AnatomyStage.tsx`).
 
 ---
 
@@ -169,7 +171,8 @@ These came from direct corrections. Treat them as requirements for every inner p
 - Each page keeps a server-rendered `<h1>` and all its text in the HTML.
 - Use light sections for rhythm (roughly alternate; keep photo-heavy blocks dark).
 - One entrance kind per section: stinger for at most one or two chapter breaks per page, parallax for the rest. Inner pages should be calmer than the homepage.
-- Inner pages do not need WebGL. If a page wants a visual, prefer SVG (like the anatomy) or graded photos.
+- Inner pages do not need WebGL by default. If a page wants a visual, prefer SVG (like the anatomy) or graded photos.
+- **3D devices on inner pages (owner, 2026-11-30):** the owner may ask for more procedural models like the controller (a sim racing wheel, a mouse, a keyboard, monitors were named). Build one only when asked, with the `device-3d` project skill (`.claude/skills/device-3d/`): on its own `/lab/<device>` page first, moved onto the real page after the owner approves the form, loaded lazily, absent in lite. One model per page at most. Pages about the real rental gear still use photos of KITAMEN's own kit; a model is brand illustration, not the product.
 
 **Order and what each page becomes** (confirm with the owner before starting each; the plan in `tasks/todo.md` says to check in first):
 
@@ -202,6 +205,8 @@ OUT=/tmp node scripts/qa/mobile-audit.mjs 3000 before                         # 
 node scripts/qa/lighthouse-summary.mjs report.json                            # after: npx lighthouse … --output=json
 ```
 
+For a 3D lab page, `.claude/skills/device-3d/scripts/stage-shots.sh <route> <out-dir> <tag> <cols> <query>…` shoots the stage alone in several URL states and stitches the sheet.
+
 `shot.mjs` takes a JSON array of jobs: `url`, `lite` (true/false), `w`/`h`/`mobile`/`dpr`, `css` (injected), and `shots` (each: `y` or `sel` + `off`, `wait`, `out`, optional `clip`). It prints console errors per job.
 
 Things that will waste your time if you do not know them:
@@ -219,8 +224,9 @@ Things that will waste your time if you do not know them:
 ## 10. Open items the next person should know about
 
 - Owner decisions still outstanding: Ministry of Higher Education logo (its lockup is the national coat of arms, so it stays text); Red Bull's logo file is Wikipedia's vector; BSN, Western Digital and JUPEM need the owner's OK to be named at all.
-- `/lab/colour` (three colour candidates; volt won), `/lab/logo` and `/home2` are local experiments. Do not link to them; remove before shipping.
-- JS weight in FX is about 580 KiB transferred (Google Analytics 179, three.js 145). DIRECTION §7's 120 KiB critical-JS budget has not been checked chunk by chunk. Fonts are 151 KiB.
+- `/lab/colour` (three colour candidates; volt won), `/lab/logo` and `/home2` are local experiments: remove before shipping. `/lab/controller` is the review page for the controller model (noindex, not in the sitemap); keep it while the model may still change, and do not link to it.
+- Page weight (audit 2, 2026-11-30): FX 977 KiB, lite 831 KiB. JS in FX is 576 KiB transferred (Google Analytics 179, the three.js chunk 139). DIRECTION §7's 120 KiB critical-JS budget has not been checked chunk by chunk. Fonts are 151 KiB.
+- Footer text links are 34px tall on phones (above the 32px rule in §7, below 44px). Left as is in both audits.
 - The OG image still uses `#000`.
 - `docs/revamp-2026/service-facts.md` still dates Toyota Gazoo Racing as 2026; the photos and project folder say 2025 (`match-cards.ts` uses 2025).
-- Nothing has been profiled on a real phone.
+- Nothing has been profiled on a real phone. The controller model in particular (about 99k triangles at phone detail) needs a frame-rate check on a mid-range device; `/lab/controller` shows ms/frame.

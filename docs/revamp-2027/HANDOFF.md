@@ -1,9 +1,9 @@
 # KITAMEN 2027 redesign: handoff
 
-Updated 2026-11-29, end of session 3. **The landing page is done and approved by the owner** ("ok nice all good"). Two tracks continue from here, in separate sessions:
+Updated 2026-11-30, end of session 4. **The landing page is done and approved by the owner**, including the rebuilt controller and the mobile menu, and has been audited twice. One track is open:
 
-- **Track A, inner pages** (owner will run this with another model): re-skin `/services`, `/projects`, `/about`, `/contact`, `/wiki` in the system the homepage established.
-- **Track B, the controller's 3D model** (owner will do this next with the session that built the homepage).
+- **Track A, inner pages** (owner will run this with another model): re-skin `/services`, `/projects`, `/about`, `/contact`, `/wiki` in the system the homepage established. **Not started.**
+- Track B, the controller's 3D model: **done and live on the homepage** (session 4). Details under "Track B" below; nothing there is required reading for the inner pages.
 
 **Read, in this order:**
 1. This file's "Start here" (below).
@@ -11,17 +11,19 @@ Updated 2026-11-29, end of session 3. **The landing page is done and approved by
 3. `tasks/lessons.md`: mistakes not to repeat.
 4. `docs/revamp-2027/DIRECTION.md`: the original concept (intent only; SYSTEM.md wins where they differ).
 5. `docs/revamp-2026/service-facts.md`: the only source of facts.
+6. Only if the owner asks for a 3D model on a page: the `device-3d` project skill (`.claude/skills/device-3d/`).
 
 Everything below "History" is the round-by-round record of how the homepage got here. It is reference, not instructions.
 
 ## Start here
 
-- **Branch:** `redesign-2027`, local only, **never push**. About 50 commits ahead of `main`. Production is untouched.
+- **Branch:** `redesign-2027`, local only, **never push**. About 60 commits ahead of `main`. Production is untouched.
 - **Run:** `npm run dev -- -p 3000` (or `scripts/qa/restart-dev.sh`, which also clears the stale-CSS cache). `?lite=1` forces lite, `?lite=0` forces FX. The boot sequence plays once per browser session.
 - **Owner reviews on `localhost:3000`**, section by section, and replies with screenshots. Build, verify headless, commit locally, say what to look at.
 - **Homepage order:** hero → client ticker → 00 ops log → 01 controller → 02 anatomy → score bugs → 03 selected work → 04 Knowledge Hub → 05 enquiry → footer. Grounds: hero dark · ticker + ops light · controller + anatomy dark · score bugs + work light · Knowledge Hub + enquiry + footer dark.
 - **Decisions the owner has made** (do not reopen): control-room concept; Archivo display face; magenta `#ff007f` + **volt lime `#c6ff00`** as the third colour (turquoise rejected as "too common"); one shape (top-left + bottom-right rounded); off-black `#0a0a0b` everywhere; light sections for rhythm; stingers only on chapter breaks, parallax elsewhere; client logos greyscale until hover; footer wordmark as a white outline; TGV Cinemas is a delivered client.
-- **Audit numbers (production build, Lighthouse mobile):** accessibility 100, SEO 100, best practices 100, CLS 0, observed LCP under 0.4s (the H1). Performance score is noisy on the dev machine (FX 76–97, lite 82–99); re-measure on a deployed preview and a real phone.
+- **Decisions from session 4** (do not reopen): the controller is the v2 hollow-case model, **white by default**, with finish swatches and a Wireframe toggle on the stage; wireframe is a whole-object transition, not a split view; the logo on the controller is a glowing outline; the mobile menu is full screen and uses the desktop menu button.
+- **Audit numbers (production build, Lighthouse mobile, audit 2 on 2026-11-30):** accessibility 100, SEO 100, best practices 100, CLS 0, LCP 1.1s. Performance score is noisy on the dev machine (FX 90–97, lite 90–100); re-measure on a deployed preview and a real phone.
 
 ### Track A: inner pages
 
@@ -31,7 +33,9 @@ Follow `SYSTEM.md` §8 (state of each page, principles, order, what each page be
 2. Then one page at a time: `/projects` → `/projects/[slug]` → `/services` + `/services/[slug]` → `/about` → `/contact` → `/wiki`.
 3. Re-skin only. **Do not change copy, facts, metadata or JSON-LD.**
 4. Each page: plan in `tasks/todo.md`, build, verify (desktop + phone, FX + lite, no console errors, `tsc`, `eslint`, `next build`), one local commit, tell the owner what to look at. Confirm with the owner before starting each page.
-5. Inner pages should be calmer than the homepage: no WebGL, at most one or two stingers per page.
+5. Inner pages should be calmer than the homepage: at most one or two stingers per page, and no WebGL unless the owner asks for a device model on that page (then `SYSTEM.md` §8 and the `device-3d` skill apply).
+6. The nav, the full-screen mobile menu and the footer are shared and finished: inner pages inherit them. Do not restyle them per page.
+7. Two traps the homepage already hit, both in `SYSTEM.md` (§5 `data-next-at`, §7 rules 6–7): the fixed NEXT bar covering the bottom of a one-screen section, and tappable tiles inside a list failing the accessibility check.
 
 ### Track B: the controller's 3D model
 
