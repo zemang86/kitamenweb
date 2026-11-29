@@ -50,7 +50,33 @@ All local commits on `redesign-2027`. Each was verified headless (desktop 1440×
 
 **Dev server note:** this session restarted the dev server (stale `globals.css` again, see Gotchas). It runs from the Claude session. If it's gone, use `npm run dev -- -p 3000`.
 
-## Round 2 BUILT (2026-11-29, session 3), awaiting owner review: START HERE
+## Round 3 (2026-11-29, session 3 cont.): START HERE
+
+**Owner's answers to round 2:** corner pair OK as built (top-left + bottom-right) · TGV was delivered, back in the ticker · logo use OK · ticker greyscale until hover, and find more logos. **Inner pages are on hold** ("don't do inner pages yet"); the owner wants to keep fine-tuning the landing page until satisfied.
+
+Built this round (local commits, each checked headless on desktop + mobile, FX + lite; `tsc`, `eslint`, `next build` pass):
+
+| Commit | What | Look at |
+|---|---|---|
+| `b10a887` | **Desktop nav collapses** once the logo shows: logo · FX · Talk to us · menu button; the button slides the links back out. Top of `/` unchanged. Desktop nav starts at 1120 px (`nav:` breakpoint); below that it's the burger. | Scroll past the hero, click the button, press Escape |
+| `01f0946` | **Footer redesign:** status rail, contact + Services / Company / Social, full-width vector wordmark in viewfinder corners (draws on and deconstructs in FX), bottom rail with the KL clock | Bottom of any page |
+| `2547597` | **Controller: drag to orbit** (mouse, pen, sideways touch drag); eases back 1.6 s after release | Controller section |
+| `9254345` | **Ticker:** 7 more marks (MDEC, UoC, Rhinoshield, ADFIM, Datum Jelatek, Red Bull, TGV) + TGV back. Sources are in `src/lib/clients.ts`. | Under the hero; hover a mark for colour |
+| `2a6ab7c` | **Third-colour design sheets** at `/lab/colour`: volt lime, turquoise, cyan blue. Nothing applied to the site. | http://localhost:3000/lab/colour |
+
+**Waiting on the owner:**
+1. **Pick the third colour** from `/lab/colour` (my recommendation: turquoise; lime is the bolder alternative). Then: add it as tokens (`--color-third`, an ink variant for fog), use it for data/"done" states and gradients, and redesign the controller with it (the owner said the controller's design comes after the colour).
+2. **Ministry of Higher Education is still text.** Its official lockup is the Jata Negara, which can't be used commercially without permission. The file is in the scratchpad if the owner has that permission.
+3. **Red Bull's file is Wikipedia's vector**, not an official asset; swap it if Red Bull supplies one.
+4. **Nav rule on inner pages:** they always show the logo, so their links are always collapsed behind the button on desktop. Say so if inner pages should show the links at the top instead.
+
+**Notes for whoever edits next:**
+- Nav animation is CSS (`.nav-links`, `.nav-toggle` in `globals.css`); state is in `Navigation.tsx` (`expanded` stores the path it was opened on, so navigating closes it without an effect).
+- `FooterLogo` triggers from a scroll check, not an IntersectionObserver (an observer created during a busy page load reported its pre-scroll state late and then stayed silent in headless Chrome).
+- `createControllerScene(canvas, { second, zoom })`: both optional and unused on the homepage.
+- `docs/revamp-2026/service-facts.md` now lists TGV Cinemas on the delivered-clients line (that folder is untracked).
+
+## Round 2 BUILT (2026-11-29, session 3), awaiting owner review
 
 Five local commits on `redesign-2027`, one per item, in the order the owner asked for. Each was checked headless (desktop 1440×900, mobile 390×844, FX and lite) with no console errors. `tsc`, `eslint` and `next build` pass.
 
@@ -108,8 +134,8 @@ Owner verdict on 1–5: "looks cool". **Mission for the next session: make the U
 
 ## Next
 
-1. Owner reviews round 2 (the "Round 2 BUILT" table above) and answers the five questions.
-2. **Step 4: inner pages.** The plan is in `tasks/todo.md` ("Step 4 plan"); check in with the owner before building.
+1. Owner picks the third colour and reviews round 3 (above); keep fine-tuning the landing page until the owner is satisfied.
+2. **Step 4: inner pages. ON HOLD until the owner says go.** The plan is in `tasks/todo.md` ("Step 4 plan"); check in with the owner before building.
 3. **Step 5: QA**, then merge and deploy.
 
 ## Gotchas (cost time this session)
