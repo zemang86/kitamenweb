@@ -11,7 +11,6 @@
 
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
 import { LOGO_PARTS, LOGO_VIEWBOX } from "@/components/brand/logo-paths";
 import * as F from "./form";
 import * as P from "./parts";
@@ -91,20 +90,6 @@ function studioEnvironment(second?: string) {
   strip(6, 1.2, MAGENTA, 3.5, [-7, -3, -2]);
   if (second) strip(6, 1.2, second, 3.2, [7, -3, -2]);
   return env;
-}
-
-function logoGeometry(width: number, depth: number) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${LOGO_VIEWBOX}">${LOGO_PARTS.map(
-    (p) => `<path d="${p.d}"/>`,
-  ).join("")}</svg>`;
-  const shapes = new SVGLoader().parse(svg).paths.flatMap((p) => SVGLoader.createShapes(p));
-  const geo = new THREE.ExtrudeGeometry(shapes, { depth: 1, bevelEnabled: false });
-  geo.computeBoundingBox();
-  const bb = geo.boundingBox!;
-  geo.translate(-(bb.min.x + bb.max.x) / 2, -(bb.min.y + bb.max.y) / 2, 0);
-  const s = width / (bb.max.x - bb.min.x);
-  geo.scale(s, -s, depth); // SVG y-down → three y-up
-  return geo;
 }
 
 /** The wordmark as a glowing outline (white-hot line, magenta halo), drawn to a texture.
@@ -213,10 +198,11 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
   const padMat = new THREE.MeshStandardMaterial({ roughness: 0.92, bumpMap: bumpTex, bumpScale: 1.4 });
   const capMat = new THREE.MeshStandardMaterial({ roughness: 0.85 });
   const accentMat = new THREE.MeshPhysicalMaterial({ roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.06, emissiveIntensity: 0.35 });
-  // triggers: ribbed, so less lacquer than the buttons or the ribs would not catch the light
-  const ribTex = P.ribBump(17);
-  ribTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const triggerMat = new THREE.MeshPhysicalMaterial({ roughness: 0.36, clearcoat: 0.2, clearcoatRoughness: 0.3, bumpMap: ribTex, bumpScale: 3, emissiveIntensity: 0.12 });
+  // triggers (back) and bumpers (front): the grip's dot texture. Satin, not lacquered, or the dots
+  // would not catch the light.
+  const shoulder = { roughness: 0.4, clearcoat: 0.15, clearcoatRoughness: 0.35, bumpMap: bumpTex, bumpScale: 1.8 };
+  const triggerMat = new THREE.MeshPhysicalMaterial({ ...shoulder, emissiveIntensity: 0.12 });
+  const bumperMat = new THREE.MeshPhysicalMaterial(shoulder);
   const secondMat = second
     ? new THREE.MeshPhysicalMaterial({ color: second, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.06, emissive: second, emissiveIntensity: 0.25 })
     : keyMat;
@@ -246,7 +232,7 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
     side: THREE.DoubleSide,
   });
   const materials: THREE.Material[] = [
-    bodyMat, keyMat, padMat, capMat, accentMat, triggerMat, seamMat, plateMat, pcbMat, metalMat, goldMat, traceMat,
+    bodyMat, keyMat, padMat, capMat, accentMat, triggerMat, bumperMat, seamMat, plateMat, pcbMat, metalMat, goldMat, traceMat,
     edgeMat, fillMat, ghostMat, glowMat, ...Object.values(wireMats),
   ];
   if (second) materials.push(secondMat);
@@ -258,6 +244,7 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
     bodyMat.roughness = f.rough;
     bodyMat.metalness = f.metal;
     keyMat.color.set(f.key);
+    bumperMat.color.set(f.key);
     padMat.color.set(f.rubber);
     capMat.color.set(f.rubber);
     accentMat.color.set(f.accent);
@@ -266,6 +253,13 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
     triggerMat.emissive.set(f.accent);
   };
   applyFinish();
+
+  // the wordmark as a neon outline, used on the touchpad and on the core's chip
+  const neon = neonLogo(1, detail === 2 ? 2048 : 1024, renderer.capabilities.getMaxAnisotropy());
+  const neonMat = () => new THREE.MeshBasicMaterial({ map: neon.texture, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+  const logoMat = neonMat();
+  const chipLogoMat = neonMat(); // its own material: it brightens as the core is revealed
+  materials.push(logoMat, chipLogoMat);
 
   const root = new THREE.Group();
   root.rotation.set(-0.95, -0.35, 0);
@@ -342,8 +336,8 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
     core.add(t);
   }
   const chip = mesh(new RoundedBoxGeometry(0.62, 0.62, 0.1, 3, 0.03), plateMat, "core", [0, -0.15, F.BOARD_Z + 0.05]);
-  const chipLogo = new THREE.Mesh(logoGeometry(0.48, 0.012), accentMat);
-  chipLogo.position.set(0, -0.15, F.BOARD_Z + 0.1);
+  const chipLogo = new THREE.Mesh(new THREE.PlaneGeometry(neon.width * 0.5, neon.height * 0.5), chipLogoMat);
+  chipLogo.position.set(0, -0.15, F.BOARD_Z + 0.103);
   core.add(chip, chipLogo);
   // a contact under every button, a socket under each stick, a rumble motor in each handle
   const contact = new THREE.CylinderGeometry(0.11, 0.11, 0.012, 28).rotateX(Math.PI / 2);
@@ -369,7 +363,7 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
   // --- 1 · triggers + bumpers (broadcast) ---
   for (const sx of [-1, 1]) {
     add(mesh(P.trigger(detail), triggerMat, "control", [sx * F.SHOULDER.x, 1.16, -0.34], P.trigger(0.5)), 1, [sx * 0.4, 1.3, 0.3]);
-    add(mesh(P.bumper(detail), keyMat, "control", [sx * F.SHOULDER.x, 1.14, 0.17], P.bumper(0.6)), 1, [sx * 0.25, 0.8, 0.6]);
+    add(mesh(P.bumper(detail), bumperMat, "control", [sx * F.SHOULDER.x, 1.14, 0.17], P.bumper(0.6)), 1, [sx * 0.25, 0.8, 0.6]);
   }
 
   // Extra travel along z while the shells part (phase 4), so parts that left earlier end clear of them.
@@ -429,10 +423,7 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
   const plate = mesh(new RoundedBoxGeometry(F.LOGO.hx * 2 - 0.03, F.LOGO.hy * 2 - 0.03, 0.07, 4, 0.03), plateMat, "body", [F.LOGO.x, F.LOGO.y, plateZ]);
   add(plate, 4, [0, 0.3, 3.2]);
   // the wordmark on it is drawn as a neon outline: light only, so it glows on every finish
-  const neon = neonLogo(1.42, detail === 2 ? 2048 : 1024, renderer.capabilities.getMaxAnisotropy());
-  const logoMat = new THREE.MeshBasicMaterial({ map: neon.texture, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
-  materials.push(logoMat);
-  const logo = new THREE.Mesh(new THREE.PlaneGeometry(neon.width, neon.height), logoMat);
+  const logo = new THREE.Mesh(new THREE.PlaneGeometry(neon.width * 1.42, neon.height * 1.42), logoMat);
   logo.position.set(F.LOGO.x, F.LOGO.y, plateZ + 0.037);
   add(logo, 4, [0, 0.3, 3.2]);
 
@@ -545,6 +536,7 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
       obj.position.z += lift * coreK;
     }
     traceMat.emissiveIntensity = 0.2 + coreK * 2.2;
+    chipLogoMat.color.setScalar(0.55 + coreK * 0.75);
     accentMat.emissiveIntensity = 0.35 + coreK * 0.5;
     rim.intensity = 40 + coreK * 60;
     if (rim2) rim2.intensity = 55 + coreK * 60;
@@ -683,7 +675,6 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
       materials.forEach((m) => m.dispose());
       glowTex.dispose();
       bumpTex.dispose();
-      ribTex.dispose();
       neon.texture.dispose();
       envScene.traverse((o) => {
         if (o instanceof THREE.Mesh) {
