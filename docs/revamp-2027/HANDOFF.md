@@ -1,10 +1,10 @@
 # KITAMEN 2027 redesign — handoff for the next session
 
-Written 2026-11-29, updated end of session 2 (same day). Read this first, then `DIRECTION.md` (approved concept) and `tasks/todo.md` (the "2027 redesign" section).
+Written 2026-11-29, updated end of session 3 (same day). Read this first, then `DIRECTION.md` (approved concept) and `tasks/todo.md` (the "2027 redesign" section).
 
 ## Where things stand
 
-- **Branch:** `redesign-2027`. LOCAL ONLY, never pushed, so production (home.kitamen.my = `main`) is untouched. It sits 7 commits ahead of `main`; the base is the also-unpushed `homepage-redesign` work.
+- **Branch:** `redesign-2027`. LOCAL ONLY, never pushed, so production (home.kitamen.my = `main`) is untouched. It sits well ahead of `main` (`git rev-list --count main..HEAD`); the base is the also-unpushed `homepage-redesign` work.
 - **Run:**
   - `npm run dev -- -p 3000`, then open http://localhost:3000
   - `?lite=1` forces lite mode, `?lite=0` forces FX
@@ -25,6 +25,7 @@ Written 2026-11-29, updated end of session 2 (same day). Read this first, then `
      - anatomy of an event: `components/anatomy/*`, an isometric SVG
      - broadcast-style proof: `components/proof/BroadcastProof.tsx` (ticker and score bugs)
 - **Homepage order now:** hero → client ticker → ops log → controller → anatomy → score bugs → selected work → Knowledge Hub → enquiry CTA.
+- **Grounds (round 2):** hero dark · ticker + ops log **light** · controller + anatomy dark · score bugs + selected work **light** · Knowledge Hub + enquiry dark.
 
 ## Owner feedback backlog: items 1–5 BUILT (2026-11-29, second session), awaiting owner review
 
@@ -49,7 +50,37 @@ All local commits on `redesign-2027`. Each was verified headless (desktop 1440×
 
 **Dev server note:** this session restarted the dev server (stale `globals.css` again, see Gotchas). It runs from the Claude session. If it's gone, use `npm run dev -- -p 3000`.
 
-## Owner feedback round 2 (2026-11-29, after reviewing 1–5): START HERE
+## Round 2 BUILT (2026-11-29, session 3), awaiting owner review: START HERE
+
+Five local commits on `redesign-2027`, one per item, in the order the owner asked for. Each was checked headless (desktop 1440×900, mobile 390×844, FX and lite) with no console errors. `tsc`, `eslint` and `next build` pass.
+
+| # | Commit | What changed | What to look at on localhost |
+|---|---|---|---|
+| 5 Shape + tokens | `9a7c950` | One shape: two opposite corners rounded (top-left + bottom-right). Buttons, chips, FX toggle, callout, segmented control, panels, cards and photos across the whole site use it. Type and colour tokens named. | Any button or card. Inner pages too (`/services`, `/contact`, `/wiki`). |
+| 3 Light sections | `b734836` | Fog ground on ticker + ops log and on score bugs + selected work. The ops terminal and the match cards stay dark. | Scroll the page top to bottom for the rhythm. |
+| 4 Logo ticker | `841474e` | Real marks for PTPTN, Media Prima, unifi, Toyota; the other seven clients as text. Scrolls in FX, wraps in lite. | Under the hero. Hover pauses it. |
+| 1 Hero backdrop | `37996e9` | Faint event photos behind the logo: they pixelate in and out (4 photos, about 9 s each) under slow clouds. Lite: one still. | First screen; wait about 10 s for a handover. |
+| 2 Stingers | `3721691` | Each section arrives behind a slanted magenta/black sweep and eases in. A NEXT bar fills as you approach, flips to ON AIR on the cut. FX only. | Scroll slowly past the ticker. Scroll back up and down to replay one. |
+
+**How the pieces work (for whoever edits next):**
+- **Shape:** `--shape-a` / `--shape-b` in `globals.css` `:root`. Swap the `1` and `0` to round the other pair; nothing else changes. Sizes `shape-sm` (8 px), `shape` (14), `shape-lg` (24). Classes: `.btn` (`.btn-primary`, `.btn-sm`), `.chip` (`.chip-plate` on photos), `.seg`, `.hud-panel`. Status dots stay round. `/home2` is untouched.
+- **Type:** `text-h6sm` is now `text-label` (14 px); also `text-label-sm` (12), `text-label-xs` (11), `text-data` (mono 13), `text-data-sm` (12). No `text-[11px]`-style sizes are left outside `/home2`.
+- **Grounds:** a section sets `data-ground="light"`; a dark panel inside a light section sets `data-ground="dark"`. Use `text-ink`, `text-ink-soft`, `text-ink-mute`, `text-ink-faint`, `border-line`, `bg-panel`, `text-accent-ink` inside either. Accent text on fog is `#c2005e` (4.95:1). `#d60068` is only 4.2:1 on fog, so it stays for filled buttons.
+- **Section kicker:** `<Eyebrow n="01">What we do</Eyebrow>`.
+- **Ticker roster:** `src/lib/clients.ts` (the rule is at the top of the file). Logo files are in `public/clients/`.
+- **Hero backdrop:** `components/hero/HeroBackdrop.tsx` (mode switch + lite still), `hero-backdrop.ts` (WebGL2 shader, no three.js), `hero-photos.ts` (photo list). Strength is `PHOTO_ALPHA` in `hero-backdrop.ts`. To change photos: edit `scripts/make-hero-bg.mjs`, run it, update `hero-photos.ts`.
+- **Stingers:** a section opts in with `data-stinger="NN Label"` plus `<StingerBand />`; `<Stingers />` (mounted in `app/(site)/page.tsx`) runs them. Timings are constants at the top of `components/stinger/Stingers.tsx`; the look is the `.stinger*` block in `globals.css`.
+
+**Owner questions from this session:**
+1. **Corner pair.** Built as top-left + bottom-right. Say "flip it" for top-right + bottom-left (a one-line change).
+2. **TGV Cinemas is no longer in the ticker.** It is not on the "Delivered clients" line of `service-facts.md` (the gallery has the event photos; the agreement in Drive is a draft). Confirm it was delivered and it goes back, with the fact sheet updated.
+3. **Logo permission.** The fact sheet says "logo wall, with permission". Showing the four marks is the owner's call; any that should go back to text is one line in `clients.ts`.
+4. **More logos.** MDEC, Ministry of Higher Education, University of Cyberjaya, Rhinoshield, ADFIM, Datum Jelatek and Red Bull are text until real files arrive (SVG preferred). BSN, Western Digital and JUPEM still need the owner's OK to be named at all.
+5. **Ticker logos are in full colour**, like the TachysX bar. Greyscale-until-hover is a small change if the colours fight the magenta.
+
+**Known, left for step 5 (QA):** small `text-zinc-500` labels on the dark ground are 4.1:1 (AA needs 4.5:1). The light ground was built to pass; the dark ground was left as it was.
+
+## Owner feedback round 2 (2026-11-29, after reviewing 1–5): the brief the section above was built from
 
 Owner verdict on 1–5: "looks cool". **Mission for the next session: make the UI/UX ready for 2027.** Do these five, then step 4 (inner pages) and step 5 (QA). Owner's words are quoted; the notes under each are suggestions, not decisions.
 
@@ -77,7 +108,7 @@ Owner verdict on 1–5: "looks cool". **Mission for the next session: make the U
 
 ## Next
 
-1. Round 2 feedback above (1–5).
+1. Owner reviews round 2 (the "Round 2 BUILT" table above) and answers the five questions.
 2. **Step 4: inner pages.** The plan is in `tasks/todo.md` ("Step 4 plan"); check in with the owner before building.
 3. **Step 5: QA**, then merge and deploy.
 
@@ -89,6 +120,8 @@ Owner verdict on 1–5: "looks cool". **Mission for the next session: make the U
 - **React 19 lint** forbids synchronous `setState` in effects. Use `useSyncExternalStore` (see `ExperienceProvider`).
 - **`THREE.Clock` is deprecated** in 0.187; use `THREE.Timer`.
 - **Headless WebGL screenshots** need `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`. WebGL screenshots take about 1 s, so capture boot frames without the GPU flags. Playwright lives at `/Users/hazman/grim/grim-fc/node_modules/playwright` (nothing is installed in this repo).
+- **Screenshots while scrolling:** `html { scroll-behavior: smooth }` means `window.scrollTo` animates, so a headless shot taken right after lands mid-scroll. Inject `html{scroll-behavior:auto!important}` first. To capture a CSS animation mid-flight, pause it with a negative `animation-delay` instead of racing it (a WebGL screenshot takes about 1 s).
+- **A dev server may already be running** on 3000 from an earlier session; `npm run dev` then fails with EADDRINUSE while curl still returns 200. Check `lsof -nP -iTCP:3000 -sTCP:LISTEN` before starting one.
 - **No Claude-in-Chrome** (owner rule). Don't burst-hit `kitamen.my`: WordPress goes through the worker only (see `tasks/lessons.md`).
 
 ## Still open outside the redesign
