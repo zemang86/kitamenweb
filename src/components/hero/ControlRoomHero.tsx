@@ -3,12 +3,15 @@ import { site } from "@/lib/site";
 import { LOGO_PARTS, LOGO_VIEWBOX } from "@/components/brand/logo-paths";
 import { HeroParticles } from "@/components/hero/HeroParticles";
 import { HudClock } from "@/components/hero/HudClock";
+import { HeroBackdrop } from "@/components/hero/HeroBackdrop";
 
 // Control-room hero (DIRECTION.md §3, row 1).
 // Server-rendered: H1, proof line, CTAs, HUD text and a static SVG logo poster = the LITE hero
 // (and what crawlers read). FULL mode adds <HeroParticles/>: the same logo as a magenta/white
 // particle field that assembles, reacts to the pointer and deconstructs on scroll; the poster
 // fades out once the canvas is live (.hero-particles.is-live + .hero-poster).
+// Behind everything, <HeroBackdrop/>: faint event photos (pixelating under clouds in FULL, one
+// dithered still in LITE), painted after load so it never competes with the H1.
 //
 // Hierarchy (owner 2026-11-29: "unfinished, too busy"): logo → H1 → CTAs → HUD.
 // One viewfinder frame holds everything; HUD text is quiet and sits on the frame's rails.
@@ -24,6 +27,7 @@ const corner = "absolute h-4 w-4 border-zinc-600";
 export function ControlRoomHero({ rentalsHref }: { rentalsHref: string }) {
   return (
     <section className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#0a0a0b]">
+      <HeroBackdrop />
       <div aria-hidden="true" className="hud-grid hero-grid-fade pointer-events-none absolute inset-0" />
       <div aria-hidden="true" className="hero-grain pointer-events-none absolute inset-0" />
 
