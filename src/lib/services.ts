@@ -13,6 +13,7 @@ const KB = "https://kitamen.my";
 export type ServiceFAQ = { q: string; a: string };
 export type ServiceStep = { title: string; body: string };
 export type ServiceProof = { value: string; label: string; context: string };
+export type ServiceImage = { src: string; alt: string; width: number; height: number; caption?: string };
 
 export type ServiceDef = {
   slug: string;

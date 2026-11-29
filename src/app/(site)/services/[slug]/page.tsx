@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -5,6 +6,7 @@ import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { getWork } from "@/lib/works";
 import { services, getService } from "@/lib/services";
+import { serviceImages } from "@/lib/service-images";
 import { ServiceCTA } from "@/components/ServiceCTA";
 
 export function generateStaticParams() {
@@ -21,7 +23,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const s = getService(slug);
   if (!s) return { title: "Services" };
-  return pageMeta({ title: s.metaTitle, description: s.metaDescription, path: `/services/${s.slug}` });
+  return pageMeta({
+    title: s.metaTitle,
+    description: s.metaDescription,
+    path: `/services/${s.slug}`,
+    image: serviceImages[s.slug]?.hero.src,
+    imageAlt: serviceImages[s.slug]?.hero.alt,
+  });
 }
 
 export default async function ServicePage({
@@ -34,6 +42,7 @@ export default async function ServicePage({
   if (!s) notFound();
 
   const url = `${site.url}/services/${s.slug}`;
+  const images = serviceImages[s.slug];
   const cases = s.caseStudies.map((c) => ({ ...c, work: getWork(c.slug) })).filter((c) => c.work);
 
   const jsonLd = {
@@ -50,6 +59,9 @@ export default async function ServicePage({
         areaServed: { "@type": "Country", name: "Malaysia" },
         audience: { "@type": "Audience", audienceType: s.audiences.join(", ") },
         ...(s.brand ? { brand: { "@type": "Brand", name: s.brand } } : {}),
+        ...(images
+          ? { image: [images.hero, ...images.gallery].map((i) => `${site.url}${i.src}`) }
+          : {}),
       },
       {
         "@type": "FAQPage",
@@ -93,6 +105,23 @@ export default async function ServicePage({
         </div>
       </section>
 
+      {images ? (
+        <figure className="mx-auto max-w-[1100px] px-6 pb-16 md:px-10">
+          <Image
+            src={images.hero.src}
+            alt={images.hero.alt}
+            width={images.hero.width}
+            height={images.hero.height}
+            loading="eager"
+            sizes="(min-width: 1100px) 1100px, 100vw"
+            className="h-auto max-h-[620px] w-full rounded-2xl object-cover"
+          />
+          {images.hero.caption ? (
+            <figcaption className="text-body-sm mt-3 text-zinc-400">{images.hero.caption}</figcaption>
+          ) : null}
+        </figure>
+      ) : null}
+
       {/* Proof strip */}
       {s.proof.length ? (
         <section className="border-y border-zinc-800 px-6 py-12 md:px-10">
@@ -131,6 +160,26 @@ export default async function ServicePage({
             ))}
           </ul>
         </section>
+
+        {images?.gallery.length ? (
+          <section className="grid grid-cols-1 gap-6 border-t border-zinc-800 py-20 md:grid-cols-2">
+            {images.gallery.map((img) => (
+              <figure key={img.src}>
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  width={img.width}
+                  height={img.height}
+                  sizes="(min-width: 768px) 520px, 100vw"
+                  className="aspect-[3/2] h-auto w-full rounded-2xl object-cover"
+                />
+                {img.caption ? (
+                  <figcaption className="text-body-sm mt-3 text-zinc-400">{img.caption}</figcaption>
+                ) : null}
+              </figure>
+            ))}
+          </section>
+        ) : null}
 
         <section className="border-t border-zinc-800 py-20">
           <h2 className="text-h3 text-white">How it works</h2>
