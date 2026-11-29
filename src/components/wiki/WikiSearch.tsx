@@ -65,6 +65,10 @@ export function WikiSearch({ index }: { index: WikiSearchDoc[] }) {
 
   return (
     <div className="relative max-w-[640px]">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="pointer-events-none absolute left-5 top-1/2 size-4 -translate-y-1/2 text-zinc-500">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </svg>
       <input
         ref={inputRef}
         type="search"
@@ -80,11 +84,11 @@ export function WikiSearch({ index }: { index: WikiSearchDoc[] }) {
         placeholder="Search the wiki — games, teams, players, terms…"
         aria-label="Search the wiki"
         autoComplete="off"
-        className="text-body-sm w-full shape border border-zinc-800 bg-zinc-950/60 px-6 py-4 text-white placeholder:text-zinc-600 focus:border-accent focus:outline-none"
+        className="text-body-sm shape w-full border border-zinc-700 bg-black/40 py-4 pl-12 pr-5 text-white placeholder:text-zinc-500 focus:border-accent focus:outline-none"
       />
 
       {showPanel ? (
-        <div className="absolute z-20 mt-2 w-full overflow-hidden shape border border-zinc-800 bg-zinc-950/95 backdrop-blur">
+        <div className="hud-panel absolute z-20 mt-2 w-full border border-zinc-800 bg-zinc-950/95 backdrop-blur">
           {results.length ? (
             <ul>
               {results.map((doc, i) => (
@@ -92,8 +96,8 @@ export function WikiSearch({ index }: { index: WikiSearchDoc[] }) {
                   <Link
                     href={doc.href}
                     onMouseEnter={() => setActive(i)}
-                    className={`flex items-center justify-between gap-4 px-5 py-3 transition-colors ${
-                      i === active ? "bg-zinc-900" : ""
+                    className={`flex items-center justify-between gap-4 px-5 py-3 transition-[background-color,box-shadow] ${
+                      i === active ? "bg-zinc-900 shadow-[inset_3px_0_0_var(--color-accent)]" : ""
                     }`}
                   >
                     <span className="min-w-0">

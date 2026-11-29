@@ -2,7 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
-import { CTASection } from "@/components/CTASection";
+import { PageHeader } from "@/components/PageHeader";
+import { EnquiryCTA } from "@/components/EnquiryCTA";
 import { Infobox } from "@/components/wiki/Infobox";
 import {
   getWikiType,
@@ -71,29 +72,29 @@ export default async function WikiEntity({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <article className="px-6 pb-24 pt-40 md:px-10 md:pt-48">
-        <div className="mx-auto max-w-[1100px]">
-          <nav className="text-label flex flex-wrap gap-2 text-zinc-500">
-            <Link href="/wiki" className="transition-colors hover:text-accent">
-              Wiki
-            </Link>
-            <span aria-hidden>/</span>
-            <Link
-              href={`/wiki/${config.key}`}
-              className="transition-colors hover:text-accent"
-            >
-              {config.plural}
-            </Link>
-          </nav>
+      <article>
+        <PageHeader
+          path={
+            <>
+              <Link href="/wiki" className="hover:text-accent">
+                Wiki
+              </Link>{" "}
+              <span aria-hidden="true">/</span>{" "}
+              <Link href={`/wiki/${config.key}`} className="hover:text-accent">
+                {config.plural}
+              </Link>
+            </>
+          }
+          title={meta.title}
+          lede={meta.summary}
+          // phones: the rail needs the room for the path; the infobox names the type anyway
+          meta={<span className="max-sm:hidden">{config.label}</span>}
+        />
 
-          <h1 className="text-h1 mt-6 text-white">{meta.title}</h1>
-          <p className="text-body-lg mt-6 max-w-[680px] text-zinc-300">
-            {meta.summary}
-          </p>
-
-          <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-[1fr_320px]">
+        <div className="px-6 pb-16 pt-4 md:px-10 md:pb-24">
+          <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
             {/* Body */}
-            <div className="rich-text max-w-[720px] lg:order-1">
+            <div className="rich-text max-w-[760px] lg:order-1 lg:col-span-8">
               <Body />
 
               {meta.related?.length ? (
@@ -143,8 +144,8 @@ export default async function WikiEntity({
             </div>
 
             {/* Infobox — appears first on mobile, right rail on desktop */}
-            <div className="lg:order-2">
-              <div className="lg:sticky lg:top-32">
+            <div className="order-first lg:order-2 lg:col-span-4">
+              <div className="lg:sticky lg:top-28">
                 <Infobox meta={meta} type={config} />
               </div>
             </div>
@@ -152,7 +153,11 @@ export default async function WikiEntity({
         </div>
       </article>
 
-      <CTASection />
+      <EnquiryCTA
+        service="wiki"
+        page={`/wiki/${config.key}/${slug}`}
+        whatsappText="Hi KITAMEN! We're planning an event. Type: ___ Date: ___ Location: ___ Budget range: ___"
+      />
     </>
   );
 }

@@ -2,8 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
-import { CTASection } from "@/components/CTASection";
-import { FadeIn } from "@/components/home2/FadeIn";
+import { PageHeader } from "@/components/PageHeader";
+import { EnquiryCTA } from "@/components/EnquiryCTA";
 import { EntityCard } from "@/components/wiki/EntityCard";
 import { site } from "@/lib/site";
 import {
@@ -68,41 +68,42 @@ export default async function WikiTypeIndex({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <article className="px-6 pb-24 pt-40 md:px-10 md:pt-48">
-        <div className="mx-auto max-w-[1100px]">
-          <FadeIn>
-            <Link
-              href="/wiki"
-              className="text-label text-zinc-500 transition-colors hover:text-accent"
-            >
-              ← Wiki
-            </Link>
-            <h1 className="text-h1 mt-8 text-white">{config.plural}</h1>
-            <p className="text-body-lg mt-6 max-w-[640px] text-zinc-400">
-              {config.blurb}
-            </p>
-          </FadeIn>
+      <article>
+        <PageHeader
+          path={
+            <>
+              <Link href="/wiki" className="hover:text-accent">
+                Wiki
+              </Link>{" "}
+              <span aria-hidden="true">/</span> {config.plural}
+            </>
+          }
+          title={config.plural}
+          lede={config.blurb}
+          meta={`${entities.length} entries`}
+        />
 
-          {entities.length ? (
-            <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2">
-              {entities.map(({ slug, meta }) => (
-                <EntityCard
-                  key={slug}
-                  type={config.key}
-                  slug={slug}
-                  meta={meta}
-                />
-              ))}
-            </div>
-          ) : (
-            <p className="text-body mt-14 text-zinc-500">
-              No entries yet — check back soon.
-            </p>
-          )}
-        </div>
+        {/* dark cards on the light band, as the Works page does */}
+        <section aria-label={`All ${config.plural}`} data-ground="light" className="px-6 py-10 md:px-10 md:py-16">
+          <div className="mx-auto max-w-[1600px]">
+            {entities.length ? (
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-3">
+                {entities.map(({ slug, meta }) => (
+                  <EntityCard key={slug} type={config.key} slug={slug} meta={meta} />
+                ))}
+              </div>
+            ) : (
+              <p className="text-body text-ink-mute">No entries yet — check back soon.</p>
+            )}
+          </div>
+        </section>
       </article>
 
-      <CTASection />
+      <EnquiryCTA
+        service="wiki"
+        page={`/wiki/${config.key}`}
+        whatsappText="Hi KITAMEN! We're planning an event. Type: ___ Date: ___ Location: ___ Budget range: ___"
+      />
     </>
   );
 }

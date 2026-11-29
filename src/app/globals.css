@@ -497,6 +497,12 @@ body {
   text-transform: uppercase;
   letter-spacing: -0.01em;
 }
+/* A display label in a small box (the wiki's two-up tiles on phones): the face at normal width below
+   640px, or a word like "Organisations" does not fit. `.display` is unlayered, so a Tailwind
+   utility cannot override it; this rule can. */
+@media (max-width: 39.99rem) {
+  .display.display-fit { font-stretch: 100%; }
+}
 
 /* Faint HUD grid on the hero ground */
 .hud-grid {
