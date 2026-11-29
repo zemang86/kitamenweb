@@ -55,6 +55,7 @@ export type ControllerV2Handle = {
   dispose: () => void;
 };
 
+/** `lift`: extra travel along z during the last phase (negative = towards the back). */
 type Part = { obj: THREE.Object3D; offset: THREE.Vector3; phase: number; lift: number };
 type LineKind = "body" | "control" | "core";
 
@@ -332,18 +333,22 @@ export function createControllerV2(canvas: HTMLCanvasElement, opts: ControllerV2
     add(mesh(P.bumper(detail), keyMat, "control", [sx * F.SHOULDER.x, 1.14, 0.17], P.bumper(0.6)), 1, [sx * 0.25, 0.8, 0.6]);
   }
 
+  // Extra travel along z while the shells part (phase 4), so parts that left earlier end clear of them.
+  const CONTROLS_LIFT = 2.9; // sticks, d-pad, buttons: above the lifted top shell and its logo plate
+  const BACK_LIFT = 2.6; // back grip panels: beyond the dropped bottom shell
+
   // --- 2 · grip panels: the rubber set into the front and the back of each handle (activations) ---
   for (const sx of [-1, 1] as const)
     for (const side of [1, -1] as const) {
       const sheet = F.gripPanel(sx, side, cell);
       const panel = dress(new THREE.Mesh(sheet.geometry, padMat), "control", sheet);
       shellMeshes.push(panel);
-      add(panel, 2, [sx * 1.0, -0.75, side > 0 ? 0.95 : -0.7]);
+      // When the shells part, the panels travel with their own side: the front pair ends just behind
+      // the buttons (clear of the lifted top shell), the back pair ends beyond the dropped bottom shell.
+      add(panel, 2, [sx * 1.0, -0.75, side > 0 ? 0.95 : -0.7], side > 0 ? CONTROLS_LIFT : -BACK_LIFT);
     }
 
   // --- 3 · sticks, d-pad, face buttons, menu pills (tournament ops) ---
-  // They end above the lifted top shell and its logo plate, clear of both.
-  const CONTROLS_LIFT = 2.9;
   for (const sx of [-1, 1]) {
     const x = sx * F.STICK.x;
     const stick = new THREE.Group();

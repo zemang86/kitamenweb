@@ -50,7 +50,7 @@ export function ControllerLab({ initial }: { initial: LabState }) {
     import("@/components/controller/v2/controller-scene-v2")
       .then(({ createControllerV2 }) => {
         if (disposed) return;
-        const scene = createControllerV2(canvas, { second: "#c6ff00", zoom: 1.35 * initial.zoom, zoomOpen: initial.zoom, finish: initial.finish, freeOrbit: true });
+        const scene = createControllerV2(canvas, { second: "#c6ff00", zoom: 1.35 * initial.zoom, zoomOpen: 0.86 * initial.zoom, finish: initial.finish, freeOrbit: true });
         api.current = scene;
         scene.setProgress(initial.progress);
         scene.setWipe(initial.wipe, initial.mode);
