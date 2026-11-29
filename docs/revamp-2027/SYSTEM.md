@@ -153,7 +153,7 @@ These came from direct corrections. Treat them as requirements for every inner p
 
 ## 8. Inner pages: how to approach them (step 4)
 
-**Progress (2026-11-30):** step 0 partly done (Stingers in the layout, `PageHeader`, `EnquiryCTA` chapter label); steps 1–4 done (`/projects`, `/projects/[slug]`, `/services` + the four service pages, `/about`). Next: `/contact`, then `/wiki`.
+**Progress (2026-11-30):** step 0 partly done (Stingers in the layout, `PageHeader`, `EnquiryCTA` chapter label); steps 1–5 done (`/projects`, `/projects/[slug]`, `/services` + the four service pages, `/about`, `/contact`). Next: `/wiki`. `HeadingTitle` is deleted.
 
 **State before the inner-page work.** The inner pages already use the shape token, the renamed type classes, the new nav and footer, and the AA grey, because those were swept site-wide. Their *layouts* are still the pre-2027 ones: `HeadingTitle` (big Framer-style heading), `FadeIn` (Framer motion), `CTASection`, `ProjectCard`, rounded image blocks, everything on the dark ground.
 
@@ -164,7 +164,7 @@ These came from direct corrections. Treat them as requirements for every inner p
 | `/projects` | `…/projects/page.tsx` | 43 | **done 2026-11-30**: `PageHeader` + `WorksGrid` (`components/works/`) + `EnquiryCTA` |
 | `/projects/[slug]` (6 pages) | `…/projects/[slug]/page.tsx` | 184 | **done 2026-11-30**: match sheet + story, developing gallery, `VideoPoster`, `EnquiryCTA` |
 | `/about` | `…/about/page.tsx` | 109 | **done 2026-11-30**: roster + timeline from the fact sheet |
-| `/contact` | `…/contact/page.tsx` | 163 | `HeadingTitle`, `FadeIn`, `CopyEmail` |
+| `/contact` | `…/contact/page.tsx` | 163 | **done 2026-11-30**: contact desk panel, `CopyEmail` restyled |
 | `/wiki`, `/wiki/[type]`, `/wiki/[type]/[slug]` | `…/wiki/**` | 102 / 108 / 158 | `FadeIn`, `CTASection`, `EntityCard`, `Infobox`, `WikiSearch` |
 
 **Principles.**
