@@ -86,7 +86,7 @@ export function EnquiryCTA({
       {/* Sticky mobile bar — service pages only */}
       {sticky ? (
         <div
-          className={`fixed inset-x-0 bottom-0 z-40 border-t border-zinc-800 bg-black/95 p-3 backdrop-blur transition-transform md:hidden ${
+          className={`fixed inset-x-0 bottom-0 z-40 border-t border-zinc-800 bg-[#0a0a0b]/95 p-3 backdrop-blur transition-transform md:hidden ${
             footerVisible ? "translate-y-full" : ""
           }`}
         >

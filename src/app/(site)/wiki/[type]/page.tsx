@@ -95,7 +95,7 @@ export default async function WikiTypeIndex({
               ))}
             </div>
           ) : (
-            <p className="text-body mt-14 text-zinc-600">
+            <p className="text-body mt-14 text-zinc-500">
               No entries yet — check back soon.
             </p>
           )}

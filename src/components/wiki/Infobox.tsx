@@ -43,7 +43,7 @@ export function Infobox({
       ) : null}
 
       {meta.updated ? (
-        <p className="text-label mt-5 text-zinc-600">Updated {meta.updated}</p>
+        <p className="text-label mt-5 text-zinc-500">Updated {meta.updated}</p>
       ) : null}
     </aside>
   );

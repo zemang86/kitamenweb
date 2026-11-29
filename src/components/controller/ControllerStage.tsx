@@ -19,7 +19,8 @@ export function ControllerStage() {
     let disposed = false;
     let cleanup = () => {};
 
-    Promise.all([import("./controller-scene"), import("./controller-mist")]).then(([{ createControllerScene, PHASES }, { createControllerMist }]) => {
+    const start = () =>
+      Promise.all([import("./controller-scene"), import("./controller-mist")]).then(([{ createControllerScene, PHASES }, { createControllerMist }]) => {
       const canvas = canvasRef.current;
       const section = canvas?.closest<HTMLElement>(".deconstruct");
       if (disposed || !canvas || !section) return;
@@ -70,8 +71,29 @@ export function ControllerStage() {
       };
     });
 
+    // Build the scene only when the section is getting close (about two screens away), not at page
+    // load: three.js, the environment map and the geometry cost real main-thread time, and at load
+    // that time belongs to the hero (audit 2026-11-29: this was most of the FX blocking time).
+    const sectionEl = canvasRef.current.closest<HTMLElement>(".deconstruct");
+    let raf = 0;
+    const near = () => {
+      raf = 0;
+      if (disposed || !sectionEl) return;
+      const r = sectionEl.getBoundingClientRect();
+      if (r.top > window.innerHeight * 2.2 || r.bottom < -window.innerHeight) return;
+      window.removeEventListener("scroll", request);
+      start();
+    };
+    const request = () => {
+      if (!raf) raf = requestAnimationFrame(near);
+    };
+    window.addEventListener("scroll", request, { passive: true });
+    request();
+
     return () => {
       disposed = true;
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", request);
       cleanup();
     };
   }, [mode]);

@@ -87,7 +87,7 @@ export default async function WikiHome() {
                   ))}
                 </div>
               ) : (
-                <p className="text-body-sm mt-8 text-zinc-600">
+                <p className="text-body-sm mt-8 text-zinc-500">
                   No entries yet.
                 </p>
               )}

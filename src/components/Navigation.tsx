@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
 import { LiteToggle } from "@/components/experience/LiteToggle";
+import { LOGO_PARTS, LOGO_VIEWBOX } from "@/components/brand/logo-paths";
 
 // Desktop (≥1120px, the `nav:` breakpoint):
 //   top of the homepage  → no wordmark (the hero's logo is the brand mark), all links showing.
@@ -65,18 +65,16 @@ export function Navigation() {
       <nav className="mx-auto flex max-w-[1600px] items-center justify-between px-6 py-5 md:px-10">
         <Link
           href="/"
-          className={`flex items-center transition-opacity duration-500 ${heroTop ? "opacity-0" : "opacity-100"}`}
+          className={`flex items-center py-2 transition-opacity duration-500 ${heroTop ? "opacity-0" : "opacity-100"}`}
           aria-label={site.name}
           onClick={() => setOpen(false)}
         >
-          <Image
-            src="/logo/logo-dark.png"
-            alt={site.name}
-            width={5443}
-            height={775}
-            priority
-            className="h-6 w-auto md:h-7"
-          />
+          {/* the official vector wordmark, inline: no image request (it was a 5443px PNG) */}
+          <svg viewBox={LOGO_VIEWBOX} aria-hidden="true" className="h-6 w-auto md:h-7">
+            {LOGO_PARTS.map((p) => (
+              <path key={p.id} d={p.d} fill={p.accent ? "#FF007F" : "#fff"} />
+            ))}
+          </svg>
         </Link>
 
         {/* Desktop */}
@@ -161,7 +159,7 @@ export function Navigation() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="border-t border-zinc-800 bg-black px-6 py-6 nav:hidden">
+        <div className="border-t border-zinc-800 bg-[#0a0a0b] px-6 py-6 nav:hidden">
           <div className="flex flex-col gap-5">
             {site.nav.map((item) =>
               item.external ? (

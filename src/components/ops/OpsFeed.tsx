@@ -251,12 +251,12 @@ export function OpsFeed() {
           )}
         </div>
 
-        <p className="text-label-xs border-b border-zinc-900 px-5 pb-1.5 pt-3 text-zinc-600">Pinned</p>
+        <p className="text-label-xs border-b border-zinc-900 px-5 pb-1.5 pt-3 text-zinc-500">Pinned</p>
         <ol className="text-data divide-y divide-zinc-900">
           {pinned.map((line) => row({ key: 0, line, settled: true }, true))}
         </ol>
 
-        <p className="text-label-xs flex justify-between gap-4 border-y border-zinc-900 px-5 pb-1.5 pt-3 text-zinc-600">
+        <p className="text-label-xs flex justify-between gap-4 border-y border-zinc-900 px-5 pb-1.5 pt-3 text-zinc-500">
           <span>Replay · past events, from our reports</span>
           <span className="hidden sm:inline">not live client data</span>
         </p>

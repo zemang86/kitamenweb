@@ -37,9 +37,10 @@ function Mark({ client, ground }: { client: Client; ground: "light" | "dark" }) 
     <Image
       src={asset.src}
       alt={client.name}
-      // ask the optimizer for 2x the painted size, not the file's intrinsic size
-      width={Math.round((h * 2 * asset.width) / asset.height)}
-      height={h * 2}
+      // the PAINTED size, not the file's intrinsic size: next/image builds the 1x/2x srcset from this
+      // (passing 2x here made phones fetch 4x: a 640px file for a 120px mark)
+      width={Math.round((h * asset.width) / asset.height)}
+      height={h}
       unoptimized={asset.src.endsWith(".svg")}
       style={{ "--mark-h": `${h}px` } as React.CSSProperties}
       className="ticker-mark w-auto max-w-none object-contain"
@@ -94,20 +95,18 @@ export function ScoreBugs() {
     >
       <dl className="mx-auto grid max-w-[1600px] grid-cols-2 gap-4 md:grid-cols-4">
         {stats.map((s) => (
+          // dt/dd sit directly in the group div (valid <dl>); the magenta bar is an inset shadow
           <div
             key={s.label}
-            className="hud-panel flex border border-line bg-panel"
+            className="hud-panel flex flex-col border border-line bg-panel py-4 pl-[22px] pr-4 shadow-[inset_6px_0_0_var(--color-accent)]"
           >
-            <span aria-hidden="true" className="w-1.5 shrink-0 bg-accent" />
-            <div className="flex flex-1 flex-col px-4 py-4">
-              <dt className="text-label order-1 text-ink-mute">{s.label}</dt>
-              <dd className="display order-2 mt-2 text-[clamp(26px,3vw,44px)] leading-none text-ink">
-                {s.value}
-              </dd>
-              <dd className="text-body-sm order-3 mt-2 text-ink-faint">
-                {s.context}
-              </dd>
-            </div>
+            <dt className="text-label text-ink-mute">{s.label}</dt>
+            <dd className="display mt-2 text-[clamp(26px,3vw,44px)] leading-none text-ink">
+              {s.value}
+            </dd>
+            <dd className="text-body-sm mt-2 text-ink-faint">
+              {s.context}
+            </dd>
           </div>
         ))}
       </dl>

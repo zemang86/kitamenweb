@@ -12,6 +12,9 @@
      gradients, glows, the controller. Keep it under about 10% of any screen. On the fog ground it
      can only be a fill behind black text; for text there use text-volt-ink (4.7:1). */
   --color-volt: #c6ff00;
+  /* Tailwind's zinc-500 (#71717a) is 4.1:1 on our ground: below AA for small text, and it is the
+     site's standard "quiet label" grey. This one is 5.4:1 on #0a0a0b (audit, 2026-11-29). */
+  --color-zinc-500: #85858f;
   /* Desktop nav from 1120px: below that the logo + six links + FX + CTA don't fit on one line */
   --breakpoint-nav: 70rem;
 }
@@ -54,7 +57,7 @@
   --ink: #ffffff;
   --ink-soft: #d4d4d8;
   --ink-mute: #a1a1aa;
-  --ink-faint: #71717a;
+  --ink-faint: #85858f;
   --line: #27272a;
   --line-strong: #3f3f46;
   --panel: #09090b;
@@ -598,7 +601,7 @@ html[data-boot] .boot-overlay { display: block; }
   html[data-mode="full"] .deconstruct { height: 420vh; }
   html[data-mode="full"] .deconstruct-stage { position: sticky; top: 0; min-height: 100vh; padding-top: 5rem; padding-bottom: 2rem; }
 }
-html[data-mode="full"] .deconstruct[data-active] .deconstruct-list li { opacity: 0.35; }
+html[data-mode="full"] .deconstruct[data-active] .deconstruct-list li { opacity: 0.5; }
 html[data-mode="full"] .deconstruct[data-active="0"] .deconstruct-list li { opacity: 1; }
 html[data-mode="full"] .deconstruct[data-active="1"] li[data-step="1"],
 html[data-mode="full"] .deconstruct[data-active="2"] li[data-step="2"],
@@ -889,7 +892,7 @@ html[data-mode="full"] [data-phase="torn"] .anatomy-signal { opacity: 0.25; }
 html[data-mode="full"] [data-enter="parallax"] [data-depth] {
   --travel: 56px;
   transform: translate3d(0, calc((1 - var(--enter, 1)) * var(--travel)), 0);
-  opacity: calc(0.15 + var(--enter, 1) * 1.4);
+  opacity: calc(var(--enter, 1) * 1.6);
   will-change: transform;
 }
 html[data-mode="full"] [data-enter="parallax"] [data-depth="2"] { --travel: 150px; }

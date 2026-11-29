@@ -18,7 +18,7 @@ const corner = "absolute h-4 w-4 border-zinc-700";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-zinc-800 bg-black">
+    <footer className="relative overflow-hidden border-t border-zinc-800 bg-[#0a0a0b]">
       <div aria-hidden="true" className="hud-grid pointer-events-none absolute inset-0 opacity-60" />
 
       <div className="relative mx-auto max-w-[1600px] px-6 md:px-10">
