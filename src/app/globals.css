@@ -597,16 +597,70 @@ html[data-mode="full"] .live-dot {
 html[data-boot] .boot-overlay { display: block; }
 
 /* Controller deconstruct (FULL mode = tall sticky stage scrubbed by scroll) */
+.deconstruct-pips { display: none; }
 @media (min-width: 1024px) {
   html[data-mode="full"] .deconstruct { height: 420vh; }
   html[data-mode="full"] .deconstruct-stage { position: sticky; top: 0; min-height: 100vh; padding-top: 5rem; padding-bottom: 2rem; }
+  /* list beside the controller: the service whose parts are moving is lit, the rest dim */
+  html[data-mode="full"] .deconstruct[data-active] .deconstruct-list li { opacity: 0.5; }
+  html[data-mode="full"] .deconstruct[data-active="0"] .deconstruct-list li { opacity: 1; }
+  html[data-mode="full"] .deconstruct[data-active="1"] li[data-step="1"],
+  html[data-mode="full"] .deconstruct[data-active="2"] li[data-step="2"],
+  html[data-mode="full"] .deconstruct[data-active="3"] li[data-step="3"],
+  html[data-mode="full"] .deconstruct[data-active="4"] li[data-step="4"] { opacity: 1; }
 }
-html[data-mode="full"] .deconstruct[data-active] .deconstruct-list li { opacity: 0.5; }
-html[data-mode="full"] .deconstruct[data-active="0"] .deconstruct-list li { opacity: 1; }
-html[data-mode="full"] .deconstruct[data-active="1"] li[data-step="1"],
-html[data-mode="full"] .deconstruct[data-active="2"] li[data-step="2"],
-html[data-mode="full"] .deconstruct[data-active="3"] li[data-step="3"],
-html[data-mode="full"] .deconstruct[data-active="4"] li[data-step="4"] { opacity: 1; }
+/* Phones and tablets, FULL mode: pinned as well. Heading → controller → one card; the intro line
+   and the four services share that card's spot and swap with the deconstruct. */
+@media (max-width: 1023px) {
+  html[data-mode="full"] .deconstruct { height: 380vh; height: 380svh; }
+  html[data-mode="full"] .deconstruct-stage {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch; /* the grid's items-center would shrink every row to its content */
+    gap: 0.5rem;
+    height: 100vh;
+    height: 100svh;
+    padding-top: 5.5rem; /* clear of the nav */
+    padding-bottom: 1.25rem;
+  }
+  html[data-mode="full"] .deconstruct-copy { display: contents; }
+  html[data-mode="full"] .deconstruct-head { order: 1; position: relative; z-index: 10; }
+  html[data-mode="full"] .deconstruct-visual { order: 2; flex: 1 1 0; min-height: 0; }
+  html[data-mode="full"] .deconstruct-body { order: 3; position: relative; z-index: 10; min-height: 10.25rem; }
+  html[data-mode="full"] .deconstruct-rentals { display: none; }
+  html[data-mode="full"] .deconstruct-pips { display: flex; gap: 0.375rem; }
+  html[data-mode="full"] .deconstruct-pips i { height: 3px; flex: 1; background: #27272a; transition: background-color 0.3s; }
+  html[data-mode="full"] .deconstruct[data-active="1"] .deconstruct-pips i:nth-child(-n + 1),
+  html[data-mode="full"] .deconstruct[data-active="2"] .deconstruct-pips i:nth-child(-n + 2),
+  html[data-mode="full"] .deconstruct[data-active="3"] .deconstruct-pips i:nth-child(-n + 3),
+  html[data-mode="full"] .deconstruct[data-active="4"] .deconstruct-pips i:nth-child(-n + 4) { background: var(--color-accent); }
+  html[data-mode="full"] .deconstruct-list { margin: 0; border: 0; }
+  html[data-mode="full"] .deconstruct-intro,
+  html[data-mode="full"] .deconstruct-list li {
+    position: absolute;
+    inset: 0.875rem 0 auto 0;
+    margin: 0;
+    border: 0;
+    opacity: 0;
+    transform: translateY(14px);
+    pointer-events: none;
+    transition:
+      opacity 0.3s,
+      transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  html[data-mode="full"] .deconstruct:not([data-active]) .deconstruct-intro,
+  html[data-mode="full"] .deconstruct[data-active="0"] .deconstruct-intro,
+  html[data-mode="full"] .deconstruct[data-active="1"] li[data-step="1"],
+  html[data-mode="full"] .deconstruct[data-active="2"] li[data-step="2"],
+  html[data-mode="full"] .deconstruct[data-active="3"] li[data-step="3"],
+  html[data-mode="full"] .deconstruct[data-active="4"] li[data-step="4"] {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+}
 
 /* Lower-third client ticker (BroadcastProof.tsx). LITE / no JS: one copy of the roster, wrapping.
    FULL: four copies in one track travelling -50%. The trailing gap sits INSIDE each row so every

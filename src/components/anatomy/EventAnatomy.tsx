@@ -218,7 +218,7 @@ export function EventAnatomy() {
   const [fx, fy] = P([FLOOR.w / 2, FLOOR.d / 2, 0]);
 
   return (
-    <section aria-labelledby="anatomy" data-stinger="02 Anatomy of an event" data-enter="parallax" className="anatomy overflow-clip border-b border-zinc-800 px-6 py-16 md:px-10 md:py-32">
+    <section aria-labelledby="anatomy" data-stinger="02 Anatomy of an event" data-enter="parallax" data-next-at="0.9" className="anatomy overflow-clip border-b border-zinc-800 px-6 py-16 md:px-10 md:py-32">
       <div className="mx-auto grid max-w-[1600px] grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12">
         {/* Below lg this column dissolves (display: contents) so the order can be heading → diagram
             → legend: on a phone the diagram should come before the list that explains it. */}

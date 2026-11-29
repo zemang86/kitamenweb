@@ -100,9 +100,12 @@ export function Stingers() {
         } else if (!st.armed && r.top > h * REARM) {
           arm(s, st);
         }
-        if (!upcoming && st.armed && r.top < h * APPEAR) {
+        // data-next-at: where (in viewport heights) this section's NEXT bar may first appear. The
+        // section after the pinned controller sets 1, so the bar waits until the deconstruct is done.
+        const appear = Number(s.dataset.nextAt) || APPEAR;
+        if (!upcoming && st.armed && r.top < h * appear) {
           upcoming = s;
-          progress = (h * APPEAR - r.top) / (h * (APPEAR - TRIGGER));
+          progress = (h * appear - r.top) / (h * (appear - TRIGGER));
         }
       }
       if (settling) request();

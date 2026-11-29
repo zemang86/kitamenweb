@@ -101,7 +101,7 @@ export function ControllerStage() {
   if (mode !== "full") return null;
   return (
     // The scene listens on this wrapper: hover tilts, drag orbits (data-dragging / data-orbited are set there).
-    <div className="group relative h-[52vh] cursor-grab touch-pan-y select-none data-[dragging]:cursor-grabbing lg:h-[86vh]">
+    <div className="group relative h-full min-h-[200px] cursor-grab touch-pan-y select-none data-[dragging]:cursor-grabbing lg:h-[86vh]">
       {/* mist + steam: bigger than the stage so it has no visible edge (the shader fades it out) */}
       <canvas
         ref={mistRef}

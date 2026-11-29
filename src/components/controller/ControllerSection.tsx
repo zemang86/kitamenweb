@@ -7,6 +7,11 @@ import { Eyebrow } from "@/components/Eyebrow";
 // The list is the content (server-rendered, links to each service page) and is the whole
 // section in LITE mode. FULL mode turns the section into a tall sticky stage where scroll
 // deconstructs the controller; each phase highlights its service (section[data-active]).
+//   ≥1024px: list on the left (inactive rows dim), controller on the right.
+//   <1024px: the stage is pinned too, laid out heading → controller → ONE card. The four services
+//            are stacked in that card's spot and swap as each part group lets go (owner, 2026-11-29:
+//            unpinned, the list had scrolled away before the controller finished coming apart).
+// The layout switch is CSS (globals.css, "Controller deconstruct").
 const steps = [
   {
     part: "Triggers",
@@ -39,15 +44,25 @@ export function ControllerSection() {
       className="deconstruct relative overflow-x-clip border-b border-zinc-800"
     >
       <div className="deconstruct-stage mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-8 px-6 py-16 md:px-10 md:py-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div data-depth="1" className="relative z-10">
-          <Eyebrow n="01">What we do</Eyebrow>
-          <h2
-            id="what-we-do"
-            className="display mt-4 text-[clamp(26px,2.7vw,42px)] leading-[1.02] text-white"
-          >
-            One controller. Four services.
-          </h2>
-          <p className="text-body mt-4 max-w-[520px] text-zinc-300">
+        <div className="deconstruct-copy relative z-10">
+          <div data-depth="1" className="deconstruct-head">
+            <Eyebrow n="01">What we do</Eyebrow>
+            <h2
+              id="what-we-do"
+              className="display mt-4 text-[clamp(26px,2.7vw,42px)] leading-[1.02] text-white"
+            >
+              One controller. Four services.
+            </h2>
+          </div>
+          <div data-depth="1" className="deconstruct-body">
+          {/* phones, pinned: which of the four is showing */}
+          <div aria-hidden="true" className="deconstruct-pips">
+            <i />
+            <i />
+            <i />
+            <i />
+          </div>
+          <p className="deconstruct-intro text-body mt-4 max-w-[520px] text-zinc-300">
             Pull an event apart and it&rsquo;s four jobs. We do all four — on
             their own or together.
           </p>
@@ -83,7 +98,7 @@ export function ControllerSection() {
               );
             })}
           </ol>
-          <p className="text-body-sm mt-6 text-zinc-400">
+          <p className="deconstruct-rentals text-body-sm mt-6 text-zinc-400">
             Just need a PS5, racing sim or VR for a party?{" "}
             <a
               href={servicesHub.rentalsHref}
@@ -93,9 +108,10 @@ export function ControllerSection() {
             </a>
             .
           </p>
+          </div>
         </div>
         {/* empty in LITE (no stage): hidden so it leaves no gap */}
-        <div data-depth="2" className="empty:hidden">
+        <div data-depth="2" className="deconstruct-visual empty:hidden">
           <ControllerStage />
         </div>
       </div>
