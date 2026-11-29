@@ -869,13 +869,54 @@ html[data-mode="full"] .stinger-play > :not(.stinger) {
 .nav-toggle i:nth-child(1) { top: 0; width: 18px; }
 .nav-toggle i:nth-child(2) { top: 5px; width: 12px; background: var(--color-accent); }
 .nav-toggle i:nth-child(3) { top: 10px; width: 6px; }
-.nav-toggle:hover i:nth-child(2),
-.nav-toggle:hover i:nth-child(3) { width: 18px; }
+@media (hover: hover) {
+  .nav-toggle:hover i:nth-child(2),
+  .nav-toggle:hover i:nth-child(3) { width: 18px; }
+}
+/* below the nav breakpoint the same button is a 44px touch target */
+.nav-toggle[data-size="touch"] { width: 2.75rem; height: 2.75rem; }
 .nav-toggle[aria-expanded="true"] i:nth-child(1) { transform: translateY(5px) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] i:nth-child(2) { opacity: 0; }
 .nav-toggle[aria-expanded="true"] i:nth-child(3) { width: 18px; transform: translateY(-5px) rotate(-45deg); }
+/* Full-screen menu below the nav breakpoint: fills the viewport under the bar, rows arrive in turn */
+.nav-sheet {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  height: calc(100dvh - 100%); /* 100% = the bar's height */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-ground);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease-out, visibility 0s 0.25s;
+}
+.nav-sheet[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.25s ease-out;
+}
+/* On phones the labels use the display face at normal width: at its usual 125% the longest
+   label ("Knowledgebase") does not fit a 360px screen at a size worth calling full-screen. */
+.nav-sheet .display { font-stretch: 100%; }
+@media (min-width: 40rem) {
+  .nav-sheet .display { font-stretch: 125%; }
+}
+.nav-sheet-row {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.nav-sheet[data-open="true"] .nav-sheet-row {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.45s ease-out calc(var(--i) * 45ms + 90ms),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 45ms + 90ms);
+}
 @media (prefers-reduced-motion: reduce) {
   .nav-links, .nav-links a, .nav-toggle, .nav-toggle i { transition-duration: 0.01ms; transition-delay: 0ms; }
+  .nav-sheet, .nav-sheet-row, .nav-sheet[data-open="true"] .nav-sheet-row { transition-duration: 0.01ms; transition-delay: 0ms; transform: none; }
 }
 
 /* ---------------------------------------------------------------------------
