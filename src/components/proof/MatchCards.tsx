@@ -16,8 +16,9 @@ import { Eyebrow } from "@/components/Eyebrow";
  *  `first`: this photo is the page's largest paint, so it loads eagerly at high priority (Next 16
  *  also preloads an eager image from the <head>). Every other photo is lazy: an eager one would be
  *  preloaded too and compete with the first on a phone, where only one card is on screen.
- *  `scrim`: the dark top and bottom fade that keeps chips and text legible over the photo. */
-export function Photo({ src, alt, sizes, first, scrim = true }: { src: string; alt: string; sizes: string; first?: boolean; scrim?: boolean }) {
+ *  `scrim`: the dark top and bottom fade that keeps chips and text legible over the photo.
+ *  `focus`: CSS object-position, for a photo cropped hard (a wide banner of a 3:2 group shot). */
+export function Photo({ src, alt, sizes, first, scrim = true, focus }: { src: string; alt: string; sizes: string; first?: boolean; scrim?: boolean; focus?: string }) {
   return (
     <>
       <Image
@@ -27,6 +28,7 @@ export function Photo({ src, alt, sizes, first, scrim = true }: { src: string; a
         sizes={sizes}
         loading={first ? "eager" : "lazy"}
         fetchPriority={first ? "high" : undefined}
+        style={focus ? { objectPosition: focus } : undefined}
         className="photo-img object-cover brightness-[.85] contrast-[1.12] grayscale transition-[filter,transform] duration-700 ease-out group-hover:scale-[1.03] group-hover:brightness-100 group-hover:grayscale-0 group-focus-visible:brightness-100 group-focus-visible:grayscale-0"
       />
       <div
