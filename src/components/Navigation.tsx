@@ -33,7 +33,7 @@ export function Navigation() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         scrolled || open
-          ? "bg-black/80 backdrop-blur-md border-b border-zinc-800"
+          ? "bg-[#0a0a0b]/95 backdrop-blur-md border-b border-zinc-800"
           : "bg-transparent"
       }`}
     >

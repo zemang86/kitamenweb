@@ -34,7 +34,7 @@ export function ClientTicker() {
   const items = clients.map((c) => (
     <li key={c} className="flex items-center gap-8 whitespace-nowrap">
       <span>{c}</span>
-      <span aria-hidden="true" className="text-accent">
+      <span aria-hidden="true" className="text-accent-ink">
         ◆
       </span>
     </li>
@@ -42,7 +42,8 @@ export function ClientTicker() {
   return (
     <section
       aria-labelledby="clients-heading"
-      className="ticker relative z-10 flex border-y border-zinc-800 bg-black"
+      data-ground="light"
+      className="ticker relative z-10 flex border-y border-line"
     >
       <h2
         id="clients-heading"
@@ -51,7 +52,7 @@ export function ClientTicker() {
         Events delivered for
       </h2>
       <div className="relative flex-1 overflow-hidden">
-        <div className="ticker-track text-h6 flex w-max items-center gap-8 py-3 pl-8 text-zinc-200">
+        <div className="ticker-track text-h6 flex w-max items-center gap-8 py-3 pl-8 text-ink-soft">
           <ul className="flex items-center gap-8">{items}</ul>
           <ul aria-hidden="true" className="ticker-dup flex items-center gap-8">
             {items}
@@ -66,21 +67,22 @@ export function ScoreBugs() {
   return (
     <section
       aria-label="KITAMEN in numbers"
-      className="border-b border-zinc-800 px-6 py-14 md:px-10"
+      data-ground="light"
+      className="px-6 pb-4 pt-20 md:px-10 md:pt-24"
     >
       <dl className="mx-auto grid max-w-[1600px] grid-cols-2 gap-4 md:grid-cols-4">
         {stats.map((s) => (
           <div
             key={s.label}
-            className="hud-panel flex border border-zinc-800 bg-zinc-950"
+            className="hud-panel flex border border-line bg-panel"
           >
             <span aria-hidden="true" className="w-1.5 shrink-0 bg-accent" />
             <div className="flex flex-1 flex-col px-4 py-4">
-              <dt className="text-label order-1 text-zinc-400">{s.label}</dt>
-              <dd className="display order-2 mt-2 text-[clamp(26px,3vw,44px)] leading-none text-white">
+              <dt className="text-label order-1 text-ink-mute">{s.label}</dt>
+              <dd className="display order-2 mt-2 text-[clamp(26px,3vw,44px)] leading-none text-ink">
                 {s.value}
               </dd>
-              <dd className="text-body-sm order-3 mt-2 text-zinc-500">
+              <dd className="text-body-sm order-3 mt-2 text-ink-faint">
                 {s.context}
               </dd>
             </div>

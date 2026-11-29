@@ -7,6 +7,8 @@ import { Eyebrow } from "@/components/Eyebrow";
 // three compact ones, each: event · client · year · format · result, over a hero photo from the
 // project's own gallery. Photos sit graded black-and-white with a magenta wash from one corner and come back to full colour
 // on hover/focus (DIRECTION.md §2 photo treatment). Pure server HTML; the motion is CSS only.
+// The section sits on the light ground (owner round 2 #3); the cards stay dark, so each card
+// sets data-ground="dark" and the tokens inside resolve to their dark values.
 
 function Photo({ m, sizes }: { m: Match; sizes: string }) {
   return (
@@ -42,20 +44,20 @@ function Chips({ n }: { n: number }) {
 function Meta({ m }: { m: Match }) {
   return (
     <p className="text-label-sm text-zinc-500">
-      {m.client} · {m.years} · <span className="text-accent">{m.service}</span>
+      {m.client} · {m.years} · <span className="text-accent-ink">{m.service}</span>
     </p>
   );
 }
 
-const Arrow = () => (
-  <span aria-hidden="true" className="text-accent transition-transform duration-300 group-hover:translate-x-1">
+const Arrow = ({ className = "text-accent-ink" }: { className?: string }) => (
+  <span aria-hidden="true" className={`${className} transition-transform duration-300 group-hover:translate-x-1`}>
     →
   </span>
 );
 
 function Featured({ m }: { m: Match }) {
   return (
-    <Link href={`/projects/${m.slug}`} className="shape-lg group flex h-full flex-col overflow-hidden border border-zinc-800 bg-zinc-950 transition-colors hover:border-zinc-600 focus-visible:border-accent focus-visible:outline-none">
+    <Link href={`/projects/${m.slug}`} data-ground="dark" className="shape-lg group flex h-full flex-col overflow-hidden border border-zinc-800 bg-zinc-950 transition-colors hover:border-zinc-600 focus-visible:border-accent focus-visible:outline-none">
       <div className="relative aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-[340px] lg:flex-1">
         <Photo m={m} sizes="(max-width: 1024px) 100vw, 58vw" />
         <Chips n={1} />
@@ -85,6 +87,7 @@ function Compact({ m, n }: { m: Match; n: number }) {
   return (
     <Link
       href={`/projects/${m.slug}`}
+      data-ground="dark"
       className="shape-lg group grid h-full grid-cols-1 overflow-hidden border border-zinc-800 bg-zinc-950 transition-colors hover:border-zinc-600 focus-visible:border-accent focus-visible:outline-none sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
     >
       <div className="relative aspect-[16/9] overflow-hidden sm:aspect-auto sm:min-h-[200px]">
@@ -108,15 +111,15 @@ function Compact({ m, n }: { m: Match; n: number }) {
 export function SelectedWork() {
   const [lead, ...rest] = homeMatches;
   return (
-    <section aria-labelledby="selected-work" className="border-b border-zinc-800 px-6 py-24 md:px-10 md:py-32">
+    <section aria-labelledby="selected-work" data-ground="light" className="px-6 pb-24 pt-16 md:px-10 md:pb-32 md:pt-20">
       <div className="mx-auto max-w-[1600px]">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <Eyebrow n="03">Selected work</Eyebrow>
-            <h2 id="selected-work" className="display mt-4 text-[clamp(26px,2.7vw,42px)] leading-[1.02] text-white">
+            <h2 id="selected-work" className="display mt-4 text-[clamp(26px,2.7vw,42px)] leading-[1.02] text-ink">
               Results on record.
             </h2>
-            <p className="text-body mt-4 max-w-[560px] text-zinc-300">
+            <p className="text-body mt-4 max-w-[560px] text-ink-soft">
               Tournaments, campus circuits and brand activations, by format and result. Every figure
               comes from our event reports and project records.
             </p>
@@ -125,7 +128,7 @@ export function SelectedWork() {
             href="/projects"
             className="btn group self-start md:self-auto"
           >
-            All work <Arrow />
+            All work <Arrow className="" />
           </Link>
         </div>
 

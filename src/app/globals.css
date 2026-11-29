@@ -63,9 +63,16 @@
   --panel: #f5f6f7;
   --accent-ink: #c2005e;
 }
-[data-ground] {
-  background-color: var(--ground);
-  color: var(--ink);
+/* In the base layer so a bg-* / text-* utility on the same element still wins. */
+@layer base {
+  [data-ground] {
+    background-color: var(--ground);
+    color: var(--ink);
+  }
+  [data-ground="light"] ::selection {
+    background: #0a0a0b;
+    color: #fff;
+  }
 }
 
 @utility shape-sm {

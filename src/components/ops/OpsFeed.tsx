@@ -230,7 +230,7 @@ export function OpsFeed() {
       onFocus={() => setHold(true)}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setHold(false)}
     >
-      <div className="hud-panel border border-zinc-800 bg-black/60">
+      <div data-ground="dark" className="hud-panel border border-zinc-800 shadow-[0_30px_60px_-34px_rgba(10,10,11,0.55)]">
         <div className="text-label flex items-center justify-between gap-4 border-b border-zinc-800 px-5 py-3 text-zinc-400">
           <span className="flex items-center gap-2">
             <span aria-hidden="true" className="live-dot h-2 w-2 rounded-full bg-accent" />
