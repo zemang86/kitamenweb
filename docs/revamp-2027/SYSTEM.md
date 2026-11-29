@@ -227,13 +227,11 @@ Things that will waste your time if you do not know them:
 
 ## 10. Open items the next person should know about
 
-- Owner decisions still outstanding: Ministry of Higher Education logo (its lockup is the national coat of arms, so it stays text); Red Bull's logo file is Wikipedia's vector; BSN, Western Digital and JUPEM need the owner's OK to be named at all.
+- Owner decisions (2026-11-30): PTPTN is the client of record for all editions (case data now PTPTN, 2023); the TERAJU SUPERB grant (2017) is true (on /about and its timeline); BSN, Western Digital and JUPEM may be named (in the ticker); Toyota Gazoo Racing is 2025 (fact sheet and ops log corrected). Still standing: the Ministry of Higher Education stays text (its lockup is the national coat of arms); Red Bull's logo file is Wikipedia's vector. The KITAMEN blog's Toyota case study (kitamen.my #91335) still says 2026 in its title and URL: a WordPress fix, outside this repo.
 - **Local-only, git-ignored (owner, 2026-11-30: "just gitignore it, dont ship"):** `src/app/lab/` (`/lab/colour`, `/lab/logo`, `/lab/controller`), `src/app/home2/` and `src/components/home2/`. They stay on this machine for `next dev` and are never committed or deployed. Nothing that ships imports them. A template of the 3D lab page is in `.claude/skills/device-3d/assets/lab-page/`.
 - Page weight (audit 2, 2026-11-30): FX 977 KiB, lite 831 KiB. JS in FX is 576 KiB transferred (Google Analytics 179, the three.js chunk 139). DIRECTION §7's 120 KiB critical-JS budget has not been checked chunk by chunk. Fonts are 151 KiB.
 - Footer text links are 34px tall on phones (above the 32px rule in §7, below 44px). Left as is in both audits.
 - The OG image still uses `#000`.
-- `/about` copy the fact sheet does not back (left as is, re-skin rule): "earning TERAJU's SUPERB grant" (research-drive-B marks it "verify") and KBS named as a partner (the fact sheet has KBS only as a grant funder).
-- Data mismatch for the owner: `works.ts` (and so the PTPTN case page's JSON-LD) says PTPTN 2024 with the Ministry of Higher Education as client; the fact sheet and `match-cards.ts` say PTPTN, 2023–26. The visible page shows the match-card values; the JSON-LD was left alone (re-skin rule).
+- `/about` names KBS as a partner; the fact sheet has KBS only as a grant funder (owner left it as is).
 - `overflow: hidden` makes an element a scroll container, which breaks CSS scroll timelines (`view()`) inside it; frames around developing photos use `overflow: clip`.
-- `docs/revamp-2026/service-facts.md` still dates Toyota Gazoo Racing as 2026; the photos and project folder say 2025 (`match-cards.ts` uses 2025).
 - Nothing has been profiled on a real phone. The controller model in particular (about 99k triangles at phone detail) needs a frame-rate check on a mid-range device; `/lab/controller` shows ms/frame.
