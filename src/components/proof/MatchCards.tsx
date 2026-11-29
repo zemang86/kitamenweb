@@ -10,7 +10,10 @@ import { Eyebrow } from "@/components/Eyebrow";
 // The section sits on the light ground (owner round 2 #3); the cards stay dark, so each card
 // sets data-ground="dark" and the tokens inside resolve to their dark values.
 
-function Photo({ m, sizes }: { m: Match; sizes: string }) {
+/** `first`: this photo is the page's largest paint, so it loads eagerly at high priority (Next 16
+ *  also preloads an eager image from the <head>). Every other photo is lazy: an eager one would be
+ *  preloaded too and compete with the first on a phone, where only one card is on screen. */
+function Photo({ m, sizes, first }: { m: Match; sizes: string; first?: boolean }) {
   return (
     <>
       <Image
@@ -18,6 +21,8 @@ function Photo({ m, sizes }: { m: Match; sizes: string }) {
         alt={m.alt}
         fill
         sizes={sizes}
+        loading={first ? "eager" : "lazy"}
+        fetchPriority={first ? "high" : undefined}
         className="object-cover brightness-[.85] contrast-[1.12] grayscale transition-[filter,transform] duration-700 ease-out group-hover:scale-[1.03] group-hover:brightness-100 group-hover:grayscale-0 group-focus-visible:brightness-100 group-focus-visible:grayscale-0"
       />
       <div
@@ -107,6 +112,42 @@ function Compact({ m, n }: { m: Match; n: number }) {
           <dt className="text-label-xs pt-0.5 text-zinc-500 max-sm:sr-only">Result</dt>
           <dd className="text-body-sm text-white">{m.result}</dd>
         </dl>
+      </div>
+    </Link>
+  );
+}
+
+/** One work on the /projects index. Phones: a thumbnail row (photo left, result beside it).
+ *  From sm up: photo on top, then format and result. One element for both, so each work is one link. */
+export function WorkCard({ m, n, first }: { m: Match; n: number; first?: boolean }) {
+  return (
+    <Link
+      href={`/projects/${m.slug}`}
+      data-ground="dark"
+      className="shape-lg group grid h-full grid-cols-[104px_minmax(0,1fr)] overflow-hidden border border-zinc-800 bg-zinc-950 transition-colors hover:border-zinc-600 focus-visible:border-accent focus-visible:outline-none sm:flex sm:flex-col"
+    >
+      <div className="relative overflow-hidden sm:aspect-[16/10]">
+        <Photo m={m} sizes="(max-width: 640px) 104px, (max-width: 1024px) 50vw, 33vw" first={first} />
+        <div className="max-sm:hidden">
+          <Chips n={n} />
+        </div>
+      </div>
+      <div className="flex flex-1 flex-col p-4 sm:p-6">
+        <Meta m={m} />
+        <h2 className="display mt-2 text-[clamp(16px,1.5vw,23px)] leading-[1.06] text-white">{m.event}</h2>
+        <dl className="mt-3 grid gap-y-3 border-t border-zinc-800 pt-3 sm:mt-5 sm:pt-4">
+          <div className="max-sm:hidden">
+            <dt className="text-label-xs text-zinc-500">Format</dt>
+            <dd className="text-body-sm mt-1 text-zinc-300">{m.format}</dd>
+          </div>
+          <div>
+            <dt className="text-label-xs text-zinc-500 max-sm:sr-only">Result</dt>
+            <dd className="text-body-sm text-white sm:mt-1">{m.result}</dd>
+          </div>
+        </dl>
+        <p className="text-label-sm mt-auto flex items-center gap-2 pt-6 text-white max-sm:hidden">
+          View the case <Arrow />
+        </p>
       </div>
     </Link>
   );

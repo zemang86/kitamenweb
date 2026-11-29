@@ -88,5 +88,8 @@ export const matchCards: Record<string, MatchCard> = {
   },
 };
 
+/** /projects order: the homepage four first, then the rest. */
+export const allMatches = ["ptptn", "kek", "tgr", "mcg", "gegaria", "utopia"].map((s) => matchCards[s]);
+
 /** Homepage order: the featured match first, then three. */
 export const homeMatches = ["ptptn", "kek", "tgr", "mcg"].map((s) => matchCards[s]);

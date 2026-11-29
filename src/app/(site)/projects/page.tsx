@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
-import { HeadingTitle } from "@/components/HeadingTitle";
-import { ProjectCard } from "@/components/ProjectCard";
-import { CTASection } from "@/components/CTASection";
-import { FadeIn } from "@/components/home2/FadeIn";
-import { works } from "@/lib/works";
+import { PageHeader } from "@/components/PageHeader";
+import { WorksGrid } from "@/components/works/WorksGrid";
+import { EnquiryCTA } from "@/components/EnquiryCTA";
+import { allMatches } from "@/lib/match-cards";
 
 const worksDescription =
   "Featured esports campaigns and activations by KITAMEN. Built by leaders, trusted by giants.";
@@ -18,26 +17,20 @@ export const metadata: Metadata = pageMeta({
 export default function ProjectsPage() {
   return (
     <>
-      <section className="px-6 pb-24 pt-40 md:px-10 md:pt-48">
-        <div className="mx-auto max-w-[1600px]">
-          <FadeIn>
-            <HeadingTitle title="Featured Works" as="h1" />
-            <p className="text-body-lg mt-6 max-w-[600px] text-zinc-400">
-              Built by leaders, trusted by giants.
-            </p>
-          </FadeIn>
+      <PageHeader path="Works" title="Featured Works" lede="Built by leaders, trusted by giants." meta={`${allMatches.length} on record`} />
 
-          <div className="mt-16 grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2">
-            {works.map((w, i) => (
-              <FadeIn key={w.slug} delay={(i % 2) * 0.1}>
-                <ProjectCard work={w} />
-              </FadeIn>
-            ))}
-          </div>
+      {/* the same light band and match cards as "Selected work" on the homepage, here with all six */}
+      <section aria-label="All works" data-ground="light" className="px-6 py-10 md:px-10 md:py-16">
+        <div className="mx-auto max-w-[1600px]">
+          <WorksGrid works={allMatches} />
         </div>
       </section>
 
-      <CTASection />
+      <EnquiryCTA
+        service="works"
+        page="/projects"
+        whatsappText="Hi KITAMEN! We're planning an event. Type: ___ Date: ___ Location: ___ Budget range: ___"
+      />
     </>
   );
 }
