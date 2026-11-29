@@ -73,7 +73,7 @@ export default async function WikiEntity({
       />
       <article className="px-6 pb-24 pt-40 md:px-10 md:pt-48">
         <div className="mx-auto max-w-[1100px]">
-          <nav className="text-h6sm flex flex-wrap gap-2 text-zinc-500">
+          <nav className="text-label flex flex-wrap gap-2 text-zinc-500">
             <Link href="/wiki" className="transition-colors hover:text-accent">
               Wiki
             </Link>

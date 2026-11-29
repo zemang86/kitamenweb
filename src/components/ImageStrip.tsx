@@ -18,7 +18,7 @@ export function ImageStrip({
         {loop.map((src, i) => (
           <div
             key={i}
-            className="relative h-[200px] w-[300px] shrink-0 overflow-hidden rounded-xl bg-zinc-900"
+            className="relative h-[200px] w-[300px] shrink-0 overflow-hidden shape bg-zinc-900"
           >
             <Image
               src={src}

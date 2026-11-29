@@ -40,11 +40,11 @@ export function ControlRoomHero({ rentalsHref }: { rentalsHref: string }) {
 
       {/* Top rail */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1600px] items-center justify-between px-6 pt-[88px] md:px-10 md:pt-[104px]">
-        <p className="text-h6sm flex items-center gap-2 text-[12px] text-zinc-400">
+        <p className="text-label-sm flex items-center gap-2 text-zinc-400">
           <span aria-hidden="true" className="live-dot h-1.5 w-1.5 rounded-full bg-accent" />
           Live · Control room
         </p>
-        <p className="text-h6sm text-[12px] text-zinc-500">
+        <p className="text-label-sm text-zinc-500">
           <HudClock />
         </p>
       </div>
@@ -84,13 +84,13 @@ export function ControlRoomHero({ rentalsHref }: { rentalsHref: string }) {
                 href={whatsappBrief}
                 target="_blank"
                 rel="noreferrer"
-                className="text-h6sm inline-flex min-h-12 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-accent-strong px-4 text-[13px] sm:flex-none sm:px-6 sm:text-[14px] py-3 text-white transition-opacity hover:opacity-90"
+                className="btn btn-primary flex-1 px-4 sm:flex-none sm:px-6"
               >
                 Start a project
               </a>
               <Link
                 href="/projects"
-                className="text-h6sm inline-flex min-h-12 flex-1 items-center justify-center whitespace-nowrap rounded-full border border-zinc-600 px-4 text-[13px] sm:flex-none sm:px-6 sm:text-[14px] py-3 text-white transition-colors hover:border-accent"
+                className="btn flex-1 px-4 sm:flex-none sm:px-6"
               >
                 See our work
               </Link>
@@ -107,7 +107,7 @@ export function ControlRoomHero({ rentalsHref }: { rentalsHref: string }) {
         >
           Renting a PS5 or sim rig? →
         </a>
-        <p aria-hidden="true" className="text-h6sm hidden items-center gap-3 text-[12px] text-zinc-500 sm:flex">
+        <p aria-hidden="true" className="text-label-sm hidden items-center gap-3 text-zinc-500 sm:flex">
           Scroll
           <span className="scroll-cue relative block h-px w-12 overflow-hidden bg-zinc-700" />
         </p>

@@ -164,9 +164,6 @@ export function AnatomyStage({ children }: { children: React.ReactNode }) {
         aria-pressed={on}
         title={p === "action" && on ? "Stop the action" : undefined}
         onClick={() => api.current?.go(p === "action" && on ? "built" : p)}
-        className={`text-h6sm flex items-center justify-center gap-2 whitespace-nowrap px-2 py-2.5 text-[12px] transition-colors sm:px-4 ${
-          on ? "bg-accent-strong text-white" : "text-zinc-400 hover:bg-white/5 hover:text-white"
-        }`}
       >
         <span aria-hidden="true" className={p === "action" && on ? "live-dot inline-block h-1.5 w-1.5 rounded-full bg-white" : ""}>
           {p === "action" && on ? "" : icon}
@@ -180,7 +177,7 @@ export function AnatomyStage({ children }: { children: React.ReactNode }) {
     <div ref={rootRef}>
       {mode === "full" && (
         <div role="group" aria-label="Diagram controls" className="mb-5 flex lg:justify-end">
-          <div className="grid w-full grid-cols-3 border border-zinc-800 bg-black/60 lg:inline-flex lg:w-auto">
+          <div className="seg w-full lg:w-auto">
             {btn("torn", "Tear down", "↑")}
             {btn("built", "Construct", "↓")}
             {btn("action", "Action", "▶")}

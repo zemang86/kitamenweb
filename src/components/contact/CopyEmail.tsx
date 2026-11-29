@@ -17,8 +17,8 @@ export function CopyEmail({ email }: { email: string }) {
   };
 
   return (
-    <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-6 transition-colors focus-within:border-accent hover:border-accent">
-      <p className="text-h6sm text-zinc-500">
+    <div className="shape-lg border border-zinc-800 bg-zinc-950 p-6 transition-colors focus-within:border-accent hover:border-accent">
+      <p className="text-label text-zinc-500">
         Email{copied && <span className="text-accent"> · Copied ✓</span>}
       </p>
       <div className="mt-2 flex items-center justify-between gap-4">
@@ -32,7 +32,7 @@ export function CopyEmail({ email }: { email: string }) {
           type="button"
           onClick={copy}
           aria-label="Copy email address"
-          className="shrink-0 rounded-full border border-zinc-700 p-2.5 text-zinc-400 transition-colors hover:border-accent hover:text-accent"
+          className="shrink-0 shape-sm border border-zinc-700 p-2.5 text-zinc-400 transition-colors hover:border-accent hover:text-accent"
         >
           <svg
             width="18"

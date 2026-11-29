@@ -51,12 +51,12 @@ export default function ServicesHub() {
             <li key={s.slug}>
               <Link
                 href={`/services/${s.slug}`}
-                className="flex h-full flex-col rounded-2xl border border-zinc-800 p-8 transition-colors hover:border-accent"
+                className="flex h-full flex-col shape-lg border border-zinc-800 p-8 transition-colors hover:border-accent"
               >
-                {s.brand ? <p className="text-h6sm text-accent">{s.brand}</p> : null}
+                {s.brand ? <p className="text-label text-accent">{s.brand}</p> : null}
                 <h2 className="text-h4 mt-3 text-white">{s.name}</h2>
                 <p className="text-body mt-4 flex-1 text-zinc-300">{s.cardSummary}</p>
-                <span className="text-h6sm mt-6 text-zinc-200">See how it works →</span>
+                <span className="text-label mt-6 text-zinc-200">See how it works →</span>
               </Link>
             </li>
           ))}

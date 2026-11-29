@@ -46,7 +46,7 @@ export default async function WikiHome() {
       <article className="px-6 pb-24 pt-40 md:px-10 md:pt-48">
         <div className="mx-auto max-w-[1100px]">
           <FadeIn>
-            <p className="text-h6sm text-accent">Knowledge Base</p>
+            <p className="text-label text-accent">Knowledge Base</p>
             <h1 className="text-h1 mt-6 text-white">{title}</h1>
             <p className="text-body-lg mt-8 max-w-[640px] text-zinc-400">
               {description}
@@ -68,7 +68,7 @@ export default async function WikiHome() {
                 {entities.length ? (
                   <Link
                     href={`/wiki/${type.key}`}
-                    className="text-h6sm shrink-0 text-zinc-500 transition-colors hover:text-accent"
+                    className="text-label shrink-0 text-zinc-500 transition-colors hover:text-accent"
                   >
                     All {type.plural} →
                   </Link>

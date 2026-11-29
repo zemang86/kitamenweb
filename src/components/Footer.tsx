@@ -7,7 +7,7 @@ export function Footer() {
       <div className="mx-auto max-w-[1600px] px-6 py-16 md:px-10">
         <div className="grid grid-cols-2 gap-10 md:grid-cols-4">
           <div className="col-span-2 md:col-span-1">
-            <p className="text-h6sm text-zinc-500">Send an email</p>
+            <p className="text-label text-zinc-500">Send an email</p>
             <a
               href={`mailto:${site.email}`}
               className="text-h5 mt-2 inline-block text-white hover:text-zinc-300"
@@ -17,7 +17,7 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="text-h6sm text-zinc-500">Menu</p>
+            <p className="text-label text-zinc-500">Menu</p>
             <ul className="mt-4 space-y-3">
               {site.nav.map((item) => (
                 <li key={item.href}>
@@ -43,7 +43,7 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="text-h6sm text-zinc-500">Social</p>
+            <p className="text-label text-zinc-500">Social</p>
             <ul className="mt-4 space-y-3">
               {site.social.map((s) => (
                 <li key={s.label}>
@@ -61,7 +61,7 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="text-h6sm text-zinc-500">Get in touch</p>
+            <p className="text-label text-zinc-500">Get in touch</p>
             <a
               href={site.talkToUs}
               target="_blank"

@@ -46,7 +46,7 @@ export function ClientTicker() {
     >
       <h2
         id="clients-heading"
-        className="text-h6sm flex shrink-0 items-center bg-accent-strong px-5 py-3 text-white md:px-8"
+        className="text-label flex shrink-0 items-center bg-accent-strong px-5 py-3 text-white md:px-8"
       >
         Events delivered for
       </h2>
@@ -76,7 +76,7 @@ export function ScoreBugs() {
           >
             <span aria-hidden="true" className="w-1.5 shrink-0 bg-accent" />
             <div className="flex flex-1 flex-col px-4 py-4">
-              <dt className="text-h6sm order-1 text-zinc-400">{s.label}</dt>
+              <dt className="text-label order-1 text-zinc-400">{s.label}</dt>
               <dd className="display order-2 mt-2 text-[clamp(26px,3vw,44px)] leading-none text-white">
                 {s.value}
               </dd>

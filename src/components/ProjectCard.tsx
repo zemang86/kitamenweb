@@ -5,7 +5,7 @@ import type { Work } from "@/lib/works";
 export function ProjectCard({ work }: { work: Work }) {
   return (
     <Link href={`/projects/${work.slug}`} className="group block">
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-zinc-900">
+      <div className="relative aspect-[4/3] w-full overflow-hidden shape-lg bg-zinc-900">
         <Image
           src={work.mainImage}
           alt={work.title}
@@ -22,7 +22,7 @@ export function ProjectCard({ work }: { work: Work }) {
         />
         {/* Legibility scrim + "View Project" affordance, revealed on hover */}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 transition-opacity duration-500 [@media(hover:hover)]:group-hover:opacity-100" />
-        <div className="text-h6sm pointer-events-none absolute bottom-4 left-4 flex translate-y-2 items-center gap-2 text-white opacity-0 transition-all duration-500 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100">
+        <div className="text-label pointer-events-none absolute bottom-4 left-4 flex translate-y-2 items-center gap-2 text-white opacity-0 transition-all duration-500 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100">
           View Project
           <svg
             width="16"
@@ -40,13 +40,13 @@ export function ProjectCard({ work }: { work: Work }) {
             <polyline points="12 5 19 12 12 19" />
           </svg>
         </div>
-        <span className="text-h6sm absolute left-4 top-4 rounded-full bg-black/60 px-3 py-1.5 text-white backdrop-blur-sm">
+        <span className="chip chip-plate absolute left-4 top-4">
           {work.year}
         </span>
       </div>
       <div className="mt-5 flex items-start justify-between gap-4">
         <h3 className="text-h4 text-white">{work.title}</h3>
-        <span className="text-h6sm whitespace-nowrap pt-1 text-zinc-500 transition-colors group-hover:text-accent">
+        <span className="text-label whitespace-nowrap pt-1 text-zinc-500 transition-colors group-hover:text-accent">
           {work.category}
         </span>
       </div>

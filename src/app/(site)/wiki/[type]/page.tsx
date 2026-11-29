@@ -73,7 +73,7 @@ export default async function WikiTypeIndex({
           <FadeIn>
             <Link
               href="/wiki"
-              className="text-h6sm text-zinc-500 transition-colors hover:text-accent"
+              className="text-label text-zinc-500 transition-colors hover:text-accent"
             >
               ← Wiki
             </Link>

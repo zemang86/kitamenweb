@@ -80,11 +80,11 @@ export function WikiSearch({ index }: { index: WikiSearchDoc[] }) {
         placeholder="Search the wiki — games, teams, players, terms…"
         aria-label="Search the wiki"
         autoComplete="off"
-        className="text-body-sm w-full rounded-full border border-zinc-800 bg-zinc-950/60 px-6 py-4 text-white placeholder:text-zinc-600 focus:border-accent focus:outline-none"
+        className="text-body-sm w-full shape border border-zinc-800 bg-zinc-950/60 px-6 py-4 text-white placeholder:text-zinc-600 focus:border-accent focus:outline-none"
       />
 
       {showPanel ? (
-        <div className="absolute z-20 mt-2 w-full overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950/95 backdrop-blur">
+        <div className="absolute z-20 mt-2 w-full overflow-hidden shape border border-zinc-800 bg-zinc-950/95 backdrop-blur">
           {results.length ? (
             <ul>
               {results.map((doc, i) => (
@@ -100,11 +100,11 @@ export function WikiSearch({ index }: { index: WikiSearchDoc[] }) {
                       <span className="text-body-sm block truncate text-white">
                         {doc.title}
                       </span>
-                      <span className="text-h6sm block truncate text-zinc-500">
+                      <span className="text-label block truncate text-zinc-500">
                         {doc.summary}
                       </span>
                     </span>
-                    <span className="text-h6sm shrink-0 rounded-full border border-zinc-800 px-3 py-1 text-zinc-500">
+                    <span className="chip shrink-0">
                       {doc.typeLabel}
                     </span>
                   </Link>

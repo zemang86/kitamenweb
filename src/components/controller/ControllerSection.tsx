@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getService, servicesHub } from "@/lib/services";
 import { ControllerStage } from "@/components/controller/ControllerStage";
+import { Eyebrow } from "@/components/Eyebrow";
 
 // "One controller, four services" (DIRECTION.md §3 row 3).
 // The list is the content (server-rendered, links to each service page) and is the whole
@@ -37,9 +38,7 @@ export function ControllerSection() {
     >
       <div className="deconstruct-stage mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-8 px-6 py-24 md:px-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="relative z-10">
-          <p className="text-h6sm text-zinc-400">
-            (<span className="text-accent">01</span>) What we do
-          </p>
+          <Eyebrow n="01">What we do</Eyebrow>
           <h2
             id="what-we-do"
             className="display mt-4 text-[clamp(26px,2.7vw,42px)] leading-[1.02] text-white"
@@ -63,11 +62,11 @@ export function ControllerSection() {
                     href={`/services/${svc.slug}`}
                     className="group grid grid-cols-[auto_1fr] gap-x-5 py-3.5"
                   >
-                    <span className="text-h6sm pt-1 text-accent">
+                    <span className="text-label pt-1 text-accent">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span>
-                      <span className="text-h6sm block text-zinc-500">
+                      <span className="text-label block text-zinc-500">
                         {s.part}
                       </span>
                       <span className="display mt-1 block text-[clamp(15px,1.3vw,19px)] text-white group-hover:text-accent">

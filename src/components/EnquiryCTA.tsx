@@ -62,14 +62,14 @@ export function EnquiryCTA({
               target="_blank"
               rel="noreferrer"
               onClick={() => track("cta_whatsapp", service, page)}
-              className="text-h6sm inline-flex min-h-12 items-center rounded-full bg-accent-strong px-8 py-3 text-white transition-opacity hover:opacity-90"
+              className="btn btn-primary px-8"
             >
               Get a quote on WhatsApp
             </a>
             <a
               href={`mailto:${site.email}?subject=${encodeURIComponent(`Enquiry: ${service}`)}`}
               onClick={() => track("cta_email", service, page)}
-              className="text-h6sm inline-flex min-h-12 items-center rounded-full border border-zinc-700 px-8 py-3 text-white transition-colors hover:border-accent"
+              className="btn px-8"
             >
               Email {site.email}
             </a>
@@ -93,7 +93,7 @@ export function EnquiryCTA({
             target="_blank"
             rel="noreferrer"
             onClick={() => track("cta_whatsapp", service, page)}
-            className="text-h6sm flex min-h-12 w-full items-center justify-center rounded-full bg-accent-strong text-white"
+            className="btn btn-primary w-full"
           >
             Get a quote on WhatsApp
           </a>

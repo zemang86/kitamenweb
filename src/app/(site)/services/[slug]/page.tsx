@@ -98,7 +98,7 @@ export default async function ServicePage({
           <h1 className="text-h2 mt-6 text-white">{s.h1}</h1>
           <p className="text-body-lg mt-6 max-w-[760px] text-zinc-200">{s.intro}</p>
           {s.brand ? (
-            <p className="text-h6sm mt-6 text-zinc-400">
+            <p className="text-label mt-6 text-zinc-400">
               Delivered as <span className="text-accent">{s.brand}</span>
             </p>
           ) : null}
@@ -114,7 +114,7 @@ export default async function ServicePage({
             height={images.hero.height}
             loading="eager"
             sizes="(min-width: 1100px) 1100px, 100vw"
-            className="h-auto max-h-[620px] w-full rounded-2xl object-cover"
+            className="h-auto max-h-[620px] w-full shape-lg object-cover"
           />
           {images.hero.caption ? (
             <figcaption className="text-body-sm mt-3 text-zinc-400">{images.hero.caption}</figcaption>
@@ -142,7 +142,7 @@ export default async function ServicePage({
           <h2 className="text-h3 text-white">Who it&rsquo;s for</h2>
           <ul className="mt-6 flex flex-wrap gap-3">
             {s.audiences.map((a) => (
-              <li key={a} className="text-body-sm rounded-full border border-zinc-700 px-4 py-2 text-zinc-200">
+              <li key={a} className="text-body-sm shape-sm border border-zinc-700 px-4 py-2 text-zinc-200">
                 {a}
               </li>
             ))}
@@ -171,7 +171,7 @@ export default async function ServicePage({
                   width={img.width}
                   height={img.height}
                   sizes="(min-width: 768px) 520px, 100vw"
-                  className="aspect-[3/2] h-auto w-full rounded-2xl object-cover"
+                  className="aspect-[3/2] h-auto w-full shape-lg object-cover"
                 />
                 {img.caption ? (
                   <figcaption className="text-body-sm mt-3 text-zinc-400">{img.caption}</figcaption>
@@ -185,8 +185,8 @@ export default async function ServicePage({
           <h2 className="text-h3 text-white">How it works</h2>
           <ol className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
             {s.process.map((step, i) => (
-              <li key={step.title} className="rounded-2xl border border-zinc-800 p-6">
-                <p className="text-h6sm text-accent">{String(i + 1).padStart(2, "0")}</p>
+              <li key={step.title} className="shape-lg border border-zinc-800 p-6">
+                <p className="text-label text-accent">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="text-h5 mt-3 text-white">{step.title}</h3>
                 <p className="text-body mt-3 text-zinc-300">{step.body}</p>
               </li>
@@ -202,9 +202,9 @@ export default async function ServicePage({
                 <li key={cs}>
                   <Link
                     href={`/projects/${cs}`}
-                    className="block rounded-2xl border border-zinc-800 p-6 transition-colors hover:border-accent"
+                    className="block shape-lg border border-zinc-800 p-6 transition-colors hover:border-accent"
                   >
-                    <p className="text-h6sm text-zinc-400">
+                    <p className="text-label text-zinc-400">
                       {work!.client} · {work!.year}
                     </p>
                     <h3 className="text-h5 mt-2 text-white">{work!.title}</h3>

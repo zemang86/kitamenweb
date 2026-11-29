@@ -56,7 +56,7 @@ export default function AboutPage() {
               <FadeIn
                 key={s.label}
                 delay={i * 0.1}
-                className="rounded-2xl border border-zinc-800 bg-zinc-950 p-8"
+                className="shape-lg border border-zinc-800 bg-zinc-950 p-8"
               >
                 <p className="text-h2 text-white">{s.value}</p>
                 <p className="text-body-sm mt-2 text-zinc-500">{s.label}</p>
@@ -64,7 +64,7 @@ export default function AboutPage() {
             ))}
           </div>
 
-          <FadeIn className="relative mt-10 aspect-[16/9] w-full overflow-hidden rounded-3xl bg-zinc-900">
+          <FadeIn className="relative mt-10 aspect-[16/9] w-full overflow-hidden shape-lg bg-zinc-900">
             <Image
               src={teamImage}
               alt="The KITAMEN team"
@@ -96,7 +96,7 @@ export default function AboutPage() {
                   className="border-t border-zinc-800 pt-6"
                 >
                   <p className="text-h3 text-white">{member.name}</p>
-                  <p className="text-h6sm mt-2 text-zinc-500">{member.role}</p>
+                  <p className="text-label mt-2 text-zinc-500">{member.role}</p>
                 </FadeIn>
               ))}
           </div>

@@ -1,3 +1,5 @@
+import { Eyebrow } from "@/components/Eyebrow";
+
 type HeadingTitleProps = {
   title: string;
   color?: string;
@@ -26,9 +28,7 @@ export function HeadingTitle({
   return (
     <div className={className}>
       {/* "(01)" kicker — number in brand accent; inherits parent text-align */}
-      <span className="text-h6sm mb-5 block text-zinc-500">
-        (<span className="text-accent">{index}</span>)
-      </span>
+      <Eyebrow n={index} className="mb-5" />
       {heading}
     </div>
   );

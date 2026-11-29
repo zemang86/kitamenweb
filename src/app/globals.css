@@ -9,9 +9,73 @@
   --color-accent-strong: #d60068;
 }
 
+/* Ground-aware colours. A section sets data-ground="light" | "dark" and everything inside that
+   uses these utilities (text-ink, border-line, bg-panel, text-accent-ink…) follows. `inline` so
+   the utilities read the variable where they are used, not its value at :root. */
+@theme inline {
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-mute: var(--ink-mute);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-panel: var(--panel);
+  --color-accent-ink: var(--accent-ink);
+}
+
 :root {
   --background: #0a0a0b;
   --foreground: #ffffff;
+
+  /* The house shape: two opposite corners rounded, two square (owner, 2026-11-29).
+     --shape-a rounds top-left + bottom-right, --shape-b rounds top-right + bottom-left.
+     To flip the pair, swap the 1 and the 0. Nothing else needs to change. */
+  --shape-a: 1;
+  --shape-b: 0;
+  --shape-r-sm: 8px; /* chips, icon buttons, small media */
+  --shape-r: 14px; /* buttons, inputs, callouts, segmented controls */
+  --shape-r-lg: 24px; /* panels, cards, photos */
+}
+
+/* Two grounds only (DIRECTION.md §2): near-black and fog. Dark values are the zinc steps the
+   site already used; light values are checked for AA on fog (docs/revamp-2027/HANDOFF.md). */
+:root,
+[data-ground="dark"] {
+  --ground: #0a0a0b;
+  --ink: #ffffff;
+  --ink-soft: #d4d4d8;
+  --ink-mute: #a1a1aa;
+  --ink-faint: #71717a;
+  --line: #27272a;
+  --line-strong: #3f3f46;
+  --panel: #09090b;
+  --accent-ink: #ff007f;
+}
+[data-ground="light"] {
+  --ground: #e6e8ea;
+  --ink: #0a0a0b;
+  --ink-soft: #3f3f46;
+  --ink-mute: #52525b;
+  --ink-faint: #5d5d66;
+  --line: #c5c9ce;
+  --line-strong: #787d85;
+  --panel: #f5f6f7;
+  --accent-ink: #c2005e;
+}
+[data-ground] {
+  background-color: var(--ground);
+  color: var(--ink);
+}
+
+@utility shape-sm {
+  border-radius: calc(var(--shape-r-sm) * var(--shape-a)) calc(var(--shape-r-sm) * var(--shape-b));
+}
+@utility shape {
+  border-radius: calc(var(--shape-r) * var(--shape-a)) calc(var(--shape-r) * var(--shape-b));
+}
+@utility shape-lg {
+  border-radius: calc(var(--shape-r-lg) * var(--shape-a)) calc(var(--shape-r-lg) * var(--shape-b));
 }
 
 html {
@@ -90,13 +154,148 @@ body {
     letter-spacing: -0.02em;
     text-transform: uppercase;
   }
-  .text-h6sm {
+  /* Labels / HUD text: JetBrains Mono, uppercase, tracked. Three sizes, no ad-hoc px. */
+  .text-label,
+  .text-label-sm,
+  .text-label-xs {
     font-family: var(--font-mono);
     font-weight: 400;
     font-size: 14px;
     line-height: 1.4em;
     letter-spacing: 0.05em;
     text-transform: uppercase;
+  }
+  .text-label-sm {
+    font-size: 12px;
+  }
+  .text-label-xs {
+    font-size: 11px;
+  }
+  /* Data rows (ops log, spec sheets): mono, sentence case */
+  .text-data {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.625;
+  }
+  .text-data-sm {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.375;
+  }
+
+  /* Buttons. One shape, two fills, two sizes. Colours follow the section's ground. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid var(--line-strong);
+    border-radius: calc(var(--shape-r) * var(--shape-a)) calc(var(--shape-r) * var(--shape-b));
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 1.4em;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      background-color 0.3s,
+      border-color 0.3s,
+      color 0.3s;
+  }
+  @media (min-width: 640px) {
+    .btn {
+      font-size: 14px;
+    }
+  }
+  .btn:hover {
+    border-color: var(--color-accent-strong);
+    background-color: var(--color-accent-strong);
+    color: #fff;
+  }
+  .btn:focus-visible,
+  .chip:focus-visible,
+  .seg > button:focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 2px;
+  }
+  .btn-primary {
+    border-color: var(--color-accent-strong);
+    background-color: var(--color-accent-strong);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    border-color: #b30057;
+    background-color: #b30057;
+  }
+  .btn-sm {
+    min-height: 2.5rem;
+    padding: 0.5rem 1.125rem;
+  }
+
+  /* Chips: small labelled tags (status, type, counters, the FX toggle) */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.3125rem 0.625rem;
+    border: 1px solid var(--line-strong);
+    border-radius: calc(var(--shape-r-sm) * var(--shape-a)) calc(var(--shape-r-sm) * var(--shape-b));
+    color: var(--ink-mute);
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 1.4em;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  /* On a photo: solid dark plate, no border */
+  .chip-plate {
+    border-color: transparent;
+    background-color: rgb(0 0 0 / 0.62);
+    color: #fff;
+    font-size: 11px;
+    backdrop-filter: blur(4px);
+  }
+
+  /* Segmented control (anatomy Tear down / Construct / Action) */
+  .seg {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: calc(var(--shape-r) * var(--shape-a)) calc(var(--shape-r) * var(--shape-b));
+    background-color: rgb(0 0 0 / 0.6);
+  }
+  .seg > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1rem;
+    color: #a1a1aa;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.4em;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+  }
+  .seg > button:hover {
+    background-color: rgb(255 255 255 / 0.05);
+    color: #fff;
+  }
+  .seg > button[aria-pressed="true"] {
+    background-color: var(--color-accent-strong);
+    color: #fff;
   }
   .text-body {
     font-family: var(--font-sans);
@@ -221,7 +420,7 @@ body {
   width: 100%;
   aspect-ratio: 16 / 9;
   height: auto;
-  border-radius: 16px;
+  border-radius: calc(var(--shape-r-lg) * var(--shape-a)) calc(var(--shape-r-lg) * var(--shape-b));
   border: 0;
   margin-bottom: 1.5em;
 }
@@ -345,9 +544,10 @@ html[data-mode="full"] .ops-caret { animation: ops-caret 1.04s steps(1) infinite
   html[data-mode="full"] .ops-dot.is-active, html[data-mode="full"] .ops-caret { animation: none; }
 }
 
-/* Cut corners on HUD panels (top-left + bottom-right) */
+/* HUD panels (ops log, score bugs): the house shape at panel size */
 .hud-panel {
-  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  overflow: hidden;
+  border-radius: calc(var(--shape-r-lg) * var(--shape-a)) calc(var(--shape-r-lg) * var(--shape-b));
 }
 
 /* Particle canvas fades in when live; the static poster logo fades out underneath */

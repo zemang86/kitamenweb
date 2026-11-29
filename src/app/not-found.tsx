@@ -11,7 +11,7 @@ export default function NotFound() {
       </div>
       <Link
         href="/projects"
-        className="text-h6sm mt-6 text-zinc-500 hover:text-white"
+        className="text-label mt-6 text-zinc-500 hover:text-white"
       >
         Or browse our works →
       </Link>

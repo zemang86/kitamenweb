@@ -100,7 +100,7 @@ export default async function ProjectDetailPage({
         <div className="mx-auto max-w-[1100px]">
           <Link
             href="/projects"
-            className="text-h6sm text-zinc-500 transition-colors hover:text-accent"
+            className="text-label text-zinc-500 transition-colors hover:text-accent"
           >
             ← All Works
           </Link>
@@ -116,7 +116,7 @@ export default async function ProjectDetailPage({
           </dl>
 
           {/* Hero image */}
-          <div className="relative mt-12 aspect-[16/9] w-full overflow-hidden rounded-3xl bg-zinc-900">
+          <div className="relative mt-12 aspect-[16/9] w-full overflow-hidden shape-lg bg-zinc-900">
             <Image
               src={work.mainImage}
               alt={work.title}
@@ -139,7 +139,7 @@ export default async function ProjectDetailPage({
               <FadeIn
                 key={i}
                 delay={(i % 2) * 0.1}
-                className={`relative overflow-hidden rounded-2xl bg-zinc-900 ${
+                className={`relative overflow-hidden shape-lg bg-zinc-900 ${
                   i % 3 === 0 ? "md:col-span-2 aspect-[16/9]" : "aspect-[4/3]"
                 }`}
               >
@@ -159,7 +159,7 @@ export default async function ProjectDetailPage({
       {/* Next project */}
       <section className="border-t border-zinc-800 px-6 py-16 md:px-10">
         <FadeIn className="mx-auto flex max-w-[1100px] items-center justify-between">
-          <span className="text-h6sm text-zinc-500">Next Project</span>
+          <span className="text-label text-zinc-500">Next Project</span>
           <Link
             href={`/projects/${next.slug}`}
             className="text-h3 text-white transition-colors hover:text-accent"
@@ -177,7 +177,7 @@ export default async function ProjectDetailPage({
 function Meta({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-h6sm text-zinc-500">{label}</dt>
+      <dt className="text-label text-zinc-500">{label}</dt>
       <dd className="text-body-sm mt-2 text-zinc-200">{value}</dd>
     </div>
   );

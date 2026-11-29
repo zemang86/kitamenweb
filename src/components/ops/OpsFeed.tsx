@@ -202,7 +202,7 @@ export function OpsFeed() {
             {line.value}
           </span>
           <span
-            className={`col-start-3 row-start-1 flex items-center gap-1.5 justify-self-end text-[11px] uppercase tracking-wider md:col-start-auto md:row-start-auto ${TXT[st.tone]}`}
+            className={`col-start-3 row-start-1 flex items-center gap-1.5 justify-self-end text-label-xs md:col-start-auto md:row-start-auto ${TXT[st.tone]}`}
           >
             <span
               aria-hidden="true"
@@ -231,7 +231,7 @@ export function OpsFeed() {
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setHold(false)}
     >
       <div className="hud-panel border border-zinc-800 bg-black/60">
-        <div className="text-h6sm flex items-center justify-between gap-4 border-b border-zinc-800 px-5 py-3 text-zinc-400">
+        <div className="text-label flex items-center justify-between gap-4 border-b border-zinc-800 px-5 py-3 text-zinc-400">
           <span className="flex items-center gap-2">
             <span aria-hidden="true" className="live-dot h-2 w-2 rounded-full bg-accent" />
             kitamen/ops
@@ -241,22 +241,22 @@ export function OpsFeed() {
               type="button"
               onClick={() => setPaused((p) => !p)}
               aria-pressed={paused}
-              className="text-h6sm flex items-center gap-2 text-[12px] text-zinc-400 transition-colors hover:text-white"
+              className="text-label-sm flex items-center gap-2 text-zinc-400 transition-colors hover:text-white"
             >
               <span aria-hidden="true">{paused ? "▶" : "❚❚"}</span>
               {paused ? "Play replay" : "Pause replay"}
             </button>
           ) : (
-            <span className="hidden text-[12px] sm:inline">source: event reports</span>
+            <span className="text-label-sm hidden sm:inline">source: event reports</span>
           )}
         </div>
 
-        <p className="text-h6sm border-b border-zinc-900 px-5 pb-1.5 pt-3 text-[11px] text-zinc-600">Pinned</p>
-        <ol className="divide-y divide-zinc-900 font-mono text-[13px] leading-relaxed">
+        <p className="text-label-xs border-b border-zinc-900 px-5 pb-1.5 pt-3 text-zinc-600">Pinned</p>
+        <ol className="text-data divide-y divide-zinc-900">
           {pinned.map((line) => row({ key: 0, line, settled: true }, true))}
         </ol>
 
-        <p className="text-h6sm flex justify-between gap-4 border-y border-zinc-900 px-5 pb-1.5 pt-3 text-[11px] text-zinc-600">
+        <p className="text-label-xs flex justify-between gap-4 border-y border-zinc-900 px-5 pb-1.5 pt-3 text-zinc-600">
           <span>Replay · past events, from our reports</span>
           <span className="hidden sm:inline">not live client data</span>
         </p>
@@ -265,18 +265,18 @@ export function OpsFeed() {
             ref={listRef}
             data-live={showLive}
             aria-live="off"
-            className="ops-replay divide-y divide-zinc-900 font-mono text-[13px] leading-relaxed"
+            className="ops-replay text-data divide-y divide-zinc-900"
           >
             {shown.map((it) => row(it, false))}
           </ol>
         </div>
 
-        <div className="text-h6sm flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-zinc-800 px-5 py-3 text-zinc-500">
+        <div className="text-label flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-zinc-800 px-5 py-3 text-zinc-500">
           <span className="flex items-center gap-2">
             <span aria-hidden="true" className="ops-caret inline-block h-3.5 w-2 bg-accent" />
             awaiting your brief
           </span>
-          <span aria-hidden="true" className="flex gap-4 text-[11px] text-zinc-500">
+          <span aria-hidden="true" className="text-label-xs flex gap-4 text-zinc-500">
             <span className="flex items-center gap-1.5"><span className={`h-1.5 w-1.5 rounded-full ${DOT.done}`} />done</span>
             <span className="flex items-center gap-1.5"><span className={`h-1.5 w-1.5 rounded-full ${DOT.progress}`} />in progress</span>
             <span className="flex items-center gap-1.5"><span className={`h-1.5 w-1.5 rounded-full ${DOT.alert}`} />alert</span>
@@ -289,14 +289,14 @@ export function OpsFeed() {
         <div
           aria-hidden="true"
           style={{ top: spec.top }}
-          className="ops-callout pointer-events-none absolute left-3 right-3 z-30 border border-zinc-700 bg-[#0d0d0f]/95 p-4 shadow-2xl backdrop-blur-sm md:left-[6.25rem] md:right-auto md:w-[400px]"
+          className="ops-callout shape pointer-events-none absolute left-3 right-3 z-30 border border-zinc-700 bg-[#0d0d0f]/95 p-4 shadow-2xl backdrop-blur-sm md:left-[6.25rem] md:right-auto md:w-[400px]"
         >
-          <p className="text-h6sm flex items-baseline justify-between gap-4 text-[11px] text-zinc-500">
+          <p className="text-label-xs flex items-baseline justify-between gap-4 text-zinc-500">
             <span className="text-accent">Spec</span>
             <span>{spec.line.when}</span>
           </p>
-          <p className="mt-1.5 font-mono text-[14px] text-white">{spec.line.event}</p>
-          <dl className="mt-3 grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-3 gap-y-1.5 font-mono text-[12px] leading-snug">
+          <p className="mt-1.5 font-mono text-sm text-white">{spec.line.event}</p>
+          <dl className="text-data-sm mt-3 grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-3 gap-y-1.5">
             {spec.line.spec.map(([k, v]) => (
               <div key={k} className="contents">
                 <dt className="uppercase tracking-wider text-zinc-500">{k}</dt>
@@ -304,8 +304,8 @@ export function OpsFeed() {
               </div>
             ))}
           </dl>
-          {spec.line.note && <p className="mt-3 text-[12px] leading-snug text-amber-200/80">{spec.line.note}</p>}
-          <p className="mt-3 border-t border-zinc-800 pt-2.5 text-[11px] leading-snug text-zinc-500">
+          {spec.line.note && <p className="text-data-sm mt-3 text-amber-200/80">{spec.line.note}</p>}
+          <p className="text-data-sm mt-3 border-t border-zinc-800 pt-2.5 text-zinc-500">
             Source: {spec.line.source}
           </p>
         </div>

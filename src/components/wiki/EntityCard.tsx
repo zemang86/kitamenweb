@@ -15,7 +15,7 @@ export function EntityCard({
   return (
     <Link
       href={entityPath(type, slug)}
-      className="group block rounded-2xl border border-zinc-800 bg-zinc-950/40 p-6 transition-colors hover:border-accent"
+      className="group block shape-lg border border-zinc-800 bg-zinc-950/40 p-6 transition-colors hover:border-accent"
     >
       <h3 className="text-h4 text-white transition-colors group-hover:text-accent">
         {meta.title}
@@ -28,7 +28,7 @@ export function EntityCard({
           {meta.tags.slice(0, 3).map((tag) => (
             <span
               key={tag}
-              className="text-h6sm rounded-full border border-zinc-800 px-3 py-1 text-zinc-500"
+              className="chip"
             >
               {tag}
             </span>

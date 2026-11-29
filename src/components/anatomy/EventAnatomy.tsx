@@ -1,4 +1,5 @@
 import { AnatomyStage } from "@/components/anatomy/AnatomyStage";
+import { Eyebrow } from "@/components/Eyebrow";
 
 // "Anatomy of an event" (DIRECTION.md §3 row 4). A generated isometric SVG of a typical
 // KITAMEN esports event, one <g data-layer> per job, plus a server-rendered legend that says
@@ -105,16 +106,14 @@ export function EventAnatomy() {
     <section aria-labelledby="anatomy" className="anatomy border-b border-zinc-800 px-6 py-24 md:px-10 md:py-32">
       <div className="mx-auto grid max-w-[1600px] grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
         <div>
-          <p className="text-h6sm text-zinc-400">
-            (<span className="text-accent">02</span>) Anatomy of an event
-          </p>
+          <Eyebrow n="02">Anatomy of an event</Eyebrow>
           <h2 id="anatomy" className="display mt-4 text-[clamp(26px,2.7vw,42px)] leading-[1.02] text-white">
             Six layers. One crew.
           </h2>
           <ol className="anatomy-legend mt-8 border-t border-zinc-800">
             {layers.map((l, i) => (
               <li key={l.title} data-layer={i + 1} className="grid grid-cols-[auto_1fr] gap-x-4 border-b border-zinc-800 py-3.5 transition-opacity duration-300">
-                <span className="text-h6sm pt-0.5 text-accent">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-label pt-0.5 text-accent">{String(i + 1).padStart(2, "0")}</span>
                 <span>
                   <span className="display block text-[clamp(14px,1.2vw,17px)] text-white">{l.title}</span>
                   <span className="text-body-sm mt-1 block text-zinc-400">{l.body}</span>

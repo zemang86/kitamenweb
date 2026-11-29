@@ -62,7 +62,7 @@ export function Navigation() {
                 key={item.href}
                 href={item.href}
                 rel="noreferrer"
-                className="text-h6sm text-zinc-300 transition-colors hover:text-accent"
+                className="text-label text-zinc-300 transition-colors hover:text-accent"
               >
                 {item.label}
               </a>
@@ -70,7 +70,7 @@ export function Navigation() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-h6sm text-zinc-300 transition-colors hover:text-accent"
+                className="text-label text-zinc-300 transition-colors hover:text-accent"
               >
                 {item.label}
               </Link>
@@ -81,7 +81,7 @@ export function Navigation() {
             href={site.talkToUs}
             target="_blank"
             rel="noreferrer"
-            className="text-h6sm rounded-full border border-zinc-700 px-5 py-2.5 text-white transition-colors hover:border-accent hover:bg-accent hover:text-white"
+            className="btn btn-sm"
           >
             Talk To Us
           </a>
@@ -93,9 +93,7 @@ export function Navigation() {
             href={site.talkToUs}
             target="_blank"
             rel="noreferrer"
-            className={`text-h6sm whitespace-nowrap rounded-full border px-4 py-2 text-white transition-colors ${
-              heroTop ? "border-zinc-600" : "border-accent-strong bg-accent-strong"
-            }`}
+            className={`btn btn-sm px-3 ${heroTop ? "" : "btn-primary"}`}
           >
             Talk To Us
           </a>
@@ -155,7 +153,7 @@ export function Navigation() {
               href={site.talkToUs}
               target="_blank"
               rel="noreferrer"
-              className="text-h6sm mt-2 inline-flex w-fit rounded-full border border-zinc-700 px-5 py-2.5 text-white"
+              className="btn btn-sm mt-2 w-fit"
             >
               Talk To Us
             </a>
@@ -167,7 +165,7 @@ export function Navigation() {
                   href={s.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-h6sm text-zinc-400 hover:text-white"
+                  className="text-label text-zinc-400 hover:text-white"
                 >
                   {s.label}
                 </a>

@@ -1,4 +1,5 @@
 import { OpsFeed } from "@/components/ops/OpsFeed";
+import { Eyebrow } from "@/components/Eyebrow";
 
 // Ops log (DIRECTION.md §3 row 2; owner OK'd real event lines, aggregates only, 2026-11-29).
 // Data + sourcing rules: ops-data.ts. Every line is in the server HTML (LITE + crawlers);
@@ -8,9 +9,7 @@ export function OpsLog() {
     <section aria-labelledby="ops-log" className="ops-log border-b border-zinc-800 px-6 py-24 md:px-10 md:py-32">
       <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
         <div>
-          <p className="text-h6sm text-zinc-400">
-            (<span className="text-accent">00</span>) Ops log
-          </p>
+          <Eyebrow n="00">Ops log</Eyebrow>
           <h2 id="ops-log" className="display mt-4 text-[clamp(26px,2.7vw,42px)] leading-[1.02] text-white">
             The work, as data.
           </h2>

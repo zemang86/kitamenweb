@@ -65,7 +65,7 @@ export default function ContactPage() {
               Have a brief, an event, or an idea worth building? We&rsquo;d love
               to hear it.
             </p>
-            <p className="text-h6sm mt-6 text-zinc-500">
+            <p className="text-label mt-6 text-zinc-500">
               Based in {site.address.locality}, {site.address.region} · We usually reply within 24 hours
             </p>
           </FadeIn>
@@ -79,10 +79,10 @@ export default function ContactPage() {
                 href={site.talkToUs}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex items-center justify-between gap-4 rounded-2xl border border-zinc-800 bg-zinc-950 p-6 transition-colors hover:border-accent"
+                className="group flex items-center justify-between gap-4 shape-lg border border-zinc-800 bg-zinc-950 p-6 transition-colors hover:border-accent"
               >
                 <div>
-                  <p className="text-h6sm text-zinc-500">WhatsApp</p>
+                  <p className="text-label text-zinc-500">WhatsApp</p>
                   <p className="text-h4 mt-2 text-white">{whatsappNumber}</p>
                 </div>
                 <svg
@@ -104,7 +104,7 @@ export default function ContactPage() {
 
               {/* Socials */}
               <div className="pt-2">
-                <p className="text-h6sm text-zinc-500">Follow</p>
+                <p className="text-label text-zinc-500">Follow</p>
                 <div className="mt-4 flex flex-wrap gap-3">
                   {site.social.map((s) => (
                     <a
@@ -113,7 +113,7 @@ export default function ContactPage() {
                       target="_blank"
                       rel="noreferrer"
                       aria-label={s.label}
-                      className="flex h-12 w-12 items-center justify-center rounded-full border border-zinc-800 text-zinc-300 transition-colors hover:border-accent hover:text-accent"
+                      className="flex h-12 w-12 items-center justify-center shape-sm border border-zinc-800 text-zinc-300 transition-colors hover:border-accent hover:text-accent"
                     >
                       <SocialIcon label={s.label} />
                     </a>
