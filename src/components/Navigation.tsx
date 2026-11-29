@@ -3,12 +3,16 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
 import { LiteToggle } from "@/components/experience/LiteToggle";
 
 export function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  // Homepage, top of page: the hero's big logo is the brand mark, so the nav hides its
+  // wordmark (and softens its CTA) until the visitor scrolls. One logo on screen, not two.
+  const heroTop = usePathname() === "/" && !scrolled && !open;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -36,7 +40,7 @@ export function Navigation() {
       <nav className="mx-auto flex max-w-[1600px] items-center justify-between px-6 py-5 md:px-10">
         <Link
           href="/"
-          className="flex items-center"
+          className={`flex items-center transition-opacity duration-500 ${heroTop ? "opacity-0" : "opacity-100"}`}
           aria-label={site.name}
           onClick={() => setOpen(false)}
         >
@@ -89,7 +93,9 @@ export function Navigation() {
             href={site.talkToUs}
             target="_blank"
             rel="noreferrer"
-            className="text-h6sm whitespace-nowrap rounded-full bg-accent-strong px-4 py-2 text-white"
+            className={`text-h6sm whitespace-nowrap rounded-full border px-4 py-2 text-white transition-colors ${
+              heroTop ? "border-zinc-600" : "border-accent-strong bg-accent-strong"
+            }`}
           >
             Talk To Us
           </a>

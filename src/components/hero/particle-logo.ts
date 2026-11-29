@@ -141,7 +141,7 @@ export function createParticleLogo(canvas: HTMLCanvasElement, opts: Options = {}
     uExplode: { value: 1 },
     uMouse: { value: new THREE.Vector2(99, 99) },
     uMouseStrength: { value: 0 },
-    uSize: { value: mobile ? 34 : 42 },
+    uSize: { value: 40 }, // set in resize() from the logo's on-screen width
     uPixelRatio: { value: dpr },
     uColor: { value: new THREE.Color("#f4f4f5") },
     uAccentColor: { value: new THREE.Color(opts.accent ?? "#ff007f") },
@@ -159,7 +159,7 @@ export function createParticleLogo(canvas: HTMLCanvasElement, opts: Options = {}
   group.add(points);
   scene.add(group);
 
-  // --- sizing: fit the 10-unit-wide logo to ~78% of width (95% on portrait) ---
+  // --- sizing: fit the 10-unit-wide logo to 78% of the viewport width (88% on portrait) ---
   let halfW = 1;
   let halfH = 1;
   const resize = () => {
@@ -168,15 +168,21 @@ export function createParticleLogo(canvas: HTMLCanvasElement, opts: Options = {}
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    const fill = w / h < 1 ? 0.95 : 0.78;
+    // same widths as the static poster in ControlRoomHero (78vw, portrait 88vw) so the
+    // poster → particles crossfade lines up; orientation from the viewport, like CSS `portrait:`
+    const portrait = window.innerWidth < window.innerHeight;
+    const fill = (portrait ? 0.88 : 0.78) * (window.innerWidth / w);
     const visibleW = 10 / fill;
     const dist = visibleW / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / camera.aspect;
     camera.position.set(0, 0, dist);
+    // gl_PointSize = uSize / depth, so tie it to the logo's pixel width: points keep the same
+    // size relative to the letters whatever the stage height (≈0.46% of the logo width).
+    uniforms.uSize.value = 0.0046 * fill * w * dist;
     camera.updateProjectionMatrix();
     halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * dist;
     halfW = halfH * camera.aspect;
     const [liftL, liftP] = opts.lift ?? [0.3, 0.42];
-    group.position.y = halfH * (w / h < 1 ? liftP : liftL);
+    group.position.y = halfH * (portrait ? liftP : liftL);
   };
   const ro = new ResizeObserver(resize);
   ro.observe(canvas);
